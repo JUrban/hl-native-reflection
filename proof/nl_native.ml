@@ -17,7 +17,7 @@ let nc_prove_case link src id index tokens =
     prepare run (Digest.to_hex(Digest.string(string_of_thm result)));
   result;;
 
-let nc_run_jobs link path =
+let nc_fold_jobs prove path =
   let ch = Stdlib.open_in path in
   let rec loop current results =
     match input_line ch with
@@ -32,10 +32,13 @@ let nc_run_jobs link path =
              Printf.printf "NC_CASES %s %d %.6f\n%!" id (length src.nl_cases) elapsed;
              src in
         let tokens = List.map int_of_string (String.split_on_char ' ' data) in
-        let result = nc_prove_case link src id (int_of_string i) tokens in
-        loop (Some src) (result::results)
+        let results = prove src id (int_of_string i) tokens results in
+        loop (Some src) results
       | _ -> failwith "nc_run_jobs: malformed input" in
   Fun.protect ~finally:(fun () -> Stdlib.close_in ch) (fun () -> loop None []);;
+
+let nc_run_jobs link = nc_fold_jobs
+  (fun src id index tokens acc -> nc_prove_case link src id index tokens :: acc);;
 
 let nc_test_refusals link =
   let before = length (x86_runs()) in
