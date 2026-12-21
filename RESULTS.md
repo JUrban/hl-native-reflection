@@ -65,3 +65,24 @@ boundary](TRUST.md) for what these tests cannot establish.
 and the sampling strategy for processor comparison. These samples are
 tests of selected instruction forms. They cannot establish agreement on
 all states or instruction sequences.
+
+### Independent process replays
+
+On the same host, both `make prove` and `make check` passed from fresh
+processes without checkpoints. `make verify-pin` reproduced the
+[bootstrap digest](kernel/bootstrap.sha256) in a kernel with the rule
+omitted. A separate [lookalike definition](scripts/test_altered.ml)
+that made every call admissible was refused.
+
+The [clean rerun of the benchmark](results/a1-clean.csv) on CPU 68 gave
+medians of 0.548 s and 1.979 s for million-bit native and derived addition,
+respectively. Native multiplication took 1.028 s and the derived trial
+hit the 30 s limit again. Other proof loads ran on this shared host.
+
+The [processor comparison log](results/cosim.txt) records 96 passing
+cases against the pinned s2n-bignum simulator. There were 20 register
+examples, five memory examples with addresses redirected to a test buffer,
+68 short branch sequences, two stack sequences and one call/return sequence.
+The counter includes branch forms beyond those required here. The
+[driver](scripts/cosim.ml) rejects traps, skipped cases and mismatches.
+It uses the simulator's comparison modulo undefined results.
