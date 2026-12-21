@@ -2,7 +2,7 @@
    batch. Its theorems stay in its own HOL session. No theorem serialization
    or re-import occurs. *)
 needs "../../proof/nl_native.ml";;
-needs "../../proof/nl_fast.ml";;
+needs "../../proof/nl_wide.ml";;
 
 let nc_child path =
   let out = Stdlib.open_out_gen [Open_wronly; Open_creat; Open_excl] 0o600
@@ -14,7 +14,7 @@ let nc_child path =
   let before = length (x86_runs()) in
   let errors = ref 0 in
   let prove src id index tokens acc =
-    try nc_prove_case nc_fast_link src id index tokens :: acc with exn ->
+    try nc_prove_case nc_wide_link src id index tokens :: acc with exn ->
       incr errors;
       Printf.printf "NC_FAILED %s %s\n%!" id (Printexc.to_string exn);
       acc in
