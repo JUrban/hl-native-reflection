@@ -17,7 +17,9 @@ uses a proved 72-byte loop to bound a polynomial over a real interval.
 All **23,242 nonlinear records** passed as individual HOL theorems across
 separate sessions. Of these, 51 use only the source verifier. The [full
 accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
-compares per-record times with Candle. The same interpreter has also
+compares per-record times with Candle. A separate [batching experiment](RESULTS.md#can-one-observation-check-eight-small-records)
+proves a conjunction of eight inequalities with one observation. The same
+interpreter has also
 [classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
@@ -47,15 +49,22 @@ make nl-proof          # longer replay including real analysis
 make nl-source-proof   # link a program to the Flyspeck statement
 make vm-proof          # stock HOL proof about the 987 interpreter bytes
 make nl-native         # one record and a full eight-case source family
-make nl-fleet WORKERS=4 FOLDER=v4  # long replay in a new directory
+make nl-fleet WORKERS=4 FOLDER=v4  # individual proofs in a new directory
+make nl-profile        # time the proof stages and count bytecode instructions
+make nl-many           # paired tests of eight records per call
+make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
 make tame-bench        # both C controls for triangles
 make tame-identify     # compare the four lists with the full Flyspeck archive
 make tame-stock        # the two program implications for the triangle case
 make tame-native       # discharge both and check the classification theorem
+make tame-parts CASE=0 WORKERS=6  # recombine independent graph checks
+make tame-path-test    # check proposed intermediate graph stacks
 make lp-survey lp-proof  # count the LP inputs and prove the general lemma
 ```
 
-Logs and generated files stay in `build/`. The HOL replays take several minutes.
+Logs and generated files stay in `build/`. The basic HOL replays take
+several minutes. The Flyspeck targets can take hours. The [nonlinear](FLYSPECK.md)
+and [graph](TAME.md) notes give the scope of each run.
 For an interactive session after `make setup overlay` run `scripts/hol.sh` and enter
 
 ```ocaml
@@ -83,6 +92,12 @@ runs. Failed calls leave the list unchanged.
 - [Kernel insertion](scripts/overlay.py), [pin](kernel/pin.ml.inc),
   [rule](kernel/run.ml.inc) and [monitor](src/monitor.c)
 - [Derived conversions](proof/conversions.ml) and [integration tests](proof/test_run.ml)
+- [Interpreter](src/vm.S), [machine theorem](proof/vm_machine.ml),
+  [compiler](proof/vm_compile.ml) and [direct operand selection](proof/vm_direct.ml)
+- [Nonlinear source link](proof/nl_statement.ml), [batching theorem](proof/nl_bundle.ml)
+  and [concurrent calls](proof/vm_parallel.ml)
+- [Graph coverage](proof/tame_walk.ml), [subtree joins](proof/tame_join.ml)
+  and [archive identification](proof/tame_original.ml)
 
 For incremental stock HOL development the optional `scripts/dmtcp.sh` builds
 a local DMTCP. Run `scripts/checkpoint.py --save base` and then, for example,
