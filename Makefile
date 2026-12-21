@@ -103,3 +103,9 @@ nl-proof: corpus nl-sources vm-test
 	python3 scripts/jet_fixture.py
 	scripts/nl-proof.sh
 	python3 scripts/test_vm.py --sample
+
+.PHONY: nl-source-proof
+nl-source-proof: corpus nl-sources vm-test
+	python3 scripts/jet_fixture.py
+	scripts/nl-source-proof.sh
+	python3 scripts/test_vm.py --source

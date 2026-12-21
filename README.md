@@ -37,6 +37,7 @@ make mini              # native loop and Candle on 8,192 boxes
 make mini-stock        # the same maximum by a stock HOL Light conversion
 make jet-proof         # after make candle, translate the numerical test
 make nl-proof          # longer replay including real analysis
+make nl-source-proof   # link a program to the Flyspeck statement
 ```
 
 Logs and generated files stay in `build/`. The HOL replays take several minutes.

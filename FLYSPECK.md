@@ -58,14 +58,15 @@ with ordinary HOL Light inference. Register spellings such as `al` and `bp`
 are hidden during parsing so that local variable names have their intended
 meaning. No Candle proof object or evaluation rule is imported.
 
-The [full port](proof/nl_v4.ml) has reached `NL_CERT_SOUND_V4` in
-development. This is the ordinary HOL theorem for a nonempty stack
+The [full port](proof/nl_v4.ml) replayed through `NL_CERT_SOUND_V4`
+in a fresh stock HOL Light process. Real analysis, the V4 proof and
+the numerical test program together took 32 min 44 s on this host. This is the ordinary HOL theorem for a nonempty stack
 containing one initial cell. A well-formed list of programs and successful
 execution of `nl_cert4` imply that at every point of the real box at least
 one of the represented functions is strictly negative. It quantifies over
 the subdivision witness. This lets a machine supply *any* successful
-witness. We still have to connect the programs and box to each original
-inequality, and prove that the machine can only succeed on such a witness.
+witness. The next proof obligations are the connection to each source
+inequality and the success condition on native code.
 
 ## How can we run the arithmetic?
 
@@ -95,9 +96,34 @@ witness, a trailing leaf, a wrong disjunct and an unfinished split.
 allocation too many. An earlier prototype allowed a half slot at the
 end of the arena. The corrected bound is 50,331,584 bytes.
 
+## What connects the bytecode to an actual inequality?
+
+`make nl-source-proof` loads Flyspeck's definitions and generates the cases
+of `prep-8631418063`. In an incremental HOL Light session we checked the
+following implication for case zero, record 10171.
+
+```
+(?tokens fuel. nc_run (nc_fetch program) fuel 0 [tokens])
+==> ineqm [x1; x2; x3; x4; x5; x6] bounds
+          (delta_x4 x1 x2 x3 x4 x5 x6 * -- &1 < &0)
+```
+
+Here `bounds` and `program` abbreviate literal terms. The [source step](proof/nl_statement.ml)
+proves that the rounded box covers the original domain and the programs
+represent the required real expressions. It checks the resulting conclusion
+against the generated term up to renaming bound variables. The [link step](proof/nl_link.ml)
+composes this implication with the bytecode proof. The V4 reifier produces
+12,452 words, SHA-256
+`1213608d1afaf03e4d02de2aa9d261de6875bc268c1501f19179c0255c0496e3`.
+The monitor accepted the stored one-leaf certificate and rejected the same
+four controls as above. The clean replay of the source proof is in progress.
+
 **Machine proof in progress.** HOL Light decodes the interpreter from
 [its pinned bytes](proof/vm_code.ml). The [storage lemmas](proof/vm_storage.ml)
 establish when rewinding the pair arena is safe. [NC_LONG](proof/vm_long.ml)
 proves the x86 quotient and remainder loop on two input limbs when the
-high limb is smaller than the divisor. A call theorem for the entire
-interpreter is still needed before the monitor result can be used in a proof.
+high limb is smaller than the divisor. Local proofs cover the [instruction
+fetch](proof/vm_fetch.ml), [operand reads](proof/vm_access.ml), [dispatch](proof/vm_route.ml),
+[arithmetic](proof/vm_alu.ml) and [writes](proof/vm_effect.ml).
+A call theorem for the entire interpreter is still needed before the
+monitor result can discharge the premise above.

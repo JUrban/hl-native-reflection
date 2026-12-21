@@ -73,8 +73,8 @@ def controls():
     print(count, "arithmetic controls passed, plus control flow, pairs and rejections")
 
 
-def sample():
-    p = (build / "sample.vm").read_bytes()
+def sample(name="sample.vm"):
+    p = (build / name).read_bytes()
     y = (build / "sample.tokens").read_bytes()
     start = time.monotonic()
     execute(p, y)
@@ -85,7 +85,9 @@ def sample():
 
 
 if __name__ == "__main__":
-    if "--sample" in sys.argv:
+    if "--source" in sys.argv:
+        sample("source.vm")
+    elif "--sample" in sys.argv:
         sample()
     else:
         controls()
