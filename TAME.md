@@ -199,3 +199,19 @@ session uses the Candle port's copies of the graph predicates. It does
 not load the full Flyspeck development or discharge its Kepler premises.
 The [standalone replay](scripts/tame-identify.sh) is `make tame-identify`.
 It needs neither enumeration nor native observations.
+
+## How can I run the combined proof?
+
+`make tame-parts CASE=all WORKERS=36` is the [combined driver](proof/tame_cases.ml).
+It makes one table observation, checks and joins each case, combines
+the results with `NC_ALL_TAME`, and rewrites the conclusion using the
+archive equality. Its final check requires an empty hypothesis list,
+the intended statement with `nc_flyspeck_archive`, and one audit entry
+per job plus the table. The timing report goes to
+`build/tame/parts-all.json`. Leave at least 4 GiB of disk space for the
+child counts alone. This is a long run. A single case uses the same
+driver and has its own output file.
+
+A fresh run of the new driver for case 0 passed both negative tests
+and returned the expected theorem with 12 observations. Verification
+of all four cases together is still in progress.
