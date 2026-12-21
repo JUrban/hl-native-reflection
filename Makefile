@@ -46,3 +46,17 @@ build/ncbench.cmo: scripts/ncbench.ml
 CPU ?= $(shell python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
 bench: build/monitor build/ncbench.cmo
 	taskset -c $(CPU) scripts/replay.sh bench
+
+.PHONY: candle mini mini-stock
+candle:
+	scripts/candle.sh
+
+build/mini.o: src/mini.S
+	mkdir -p build
+	$(CC) -c $< -o $@
+
+mini-stock: build/mini.o
+	python3 scripts/mini.py --cpu $(CPU) --stock
+
+mini: build/mini.o overlay
+	python3 scripts/mini.py --cpu $(CPU)
