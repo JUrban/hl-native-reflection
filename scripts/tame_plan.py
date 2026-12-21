@@ -53,13 +53,18 @@ def main():
     parser.add_argument("case", type=int, choices=range(4))
     parser.add_argument("--nodes", type=int, default=400000)
     parser.add_argument("--hints", type=int, default=300)
+    parser.add_argument("--archive-only", action="store_true",
+                        help="read just the archive from the upstream hint file")
     args = parser.parse_args()
     p = args.case
-    rows = schedule(p, args.nodes, args.hints)
     graphs, hints = read(p)
     with (work/f"p{p}.archive").open("w") as out:
         for graph in graphs:
             print(",".join(map(nums, graph)), file=out)
+    if args.archive_only:
+        print(f"p={p} graphs={len(graphs)}")
+        return
+    rows = schedule(p, args.nodes, args.hints)
     with (work/f"p{p}.parts").open("w") as out:
         for path,branch,offset,n,size in rows:
             hs = [] if branch else hints[offset:offset+n]

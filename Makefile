@@ -163,3 +163,10 @@ lp-proof:
 CASE ?= 0
 tame-parts: tame-sources build/vm.bin fleet-overlay
 	scripts/tame-parts.sh "$(CASE)" "$(WORKERS)"
+
+.PHONY: tame-archive tame-identify
+tame-archive: fly
+	scripts/tame-archive.sh
+
+tame-identify: tame-archive tame-sources
+	scripts/tame-identify.sh

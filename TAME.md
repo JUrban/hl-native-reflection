@@ -171,3 +171,31 @@ The archives can overlap. No uniqueness or minimality follows.
 Both `make tame-stock` and `make tame-native` now include this implication.
 It still needs all four premises for an actual classification. Timings
 and log files from different processes cannot supply those premises.
+
+## Is the concatenation the original Flyspeck archive?
+
+Yes, in the same order. The [OCaml export](scripts/tame_export.ml) selects
+the third component of every entry in Flyspeck's
+[archive_all.ml](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/formal_graph/archive/archive_all.ml).
+This follows the unfiltered branch of
+[good_list_archive.hl](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/tame/good_list_archive.hl).
+The [script](scripts/tame-archive.sh) pins source and export separately.
+Compiling the large literal needed a larger
+compiler stack. The export has 19,715 graphs and SHA-256
+`00f96f478a02b2860fd3a75903c318c09ed6e8a483f8869dd0ab95a3346027e8`.
+
+We loaded that list independently of the four case definitions. In a
+restored stock HOL Light session the [append proof](proof/tame_original.ml)
+returned
+
+```
+|- APPEND tri_archive (APPEND quad_archive (APPEND pent_archive hex_archive))
+   = nc_flyspeck_archive
+```
+
+The equality concerns the two ways of specifying the **list**. Its
+right-hand side is a new definition using ordinary HOL numerals. This
+session uses the Candle port's copies of the graph predicates. It does
+not load the full Flyspeck development or discharge its Kepler premises.
+The [standalone replay](scripts/tame-identify.sh) is `make tame-identify`.
+It needs neither enumeration nor native observations.
