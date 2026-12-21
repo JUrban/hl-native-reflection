@@ -190,3 +190,7 @@ nl-many: corpus nl-sources vm-test fleet-overlay
 GROUP ?= small
 nl-join: corpus nl-sources vm-test fleet-overlay
 	scripts/nl-join.sh "$(WORKERS)" "$(GROUP)"
+
+.PHONY: nl-prepare
+nl-prepare: corpus nl-sources
+	taskset -c $(CPU) scripts/nl-prepare.sh

@@ -380,3 +380,29 @@ with direct operands alone. Run
 ten-record profile including the largest certificate. The offline
 comparison after running both profiles is
 `python3 scripts/vm_pairs.py --baseline direct --variant fields --cpu 80`.
+
+### How much time goes into deriving the original inequality?
+
+The [shorter derivation](proof/nl_conclude.ml) specializes the result for
+the whole list of functions. This avoids appending a second copy, proves
+the propositional steps with small atoms, and reuses the saved expansion
+and reconstruction equalities. It changes no certificate or machine code.
+
+[On 58 records](results/nl-prepare.json) the ordinary route used 63.00
+CPU seconds and the shorter route 39.07. The median within-pair ratio
+was 0.680. The [test](proof/nl_prepare_test.ml) first warmed up the
+reifier on each record, then alternated which route came first. It
+compared the exact checker arguments and closed implications up to
+alpha-equivalence and checked the targets against the original list.
+The [selection](scripts/nl_prepare.py) includes the two batches of eight,
+the source family, the largest certificate and an evenly spaced sample.
+The run used CPU 77 of the shared host in a loaded session. Timings
+exclude generating the source cases, linking, execution and initial
+cache fills. Run `make nl-prepare CPU=78` for the stock HOL replay.
+
+[The family version](proof/nl_bounds.ml) goes a step further for
+six-variable inequalities. A single theorem has variables for the
+twelve endpoints and the checking cell. Each use proves inclusion of
+the specific box in the cell and equality to the intended source term.
+Only the expression proof can be shared. The certificate for the
+current box still has to pass.
