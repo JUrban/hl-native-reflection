@@ -250,3 +250,9 @@ stack without adding to the audit. Both valid methods gave the same
 closed conclusion. These are individual tests. To exercise the two
 methods and the negative control on the smaller triangle tree, run
 `make tame-path-test WORKERS=6`.
+
+A fresh process passed this test and proved the full triangle case
+with intermediate stacks on all eleven jobs. The audit contained
+14 calls, one for the table, two for the comparison and eleven for
+the classification. The false stack yielded no observation. The test
+checks the target and the empty hypothesis list after joining the jobs.
