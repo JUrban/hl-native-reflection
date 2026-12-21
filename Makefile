@@ -131,3 +131,9 @@ fleet-overlay: build/monitor-fleet
 .PHONY: tame-bench
 tame-bench: fly
 	python3 scripts/tame_bench.py --cpu $(CPU) > build/tame-bench.json
+
+.PHONY: nl-fleet
+WORKERS ?= 4
+FOLDER ?= v4
+nl-fleet: corpus nl-sources vm-test fleet-overlay
+	scripts/nl-fleet.sh "$(WORKERS)" "$(FOLDER)"

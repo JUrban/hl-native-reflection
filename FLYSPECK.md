@@ -116,7 +116,9 @@ composes this implication with the bytecode proof. The V4 reifier produces
 12,452 words, SHA-256
 `1213608d1afaf03e4d02de2aa9d261de6875bc268c1501f19179c0255c0496e3`.
 The monitor accepted the stored one-leaf certificate and rejected the same
-four controls as above. The clean replay of the source proof is in progress.
+four controls as above. The implication replayed in stock HOL Light in about 50 minutes.
+The wrapper changed while it was running and failed after the prover
+finished. A fresh replay of the export step is pending.
 
 ## What did HOL Light prove about the interpreter?
 
@@ -164,3 +166,47 @@ In a development session we proved record 10171 and all eight cases of
 `prep-QZECFIC wt0` (13067–13074). See the [per-case results](results/nl-family.json).
 The next scale test is the rest of the corpus. These results establish
 nine individual inequalities, with no recombination of the source cases.
+
+## How does the larger run work?
+
+`make nl-fleet WORKERS=4 FOLDER=v4` starts a fresh HOL Light session and
+uses a new directory under `build/`. Choose a fresh name for each run.
+This target is under test. The complete run is still in progress.
+
+The [scheduler](scripts/nl_batch.py) groups up to 24 stored certificates
+or about 16,000 leaves per worker invocation. Each worker inherits the
+library proofs by `fork`, constructs its own theorems, checks the kernel
+audit, then exits. [The collector](scripts/nl_report.py) verifies the job
+files against the pinned input hashes and counts each record once. The
+result is evidence for individual theorems in separate sessions. A job log
+cannot be imported as a theorem. The fleet overlay pins a separately built
+monitor with a 900 s alarm. The usual monitor's limit is 10 s.
+
+Two closed expressions (8831 and 13504) use the upstream `nl_record0`
+adapter. The [wider reciprocal calculation](proof/vm_divrem.ml) addresses
+another limit. In `prep-7796879304` the denominator of a fixed-point
+reciprocal can exceed one limb. The new equation doubles the denominator
+until it exceeds the numerator, then reconstructs the quotient and
+remainder. It is proved equivalent to natural division and remainder.
+The [linker](proof/nl_wide.ml) changes the bytecode for the reciprocal.
+The x86 interpreter and observation rule stay fixed.
+
+### How are the other 60 cases handled?
+
+* Five sharp inequalities attain equality at a corner. We checked derivative
+  signs with a [second entry point](proof/nl_gradient.ml), proved the value
+  at the corner by ordinary HOL inference, and checked six additional
+  sub-boxes with V4. The source proofs rejoin the pieces.
+* Four inequalities use inverse trigonometric functions. We checked the
+  rewritten expressions and seven side conditions with V4, then used
+  [the arc proof](proof/nl_special.ml) to get the original statements.
+  The [eleven token streams](data/arc) were regenerated with the untrusted
+  upstream search program. To repeat the search after a run, compile
+  `build/fly/nl-fleet-v4/csearch/nlsearch4.c` with GCC and `-lm` to
+  `build/nlsearch4` and run
+  `python3 scripts/arc_search.py build/v4/replay.log build/new-arc`.
+* The 51 legacy inequalities use Solovyev's source verifier. The
+  [driver](proof/nl_extra.ml) requires no machine observations on this route.
+
+The five sharp and four arc results passed in incremental sessions.
+The legacy proofs and the combined fresh run are still pending.
