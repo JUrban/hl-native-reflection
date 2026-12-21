@@ -1,0 +1,247 @@
+{
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "groups": {
+    "single": {
+      "records": [
+        {
+          "record": 7289,
+          "leaves": 1,
+          "source_s": 0.433394,
+          "candle_s": 0.1
+        },
+        {
+          "record": 8345,
+          "leaves": 1,
+          "source_s": 1.886851,
+          "candle_s": 0.2
+        },
+        {
+          "record": 8355,
+          "leaves": 1,
+          "source_s": 0.296741,
+          "candle_s": 0.1
+        },
+        {
+          "record": 8597,
+          "leaves": 1,
+          "source_s": 0.19846,
+          "candle_s": 0.1
+        },
+        {
+          "record": 8831,
+          "leaves": 1,
+          "source_s": 0.366803,
+          "candle_s": 0.2
+        },
+        {
+          "record": 10171,
+          "leaves": 1,
+          "source_s": 0.190554,
+          "candle_s": 0.1
+        },
+        {
+          "record": 10829,
+          "leaves": 1,
+          "source_s": 0.288176,
+          "candle_s": 0.1
+        },
+        {
+          "record": 13371,
+          "leaves": 1,
+          "source_s": 3.670731,
+          "candle_s": 0.45
+        }
+      ],
+      "tsv_sha256": "a2a0698ec913b0eb5ba2d686cd4a39bf2a1d061d2527a1463f0dc23a0bc2434a",
+      "pairs": [
+        {
+          "times": {
+            "8": {
+              "words": 91010,
+              "prepare_s": 2.935415,
+              "apply_s": 1.459461
+            },
+            "1": {
+              "words": 15906,
+              "prepare_s": 0.667683,
+              "apply_s": 0.250305
+            }
+          },
+          "ratio": 0.20887688298828,
+          "with_source_ratio": 0.7035038160296612
+        },
+        {
+          "times": {
+            "1": {
+              "words": 15906,
+              "prepare_s": 0.655669,
+              "apply_s": 0.256565
+            },
+            "8": {
+              "words": 91010,
+              "prepare_s": 1.748127,
+              "apply_s": 1.501939
+            }
+          },
+          "ratio": 0.280681684618097,
+          "with_source_ratio": 0.7790699784232817
+        },
+        {
+          "times": {
+            "8": {
+              "words": 91010,
+              "prepare_s": 1.884363,
+              "apply_s": 1.535957
+            },
+            "1": {
+              "words": 15906,
+              "prepare_s": 0.665664,
+              "apply_s": 0.249912
+            }
+          },
+          "ratio": 0.26768723394302285,
+          "with_source_ratio": 0.7670445487968318
+        },
+        {
+          "times": {
+            "1": {
+              "words": 15906,
+              "prepare_s": 0.73417,
+              "apply_s": 0.245663
+            },
+            "8": {
+              "words": 91010,
+              "prepare_s": 2.160619,
+              "apply_s": 1.596134
+            }
+          },
+          "ratio": 0.2608191169342248,
+          "with_source_ratio": 0.7495667343616513
+        }
+      ],
+      "median_ratio": 0.2642531754386238,
+      "with_source_median": 0.7583056415792415
+    },
+    "family": {
+      "records": [
+        {
+          "record": 7853,
+          "leaves": 5,
+          "source_s": 4.803593,
+          "candle_s": 0.51
+        },
+        {
+          "record": 7854,
+          "leaves": 5,
+          "source_s": 1.654624,
+          "candle_s": 0.55
+        },
+        {
+          "record": 7855,
+          "leaves": 4,
+          "source_s": 1.818616,
+          "candle_s": 0.5
+        },
+        {
+          "record": 7856,
+          "leaves": 9,
+          "source_s": 2.068034,
+          "candle_s": 0.55
+        },
+        {
+          "record": 7857,
+          "leaves": 6,
+          "source_s": 2.059273,
+          "candle_s": 0.55
+        },
+        {
+          "record": 7858,
+          "leaves": 7,
+          "source_s": 1.939984,
+          "candle_s": 0.6
+        },
+        {
+          "record": 7859,
+          "leaves": 5,
+          "source_s": 1.835928,
+          "candle_s": 0.55
+        },
+        {
+          "record": 7860,
+          "leaves": 9,
+          "source_s": 1.765896,
+          "candle_s": 0.6
+        }
+      ],
+      "tsv_sha256": "2a16ecca22b109e4a5af0c18117ec6618396dd6a8419241410c31b2e3b1e0aa6",
+      "pairs": [
+        {
+          "times": {
+            "8": {
+              "words": 116816,
+              "prepare_s": 9.349468,
+              "apply_s": 3.440452
+            },
+            "1": {
+              "words": 41712,
+              "prepare_s": 5.710642,
+              "apply_s": 1.264914
+            }
+          },
+          "ratio": 0.5453948109135944,
+          "with_source_ratio": 0.8108280527493156
+        },
+        {
+          "times": {
+            "1": {
+              "words": 41712,
+              "prepare_s": 5.822523,
+              "apply_s": 1.268629
+            },
+            "8": {
+              "words": 116816,
+              "prepare_s": 7.476853,
+              "apply_s": 3.452701
+            }
+          },
+          "ratio": 0.6488052485947734,
+          "with_source_ratio": 0.8670706400186567
+        },
+        {
+          "times": {
+            "8": {
+              "words": 116816,
+              "prepare_s": 5.988278,
+              "apply_s": 1.976462
+            },
+            "1": {
+              "words": 41712,
+              "prepare_s": 3.211986,
+              "apply_s": 0.685314
+            }
+          },
+          "ratio": 0.4893191742605534,
+          "with_source_ratio": 0.8430207642498726
+        },
+        {
+          "times": {
+            "1": {
+              "words": 41712,
+              "prepare_s": 3.132983,
+              "apply_s": 0.69315
+            },
+            "8": {
+              "words": 116816,
+              "prepare_s": 3.802889,
+              "apply_s": 1.880427
+            }
+          },
+          "ratio": 0.673221935926139,
+          "with_source_ratio": 0.921403265036101
+        }
+      ],
+      "median_ratio": 0.597100029754184,
+      "with_source_median": 0.8550457021342647
+    }
+  }
+}

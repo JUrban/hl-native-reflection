@@ -297,3 +297,41 @@ the control on 16608 ranged from 128.8 to 213.4 seconds. The spread
 makes the size of the gain uncertain. These pairs measure only execution
 of the interpreter, including its input loop. They exclude HOL work and
 monitoring. An end-to-end speedup on the full corpus remains unmeasured.
+
+### Can one observation check eight small records?
+
+Yes. The [bundled program](proof/nl_bundle.ml) takes a list of records
+and splits one token stream at proposed lengths. It calls `nl_cert4`
+on each piece. `NC_MANY_SPLIT` proves that success supplies a witness for
+the first record and for the remaining list. The [linker](proof/nl_many.ml)
+uses those witnesses to prove a conjunction in source order. The kernel
+checks one observation for the entire program. It needs no new rule.
+
+The [experiment](results/nl-many.json) compares eight calls against one.
+Both paths use the direct compiler, the same source implications, tokens
+and checked interpreter, and the same final HOL statement. The two
+[groups](scripts/nl_many.py) are the first eight one-leaf V4 records
+in corpus order and the first eight small records from the source with
+the most records of at most 50 leaves. Tests ran in a warm session on
+CPU 77 of `ar-1` with the earlier numeral audit and other jobs active.
+
+| Group | Leaves | Program words, eight calls | Words, one call | Median time ratio | Including source work |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One leaf each | 8 | 91,010 | 15,906 | 0.264 | 0.758 |
+| Records 7853–7860 | 50 | 116,816 | 41,712 | 0.597 | 0.855 |
+
+Ratios divide one call by eight, within each of four alternating pairs.
+They include proving the program instances and applying them through
+the monitor. We timed the common source implications once per group
+(7.33 s and 17.95 s) and added that cost to both sides for the last
+column. This excludes generating the family, reading certificates and
+the common interpreter and compiler proofs. Upstream Candle times for
+the same statements sum to 1.35 s and 4.41 s. HOL source work alone
+cost more here, even though batching saved time in every pair.
+
+The [test](proof/nl_many_test.ml) produced a closed conjunction of the
+16 statements. It checked the 72 successful observations and verified
+that removing the final token of each combined stream caused refusal
+and left the audit unchanged. Run `make nl-many CPU=77` to replay from
+a fresh process with the current compact audit. This takes a full
+library load. The result file is `build/nl-many.json`.

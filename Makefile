@@ -181,3 +181,7 @@ nl-profile: corpus nl-sources vm-test fleet-overlay
 .PHONY: tame-path-test
 tame-path-test: tame-sources build/vm.bin fleet-overlay
 	scripts/tame-path-test.sh "$(WORKERS)"
+
+.PHONY: nl-many
+nl-many: corpus nl-sources vm-test fleet-overlay
+	taskset -c $(CPU) scripts/nl-many.sh
