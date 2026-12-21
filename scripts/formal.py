@@ -16,6 +16,11 @@ for path in sp.check_output(["git", "ls-files", "formal_ineqs"], cwd=src, text=T
     ml = (src / path).read_bytes().decode("latin-1")
     if p.parts[0] in ("informal", "trig"):
         ml = re.sub(r"\bInt (?=[(\w])", "Num.num_of_int ", ml)
+    if str(p) == "taylor/m_taylor.hl":
+        # Type numerals are recursive tybit0/tybit1 applications here.
+        old = "int_of_string o fst o dest_type o hd o tl"
+        assert ml.count(old) == 3
+        ml = ml.replace(old, "Num.int_of_num o dest_finty o hd o tl")
     if str(p) == "trig/series.hl":
         # The second summability assumption introduces a second witness l'.
         # Only the original summability witness is needed for REAL_SUMS_OFFSET.

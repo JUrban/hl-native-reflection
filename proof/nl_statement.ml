@@ -1,9 +1,12 @@
 needs "../../proof/nl_records.ml";;
+needs "../nl/nc_closed.ml";;
 
 (* The witness is private to the interpreter. Any successful cval stream
    suffices, even if an untrusted front end supplied the wrong subdivision. *)
 let nc_v4_statement src index =
-  let record,pads = nl_pad_record (nl_record src index) in
+  let bare = try nl_record src index with
+    Failure msg when msg = "find" -> nl_record0 src index in
+  let record,pads = nl_pad_record bare in
   let cell = nl_make_cell 10 record in
   let progs = nl_make_progs3 (map (nl_get_pkg3 10) record.nl_functions) in
   let tok = `tokens:cval` in

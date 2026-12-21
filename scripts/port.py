@@ -138,3 +138,28 @@ norm = norm.replace("DISCH_ALL o Misc_functions.MY_PROVE_HYP",
 pads = section("v3g", "let nl_pad_var", "let nl_job_dump")
 pads = pads.replace("hyp final <> []", "hyp final <> hyp pass")
 (out / "nc_normalize.ml").write_text(norm + "\n" + pads)
+
+# Source verifier for the 51 records without a V4 certificate. Restore the
+# general dimension lookup in its version of the normalization code.
+legacy = section("nllegacy", "module Nl_legacy_params", "let nl_job_legacy")
+legacy += section("nlnorm", "let nl_norm_fallbacks", "let nl_final_thm")
+legacy += section("nllegacy2", "let nl_legacy_finish", "let nl_legacy_report")
+(out / "nc_legacy.ml").write_text(legacy)
+
+for name in ("nlsharp1", "nlsharp3"):
+    (out / f"{name}.ml").write_text(nl(name))
+mono = section("nlsharp2", "let nl_record_term", "let nl_sharp_eqs_cache")
+mono += nl("nlsharp2")[nl("nlsharp2").index("let nl_grad_thm"):]
+mono = mono.replace("compute (nl_sharp_eqs ()) call", "nc_gradient call")
+mono = mono.replace("let _,progs = nl_get_progs3 fs", "let progs = nl_make_progs3 (map (nl_get_pkg3 10) fs)")
+(out / "nc_mono.ml").write_text(mono.replace("!nl_pp", "10"))
+sharp = section("nlsharp4", "let nl_ineqm_parts", "let nl_sharp_targets")
+sharp += section("nlsharp4", "let nl_sharp_point_thm", "let nl_sharp_mono")
+sharp += section("nlsharp4", "let nl_sharp_unfold", "let nl_sharp_finish")
+(out / "nc_sharp.ml").write_text(sharp)
+arc = section("nlarc", "let NL_ASN_SIDE", "let nl_arc_prove")
+arc = arc.replace("!nl_pp", "10").replace("nl_pass_thm5", "nc_pass")
+arc = arc.replace("let nl_arc_dump label index =", "let nl_arc_dump src label index =")
+arc = arc.replace("    let src = snd (hd !nl_cur_source) in\n", "")
+(out / "nc_arc.ml").write_text(arc)
+(out / "nc_closed.ml").write_text(section("nlspec", "let nl_record0", "(* dump entry"))
