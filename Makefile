@@ -119,3 +119,11 @@ nl-native: corpus nl-sources vm-test overlay
 	python3 scripts/nl_jobs.py
 	taskset -c $(CPU) scripts/nl-native.sh
 	python3 scripts/nl_results.py build/nl-native.log > build/nl-native.json
+
+.PHONY: fleet-overlay
+build/monitor-fleet: src/monitor.c
+	mkdir -p build
+	$(CC) $(CFLAGS) -DTIME_LIMIT=900 $< -o $@
+
+fleet-overlay: build/monitor-fleet
+	python3 scripts/overlay.py --fleet

@@ -7,13 +7,17 @@ import re
 from pathlib import Path
 
 args = argparse.ArgumentParser(description=__doc__)
-args.add_argument("--bootstrap", action="store_true", help="omit the rule entirely")
+modes = args.add_mutually_exclusive_group()
+modes.add_argument("--fleet", action="store_true", help="use the long-running monitor")
+modes.add_argument("--bootstrap", action="store_true", help="omit the rule entirely")
 opt = args.parse_args()
 
 root = Path(__file__).resolve().parents[1]
 src = root / "build/hol-light"
 dst = root / ("build/bootstrap-hol" if opt.bootstrap else "build/native-hol")
 kernel = root / "kernel"
+if opt.fleet:
+    dst = root / "build/fleet-hol"
 dst.mkdir(exist_ok=True)
 for path in src.iterdir():
     if path.name in (".git", "fusion.ml", "hol.ml"):
@@ -46,7 +50,7 @@ if not opt.bootstrap:
     expected = (kernel / "bootstrap.sha256").read_text().strip()
     if not re.fullmatch("[0-9a-f]{64}", expected):
         raise SystemExit("invalid pin")
-    monitor = root / "build/monitor"
+    monitor = root / ("build/monitor-fleet" if opt.fleet else "build/monitor")
     digest = hashlib.sha256(monitor.read_bytes()).hexdigest()
     a = "      val x86_pin : unit -> string"
     s = splice(s, a, a + """
