@@ -8,7 +8,7 @@ let nc_many_template =
 
 (* Build a single implication to a conjunction of source statements.
    No choice of split or endpoint lets a different record take its place. *)
-let nc_many_link records =
+let nc_many_link_with instantiate records =
   if records = [] then failwith "nc_many_link: empty list";
   let split = SPEC_ALL NC_MANY_SPLIT and vars = fst(strip_forall(concl NC_MANY_SPLIT)) in
   let step (call,statement,tokens) (rest,proofs) =
@@ -19,7 +19,7 @@ let nc_many_link records =
     cons,(th,statement)::proofs in
   let jobs,proofs = itlist step records (nc_lit 0,[]) in
   let call = list_mk_comb (`nc_many_fn`,[`tokens:cval`;jobs;nc_lit 0]) in
-  let m,x,exec = nc_literal_instance (nc_many_template ()) call in
+  let m,x,exec = instantiate (nc_many_template ()) call in
   let rec finish acc th = function
     | [] -> end_itlist CONJ (rev acc)
     | (link,statement)::tail ->
@@ -31,3 +31,5 @@ let nc_many_link records =
   if hyp result <> [] || not(aconv (rand(concl result)) expected)
   then failwith "nc_many_link: statement";
   m,x,result,flat (map (fun (_,_,ts) -> ts) records);;
+
+let nc_many_link records = nc_many_link_with nc_literal_instance records;;

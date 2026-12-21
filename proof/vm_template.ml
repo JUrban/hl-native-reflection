@@ -38,11 +38,11 @@ let nc_template (entry,f,pos,prefix) =
   if hyp closed <> [] then failwith "nc_template: unresolved code";
   entry+5,f,trailer,closed;;
 
-let nc_literal_instance (size,f,trailer,rule) call =
+let nc_literal_with load (size,f,trailer,rule) call =
   let g,args = strip_comb call in
   match args with
   | [tok;x;y] when g = f && is_var tok && frees x = [] && frees y = [] ->
-      let m,b,left = nc_literals x trailer in
+      let m,b,left = load x trailer in
       let n,a,right = nc_literals y b in
       let sub = [rand a,nc_tail; b,nc_num_var "mid";
                  x,nc_val_var "x"; y,nc_val_var "y"] in
@@ -51,3 +51,5 @@ let nc_literal_instance (size,f,trailer,rule) call =
       let program = rand(hd(snd(strip_comb run))) in
       size+m+n,program,th
   | _ -> failwith "nc_literal_instance: expected f tok x y";;
+
+let nc_literal_instance = nc_literal_with nc_literals;;

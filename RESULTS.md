@@ -335,3 +335,21 @@ that removing the final token of each combined stream caused refusal
 and left the audit unchanged. Run `make nl-many CPU=77` to replay from
 a fresh process with the current compact audit. This takes a full
 library load. The result file is `build/nl-many.json`.
+
+### Can related records reuse a proof of loading their expressions?
+
+Within one group, [a second linker](proof/nl_shared.ml) keeps the last
+repeated expression program and its HOL loading theorem. It instantiates
+the theorem with the new tail of the program numeral. A miss rebuilds
+the proof. The interpreter still receives the full original program.
+
+In [four alternating pairs](results/nl-loaders.txt) on the same groups
+and CPU 77, the median ratio of CPU times was 0.615 on the family
+(one distinct program) and 1.006 on the one-leaf group (six distinct
+programs). Columns after the tag are group, pair number, program words,
+distinct expressions, ordinary seconds and sharing seconds. The ordinary
+linker ran first in even pairs. Each group had one warm-up. These times
+cover deriving the group implication in a loaded process under contention.
+They exclude the source proofs and execution. [The test](proof/nl_shared_test.ml)
+compares all program bits, token lists and closed implications and checks
+that no observations were added. It now runs at the end of `make nl-many`.
