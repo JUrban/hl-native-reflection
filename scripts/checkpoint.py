@@ -72,7 +72,7 @@ def stamp(files):
 
 
 def proof_directories():
-    return [ROOT / "proof", BUILD / "nl"]
+    return [ROOT / "proof", BUILD / "nl", BUILD / "nl/Multivariate"]
 
 
 def dependencies(loaded):
