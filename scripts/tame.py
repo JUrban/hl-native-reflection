@@ -37,3 +37,8 @@ sp.run(["python3", build/"fly/tame-candle/src/gen2.py", out/"walk7.sx",
 final = sp.check_output(["git", "show", f"{pin}:tame-candle/runs/rebuild/final2.ml"],
                         text=True, cwd=build/"fly")
 (out/"seed.ml").write_text(final[final.index("let tg_suc_thm"):final.index("let tg_state_inj")])
+
+(out/"parts7.sx").write_bytes((build.parent/"src/parts7.sx").read_bytes())
+sp.run(["python3", build/"fly/tame-candle/src/gen2.py", out/"parts7.sx",
+        out/"parts7.ml", "NC_PARTS7"], check=True)
+(out/"rn7_arch.ml").write_text(read("rn7_arch"))

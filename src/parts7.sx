@@ -1,0 +1,27 @@
+; A path is stored backwards, with a start and a width per level.
+; A zero width denotes the whole suffix, including any unexpected children.
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(use walk7.sx)
+(rec drop7 ((l (L gt7)) (i N)) (L gt7) (nil gt7) (h t)
+  (if (= i 0) (cons h t) (drop7 t (- i 1))))
+(rec first7 ((l (L gt7)) (n N)) (L gt7) (nil gt7) (h t)
+  (if (= n 0) (nil gt7) (cons h (first7 t (- n 1)))))
+(def kids7 ((l (L gt7)) (szs (L N))) (L gt7)
+  (fst (node7 l (nil hint) szs (nil fgr))))
+(rec part7 ((path (L (P N N))) (stk (L gt7)) (szs (L N))) (L gt7) stk (h t)
+  (let ((kids (kids7 (part7 t stk szs) szs))
+        (rest (drop7 kids (fst h))))
+    (if (= (snd h) 0) rest (first7 rest (snd h)))))
+(def checkpart7 ((path (L (P N N))) (stk (L gt7)) (szs (L N)) (branch B)
+                 (fuel (L N)) (hs (L hint)) (arch (L fgr))) B
+  (let ((l (part7 path stk szs)))
+    (if branch
+      (and (isnily (tly l)) (fst (snd (snd (node7 l (nil hint) szs (nil fgr))))))
+      (not (= (walk7 fuel l hs szs arch) 0)))))
