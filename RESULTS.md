@@ -79,9 +79,10 @@ medians of 0.548 s and 1.979 s for million-bit native and derived addition,
 respectively. Native multiplication took 1.028 s and the derived trial
 hit the 30 s limit again. Other proof loads ran on this shared host.
 
-The [processor comparison log](results/cosim.txt) records 96 passing
-cases against the pinned s2n-bignum simulator. There were 20 register
-examples, five memory examples with addresses redirected to a test buffer,
+The [processor comparison log](results/cosim.txt) records 114 passing
+cases against the pinned s2n-bignum simulator. The [inventory](results/forms.md)
+covers the six A1 programs, the A2 loop and the interpreter shared by
+A3 and A4. There were 37 register examples, six memory examples with addresses redirected to a test buffer,
 68 short branch sequences, two stack sequences and one call/return sequence.
 The counter includes branch forms beyond those required here. The
 [driver](scripts/cosim.ml) rejects traps, skipped cases and mismatches.
@@ -128,8 +129,7 @@ The [machine proof](proof/mini_machine.ml) covers all inputs to the 72-byte
 specified maximum. It replays in a fresh stock HOL Light process as part
 of `make mini-stock`. The only new step in the other HOL Light session is
 the observation under [the same trust assumptions](TRUST.md) as A1.
-No Candle result enters HOL Light. The A1 processor samples cover only the
-instruction forms listed there.
+No Candle result enters HOL Light. The [processor samples](results/forms.md) now include the loop.
 
 ### What if the loop has 32 times as many boxes?
 

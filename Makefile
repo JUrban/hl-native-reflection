@@ -37,7 +37,10 @@ test-transport: build/monitor
 test-altered: build/monitor
 	scripts/replay.sh altered
 
-cosim:
+build/mini.bin: build/mini.o
+	objcopy -O binary --only-section=.text $< $@
+
+cosim: build/mini.bin build/vm.bin
 	scripts/cosim.sh
 
 build/ncbench.cmo: scripts/ncbench.ml

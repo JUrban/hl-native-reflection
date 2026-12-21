@@ -1,4 +1,4 @@
-"""Inventory the actual A1 images. Adapted from verified-holtrace/tests/forms.py."""
+"""Inventory the native images. Adapted from verified-holtrace/tests/forms.py."""
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -41,7 +41,7 @@ def form(raw, insn):
                 kind = "i16"
             elif op == "movabs":
                 kind = "i64"
-            elif op in ("bt", "bts", "shl", "shr") or code[0] in (0x2c, 0x3c, 0x80, 0x83, 0x6b, 0xc6):
+            elif op in ("bt", "bts", "shl", "shr", "shrd") or code[0] in (0x2c, 0x3c, 0x80, 0x83, 0x6b, 0xc6):
                 kind = "i8"
             else:
                 kind = "i32"
@@ -100,7 +100,7 @@ def samples(key, rows):
 
 groups = defaultdict(list)
 pool = {"reg": [], "mem": []}
-print("# A1 instruction forms")
+print("# Native instruction forms")
 print()
 print("Counts include each instruction once per program. The tests sample each")
 print("form with a safe address for memory operands. Branches, PUSH, POP and")
@@ -109,9 +109,13 @@ print("INT3 observation is covered separately in [the proof](../proof/observe.ml
 print()
 print("| Program | Bytes | Instructions | SHA-256 |")
 print("| --- | ---: | ---: | --- |")
+images = {}
 for line in Path("results/a1-images.txt").read_text().splitlines():
     name, data = line.split()
-    image = bytes.fromhex(data)
+    images[name] = bytes.fromhex(data)
+for name in ("mini", "vm"):
+    images[name] = Path(f"build/{name}.bin").read_bytes()
+for name, image in images.items():
     insns = list(decode(image))
     for off, raw, insn in insns:
         if insn.startswith("j"):

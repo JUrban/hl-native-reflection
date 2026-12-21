@@ -2,24 +2,42 @@ PASS register [4,ADC (% rax) (Imm8 (word 0))]
 PASS register [3,ADC (% r14) (% rdx)]
 PASS register [4,ADD (% r12) (Imm8 (word 8))]
 PASS register [3,ADD (% rdx) (% rcx)]
+PASS register [3,AND (% esi) (Imm8 (word 1))]
 PASS register [7,AND (% rcx) (Imm32 (word 255))]
 PASS register [4,CMOV Condition_B (% rax) (% rdx)]
+PASS register [4,CMOV Condition_Z (% rax) (% rdx)]
 PASS register [4,CMOV Condition_NZ (% rax) (% r8)]
+PASS register [3,CMP (% edi) (Imm8 (word 5))]
+PASS register [7,CMP (% rdi) (Imm32 (word 1073741825))]
+PASS register [4,CMP (% rdx) (Imm8 (word 255))]
 PASS register [3,CMP (% rax) (% rdx)]
+PASS register [2,DEC (% ecx)]
 PASS register [3,DEC (% r8)]
 PASS register [4,ENDBR64]
+PASS register [4,IMUL3 (% rcx) (% rcx,% rdx)]
 PASS register [3,INC (% rdx)]
 PASS register [4,LEA (% r12) (%%% (rcx,3,rax))]
 PASS register [5,MOV (% eax) (Imm32 (word 1))]
+PASS register [2,MOV (% esi) (% ecx)]
+PASS register [7,MOV (% rdx) (Imm32 (word 4294967295))]
 PASS register [3,MOV (% rcx) (% rax)]
+PASS register [10,MOV (% rbx) (Imm64 (word 281474976710656))]
+PASS register [4,MOVZX (% edi) (% r10b)]
+PASS register [3,MUL2 (% rdx,% rax) (% r8)]
 PASS register [3,OR (% rax) (% rdx)]
+PASS register [3,SBB (% rdx) (% r9)]
+PASS register [3,SHL (% ecx) (Imm8 (word 5))]
+PASS register [3,SHR (% rcx) (Imm8 (word 1))]
 PASS register [4,SHR (% rax) (Imm8 (word 8))]
+PASS register [5,SHRD (% rax) (% rdx) (Imm8 (word 40))]
 PASS register [3,SUB (% rax) (% rdx)]
+PASS register [2,TEST (% edi) (% edi)]
 PASS register [3,TEST (% rax) (% rax)]
 PASS register [2,XOR (% edx) (% edx)]
 PASS register [3,XOR (% r10) (% r10)]
 PASS memory [5,ADC (% rax) (Memop Quadword (%% (rsp,32)))]
 PASS memory [6,BSF (% rdx) (Memop Quadword (%% (rsp,32)))]
+PASS memory [9,MOV (Memop Quadword (%% (rsp,32))) (Imm32 (word 0))]
 PASS memory [5,MOV (Memop Quadword (%% (rsp,32))) (% rax)]
 PASS memory [5,MOV (% rax) (Memop Quadword (%% (rsp,32)))]
 PASS memory [5,MUL2 (% rdx,% rax) (Memop Quadword (%% (rsp,32)))]
@@ -242,15 +260,12 @@ PASS branch [2,JUMP Unconditional (Imm8 (word 2)); 2,JUMP Unconditional (Imm8 (w
 PASS branch [5,JUMP Unconditional (Imm32 (word 5));
  5,JUMP Unconditional (Imm32 (word 5));
  5,JUMP Unconditional (Imm32 (word 4294967286))]
-PASS stack [5,LEA (% rsp) (%% (rsp,16)); 1,PUSH (% rbx);
+PASS stack [5,LEA (% rsp) (%% (rsp,16)); 2,PUSH (% r15);
  5,LEA (% rsp) (%% (rsp,18446744073709551608))]
-PASS stack [5,LEA (% rsp) (%% (rsp,16)); 4,MOV (% rax) (Memop Quadword (%% (rsp,0)));
- 4,MOV (Memop Quadword (%% (rsp,0))) (% rsp); 1,POP (% rsp);
- 4,MOV (Memop Quadword (%% (rsp,0))) (% rax);
- 5,LEA (% rsp) (%% (rsp,18446744073709551600))]
-PASS call [5,LEA (% rsp) (%% (rsp,16)); 5,CALL (Imm32 (word 27));
- 7,LEA (% r12) (Riprel (word 18446744073608119030));
- 5,SUB (% r12) (Memop Quadword (%% (rsp,18446744073709551608)));
- 5,MOV (Memop Quadword (%% (rsp,18446744073709551608))) (% r12);
- 3,CMP (% r12) (% r12); 5,LEA (% rsp) (%% (rsp,18446744073709551600));
- 2,JUMP Unconditional (Imm8 (word 1)); 1,RET]
+PASS stack [5,LEA (% rsp) (%% (rsp,16)); 2,POP (% r13);
+ 5,LEA (% rsp) (%% (rsp,18446744073709551592))]
+PASS call [5,LEA (% rsp) (%% (rsp,16)); 2,JUMP Unconditional (Imm8 (word 1)); 1,RET;
+ 5,CALL (Imm32 (word 4294967290)); 7,LEA (% r10) (Riprel (word 1566087948));
+ 5,SUB (% r10) (Memop Quadword (%% (rsp,18446744073709551608)));
+ 5,MOV (Memop Quadword (%% (rsp,18446744073709551608))) (% r10);
+ 3,CMP (% r10) (% r10); 5,LEA (% rsp) (%% (rsp,18446744073709551600))]
