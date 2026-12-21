@@ -1,4 +1,4 @@
-needs "../../proof/nl_jet_compile.ml";;
+needs "../../proof/nl_prefix.ml";;
 needs "../nl/nc_sample.ml";;
 
 (* Export only the bytes of a numeral already in the resulting theorem. *)
@@ -17,7 +17,7 @@ let nc_export_program path count tm =
   output_bytes out bytes; close_out out;;
 
 let nc_sample_check () =
-  let n,x,th = nc_main nc_jets `tokens:cval` nc_sample in
+  let n,x,th = nc_instantiate (nc_jet_prefix ()) `tokens:cval` nc_sample in
   if hyp th <> [] then failwith "unresolved program";
   Printf.printf "NC_SAMPLE_WORDS %d\n%!" n;
   nc_export_program "../sample.vm" n x;
