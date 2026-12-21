@@ -72,9 +72,15 @@ def report(v4, extras):
     require(len(seen) == len(records), "missing rows")
     require({k:len(v) for k,v in data.items()} == expected["routes"], "route counts")
     routes = {k:summarize(v,k) for k,v in data.items()}
+    groups = {}
+    lo = 1
+    for hi in [1,50,500,1150,max(int(r["leaves"]) for r in data["v4"])]:
+        members = [r for r in data["v4"] if lo <= int(r["leaves"]) <= hi]
+        groups[f"{lo}-{hi}"] = summarize(members, "v4")
+        lo = hi + 1
     require(sum(v["calls"] for v in routes.values()) == 23204, "observation counts")
     return dict(records=len(seen), observations=sum(v["calls"] for v in routes.values()),
-                routes=routes, corpus_sha256=expected["inventory_sha256"])
+                routes=routes, v4_leaves=groups, corpus_sha256=expected["inventory_sha256"])
 
 
 if __name__ == "__main__":

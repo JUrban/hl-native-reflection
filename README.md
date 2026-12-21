@@ -14,9 +14,11 @@ There is no new trace rule in this phase.
 The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
 uses a proved 72-byte loop to bound a polynomial over a real interval.
 [The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
-It has proved individual inequalities and an eight-case family from stored
-certificates. The full corpus run is in progress. The same interpreter has
-also [classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
+All **23,242 nonlinear records** passed as individual HOL theorems across
+separate sessions. Of these, 51 use only the source verifier. The [full
+accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
+compares per-record times with Candle. The same interpreter has also
+[classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
 
@@ -45,6 +47,9 @@ make nl-proof          # longer replay including real analysis
 make nl-source-proof   # link a program to the Flyspeck statement
 make vm-proof          # stock HOL proof about the 987 interpreter bytes
 make nl-native         # one record and a full eight-case source family
+make nl-fleet WORKERS=4 FOLDER=v4  # long replay in a new directory
+make tame-bench        # both C controls for triangles
+make tame-identify     # compare the four lists with the full Flyspeck archive
 make tame-stock        # the two program implications for the triangle case
 make tame-native       # discharge both and check the classification theorem
 make lp-survey lp-proof  # count the LP inputs and prove the general lemma

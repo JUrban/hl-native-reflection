@@ -20,9 +20,9 @@ The [inventory](results/nl-inventory.json) is a file check only. The script
 joins the parameter list, final table and two result archives by record.
 For 5,196 older certificates there is a replacement V4 result with the same
 source, index and reported statement digest. The replacements keep the
-statements fixed according to those reports. We still need to reconstruct
-the HOL terms and compare each theorem to its target. The digests serve
-only as cross-checks.
+statements fixed according to those reports. The replay reconstructs the HOL
+terms and compares each theorem to its target. The digests serve only
+as cross-checks.
 
 | Route | Records | Work to check |
 |---|---:|---|
@@ -175,7 +175,8 @@ inequalities, with no recombination of the source cases.
 
 `make nl-fleet WORKERS=4 FOLDER=v4` starts a fresh HOL Light session and
 uses a new directory under `build/`. Choose a fresh name for each run.
-This target is under test. The complete run is still in progress.
+The development run is complete. A fresh run using the wider reciprocal
+for every ordinary case is in progress.
 
 The [scheduler](scripts/nl_batch.py) groups up to 24 stored certificates
 or about 16,000 leaves per worker invocation. Each worker inherits the
@@ -234,6 +235,48 @@ digest is of our printed theorem and depends on printer settings. It is
 not compared with Candle's digest. The actual statement check in HOL is
 alpha-equivalence to the generated case, with no hypotheses.
 
-The standard V4 run has 22,223 audited successes in completed batches.
-The remaining 959 records include the largest trees and calls that reached
-the shorter monitor's limit. No rejected call contributes a theorem.
+## How many records passed?
+
+All **23,242** records passed across the development sessions. The
+[summary](results/nl-summary.json) accounts for 23,204 native observations.
+These are successes contributing to the recorded results. Earlier probes,
+the nine-case regression run and unsuccessful attempts are excluded.
+There is no theorem joining all the inequalities in a single session.
+The inventory, logging and timing tools are separate from the HOL proofs.
+
+| Leaves per ordinary record | Records | Prepare in HOL (s) | Native inference and final MP (s) | Upstream Candle (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 15 | 17.85 | 3.56 | 6.17 |
+| 2–50 | 1,219 | 2,521.45 | 512.11 | 1,323.81 |
+| 51–500 | 14,934 | 20,558.85 | 22,106.66 | 64,031.80 |
+| 501–1,150 | 3,356 | 5,626.16 | 12,754.64 | 36,320.85 |
+| 1,151–34,610 | 3,658 | 9,421.80 | 52,607.90 | 132,971.91 |
+| Total | 23,182 | 38,146.12 | 87,984.88 | 234,654.54 |
+
+The **35.04 hours** here and **65.18 hours** in the selected upstream V4
+rows are sums of per-record wall times. The smaller trees cost more here.
+For large trees the relation reverses. See [the host and load notes](RESULTS.md#a3--can-a-native-call-prove-a-real-inequality).
+Workers overlapped on a shared host, in groups of up to 36. These totals
+exclude startup, the common proof, generating the source family, reading
+certificates, printing and checking the final statement, and retry time.
+Record 16608 had the largest tree and the longest successful call
+(187.48 s). It was one of 959 records in the final 454 batches.
+No batch in that last group reported a failure.
+
+Of the ordinary records, 16,146 used the original fast compiler and the
+rest used the wider reciprocal. Two closed cases and twenty other early
+refusals were repaired before collection. We retained only successful
+proofs and reran cases which hit the short timeout using the longer
+monitor. The [full ordinary table](results/nl-v4.tsv.gz) has one line per
+record in global order. SHA-256 of the decompressed TSV is
+`0e584f5ba474c637c4e27066934046726adff4a2a42503263c3861057c623c38`.
+
+After `make corpus`, check the stored tables independently of the prover.
+
+```sh
+python3 scripts/nl_summary.py results/nl-v4.tsv.gz results/nl-extras.tsv | diff -u results/nl-summary.json -
+```
+
+This checks the disjoint union, selected inputs, source indices,
+available upstream timings and observation counts. Rebuilding the
+theorems requires the fleet replay.
