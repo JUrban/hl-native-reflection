@@ -37,7 +37,7 @@ def run(name, cmd, sources, route):
         for raw in p.stdout:
             now = time.perf_counter_ns()
             log.write(raw)
-            line = raw.decode(errors="replace").strip().removeprefix("# ")
+            line = raw.decode(errors="replace").strip().removeprefix("# ").lstrip()
             if err.match(line):
                 errors.append(line)
             if line.startswith("NC_BEGIN "):
