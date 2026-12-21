@@ -233,7 +233,10 @@ def main():
                     proc.stdin.flush()
         finally:
             proc.stdin.close()
-            result = proc.wait(timeout=45)
+            # With piped REPL input, EOF can arrive while HOL is still
+            # proving the last phrase. Only the noninteractive case has
+            # a known completion marker before stdin closes.
+            result = proc.wait(timeout=None if opt.repl else 45)
     if opt.repl:
         reader.join()
     if result:
