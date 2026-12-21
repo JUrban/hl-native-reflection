@@ -50,4 +50,5 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)'
 fi
 python3 scripts/nl_report.py "$dir" --table "$dir/results.tsv"
 python3 scripts/nl_aux_report.py "$log" --table "$dir/extras.tsv"
+python3 scripts/nl_summary.py "$dir/results.tsv" "$dir/extras.tsv" | tee "$dir/summary.json"
 sha256sum build/vm.bin "$dir/results.tsv" "$dir/extras.tsv"
