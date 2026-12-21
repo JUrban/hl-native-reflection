@@ -1,0 +1,827 @@
+{
+  "cycles": {
+    "event": "cycles:u",
+    "labels": {
+      ".Ladd": 6785,
+      ".Lbit": 5791,
+      ".Lcond": 854,
+      ".Ldivide": 2937,
+      ".Lequal": 296,
+      ".Lfst": 18850,
+      ".Lhalf": 108,
+      ".Linput": 2,
+      ".Lispair": 149,
+      ".Ljump": 1202,
+      ".Lless": 255,
+      ".Llit": 3071,
+      ".Llong": 66,
+      ".Lloop": 267978,
+      ".Lmul": 3643,
+      ".Lnext": 5346,
+      ".Lone": 331,
+      ".Lpair": 9263,
+      ".Lpush": 129589,
+      ".Lreturn": 1621,
+      ".Lsnd": 18025,
+      ".Lsub": 1950,
+      ".Lsubtract": 4917,
+      ".Lzero": 724,
+      "outside": 112
+    },
+    "period": 1000003,
+    "record": 16608,
+    "samples": 483865
+  },
+  "interpreter": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "records": {
+    "10171": {
+      "bin_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "executed": 47850,
+      "leaves": 1,
+      "packing_s": {
+        ".bin": [
+          4e-06,
+          1e-06,
+          1e-06,
+          1e-06,
+          1e-06
+        ],
+        ".vm": [
+          0.144691,
+          0.143674,
+          0.144469,
+          0.143671,
+          0.142963
+        ]
+      },
+      "per_function": {
+        "literals": 227,
+        "nc_divrem": 0,
+        "nl_and": 99,
+        "nl_atn_poly": 0,
+        "nl_badd": 0,
+        "nl_baddn": 7564,
+        "nl_batn": 0,
+        "nl_bdouble": 0,
+        "nl_bgtm1": 0,
+        "nl_bhalf": 0,
+        "nl_binvpos": 0,
+        "nl_bmat": 0,
+        "nl_bmat0": 0,
+        "nl_bmatx": 0,
+        "nl_bmul": 15484,
+        "nl_bmulraw": 0,
+        "nl_bneg": 672,
+        "nl_bnegtest": 12,
+        "nl_bnorm": 0,
+        "nl_bpos": 0,
+        "nl_brecip": 0,
+        "nl_bround": 0,
+        "nl_bsmall": 0,
+        "nl_bsq": 0,
+        "nl_bsqraw": 0,
+        "nl_bsqrt": 0,
+        "nl_bsub": 0,
+        "nl_bsubn": 2604,
+        "nl_cellok4": 11,
+        "nl_cert4": 45,
+        "nl_dmat_poly": 0,
+        "nl_eleft": 0,
+        "nl_eright": 0,
+        "nl_gmul": 0,
+        "nl_hmul": 0,
+        "nl_isqrt": 0,
+        "nl_isqrt_loop": 0,
+        "nl_isqrt_step": 0,
+        "nl_jcomplete": 5040,
+        "nl_kadd": 105,
+        "nl_katn2": 0,
+        "nl_kconst": 0,
+        "nl_ketok3": 15,
+        "nl_kinv2": 0,
+        "nl_kmat": 0,
+        "nl_kmul": 0,
+        "nl_kmulv": 102,
+        "nl_kmulv1": 26,
+        "nl_kmulv2": 13,
+        "nl_kmulv3": 26,
+        "nl_kmulv4": 0,
+        "nl_kmulv5": 13,
+        "nl_kmulv6": 0,
+        "nl_kneg": 18,
+        "nl_kscale": 10,
+        "nl_ksqrt2": 0,
+        "nl_ksub": 45,
+        "nl_kvar": 115,
+        "nl_kvar1": 7,
+        "nl_kvar2": 7,
+        "nl_kvar3": 7,
+        "nl_kvar4": 7,
+        "nl_kvar5": 7,
+        "nl_kvar6": 7,
+        "nl_left": 0,
+        "nl_mat_poly": 0,
+        "nl_nth": 951,
+        "nl_right": 0,
+        "nl_run4": 481,
+        "nl_step4": 1007,
+        "nl_tadd": 3927,
+        "nl_tatnop2": 0,
+        "nl_tcomp": 0,
+        "nl_tconst": 0,
+        "nl_tinvop2": 0,
+        "nl_tmatop": 0,
+        "nl_tmul": 0,
+        "nl_tmulv1": 978,
+        "nl_tmulv2": 518,
+        "nl_tmulv3": 1094,
+        "nl_tmulv4": 0,
+        "nl_tmulv5": 605,
+        "nl_tmulv6": 0,
+        "nl_tneg": 646,
+        "nl_tscale": 351,
+        "nl_tsqrtop2": 0,
+        "nl_tsub": 1683,
+        "nl_tvar1": 173,
+        "nl_tvar2": 174,
+        "nl_tvar3": 175,
+        "nl_tvar4": 176,
+        "nl_tvar5": 177,
+        "nl_tvar6": 177,
+        "nl_up": 2268,
+        "startup": 1
+      },
+      "per_opcode": {
+        "add": 3977,
+        "cond": 366,
+        "copy": 13644,
+        "div": 644,
+        "equal": 215,
+        "fst": 6317,
+        "halt": 1,
+        "ispair": 79,
+        "jump": 2055,
+        "less": 50,
+        "literal": 4084,
+        "mod": 0,
+        "mul": 1970,
+        "pair": 2443,
+        "return": 954,
+        "snd": 9788,
+        "sub": 1263
+      },
+      "stages": {
+        "apply": {
+          "children": 0.006428,
+          "self": 0.401243,
+          "wall": 0.407695
+        },
+        "bytecode": {
+          "children": -0.0,
+          "self": 0.876115,
+          "wall": 0.876147
+        },
+        "contract": {
+          "children": -0.0,
+          "self": 0.07202,
+          "wall": 0.072012
+        },
+        "join": {
+          "children": 0.0,
+          "self": 4.3e-05,
+          "wall": 3.9e-05
+        },
+        "source": {
+          "children": -0.0,
+          "self": 0.344798,
+          "wall": 0.344812
+        },
+        "tokens": {
+          "children": -0.0,
+          "self": 0.0035,
+          "wall": 0.003495
+        }
+      },
+      "tokens": 1,
+      "vm_sha256": "a26fa18c31d9ea3c0354489c6331e0f3539e99486d6866a3774e2317b1c06536",
+      "words": 12535
+    },
+    "13067": {
+      "bin_sha256": "ed7e311706755739996ce12e4191045fc317b4798362590f27ebb3d5a4c27fa3",
+      "executed": 162138372,
+      "leaves": 146,
+      "packing_s": {
+        ".bin": [
+          0.003526,
+          0.002689,
+          0.002706,
+          0.002776,
+          0.002758
+        ],
+        ".vm": [
+          0.159722,
+          0.159112,
+          0.159473,
+          0.164329,
+          0.16298
+        ]
+      },
+      "per_function": {
+        "literals": 1943,
+        "nc_divrem": 1191876,
+        "nl_and": 497268,
+        "nl_atn_poly": 76291,
+        "nl_badd": 9002637,
+        "nl_baddn": 8979584,
+        "nl_batn": 45632,
+        "nl_bdouble": 179496,
+        "nl_bgtm1": 15768,
+        "nl_bhalf": 136896,
+        "nl_binvpos": 695261,
+        "nl_bmat": 62031,
+        "nl_bmat0": 30131,
+        "nl_bmatx": 16807,
+        "nl_bmul": 33939743,
+        "nl_bmulraw": 32232420,
+        "nl_bneg": 217452,
+        "nl_bnegtest": 1752,
+        "nl_bnorm": 0,
+        "nl_bpos": 24324,
+        "nl_brecip": 595938,
+        "nl_bround": 8041680,
+        "nl_bsmall": 36283,
+        "nl_bsq": 0,
+        "nl_bsqraw": 0,
+        "nl_bsqrt": 532598,
+        "nl_bsub": 0,
+        "nl_bsubn": 5015242,
+        "nl_cellok4": 1606,
+        "nl_cert4": 10920,
+        "nl_dmat_poly": 260789,
+        "nl_eleft": 5220,
+        "nl_eright": 5220,
+        "nl_gmul": 367920,
+        "nl_hmul": 2391480,
+        "nl_isqrt": 2340954,
+        "nl_isqrt_loop": 3350590,
+        "nl_isqrt_step": 1711998,
+        "nl_jcomplete": 11773440,
+        "nl_kadd": 140160,
+        "nl_katn2": 0,
+        "nl_kconst": 4088,
+        "nl_ketok3": 2190,
+        "nl_kinv2": 33288,
+        "nl_kmat": 16644,
+        "nl_kmul": 91980,
+        "nl_kmulv": 52560,
+        "nl_kmulv1": 15184,
+        "nl_kmulv2": 15184,
+        "nl_kmulv3": 15184,
+        "nl_kmulv4": 0,
+        "nl_kmulv5": 0,
+        "nl_kmulv6": 0,
+        "nl_kneg": 3942,
+        "nl_kscale": 83220,
+        "nl_ksqrt2": 24966,
+        "nl_ksub": 70080,
+        "nl_kvar": 6132,
+        "nl_kvar1": 1022,
+        "nl_kvar2": 1022,
+        "nl_kvar3": 1022,
+        "nl_kvar4": 0,
+        "nl_kvar5": 0,
+        "nl_kvar6": 0,
+        "nl_left": 2890,
+        "nl_mat_poly": 210917,
+        "nl_nth": 8078034,
+        "nl_right": 2890,
+        "nl_run4": 677732,
+        "nl_step4": 1675058,
+        "nl_tadd": 5241984,
+        "nl_tatnop2": 0,
+        "nl_tcomp": 2881602,
+        "nl_tconst": 96360,
+        "nl_tinvop2": 108624,
+        "nl_tmatop": 42924,
+        "nl_tmul": 5742180,
+        "nl_tmulv1": 571152,
+        "nl_tmulv2": 605024,
+        "nl_tmulv3": 638896,
+        "nl_tmulv4": 0,
+        "nl_tmulv5": 0,
+        "nl_tmulv6": 0,
+        "nl_tneg": 141474,
+        "nl_tscale": 2921022,
+        "nl_tsqrtop2": 103806,
+        "nl_tsub": 2620992,
+        "nl_tvar1": 25258,
+        "nl_tvar2": 25404,
+        "nl_tvar3": 25550,
+        "nl_tvar4": 0,
+        "nl_tvar5": 0,
+        "nl_tvar6": 0,
+        "nl_up": 5331540,
+        "startup": 1
+      },
+      "per_opcode": {
+        "add": 14622057,
+        "cond": 1788121,
+        "copy": 51633938,
+        "div": 2486370,
+        "equal": 323279,
+        "fst": 19116347,
+        "halt": 1,
+        "ispair": 708586,
+        "jump": 8174119,
+        "less": 668273,
+        "literal": 13934003,
+        "mod": 42567,
+        "mul": 8215582,
+        "pair": 6722938,
+        "return": 3756054,
+        "snd": 26336036,
+        "sub": 3610101
+      },
+      "stages": {
+        "apply": {
+          "children": 3.057812,
+          "self": 0.466462,
+          "wall": 3.524528
+        },
+        "bytecode": {
+          "children": 0.0,
+          "self": 1.429491,
+          "wall": 1.429551
+        },
+        "contract": {
+          "children": 0.0,
+          "self": 0.073591,
+          "wall": 0.073589
+        },
+        "join": {
+          "children": -0.0,
+          "self": 4.1e-05,
+          "wall": 3.7e-05
+        },
+        "source": {
+          "children": 0.0,
+          "self": 1.576098,
+          "wall": 1.576144
+        },
+        "tokens": {
+          "children": 0.0,
+          "self": 0.012418,
+          "wall": 0.012412
+        }
+      },
+      "tokens": 291,
+      "vm_sha256": "d53e3cd6bdbee45dbee0c0373477324ce7b8d575468da1f8b642814115b38c5f",
+      "words": 14251
+    },
+    "13068": {
+      "bin_sha256": "fa6ce939ca040b235a1a6850d243e0c0bd71a3320cd01542f79bd1b43170a7ed",
+      "leaves": 63,
+      "stages": {
+        "apply": {
+          "children": 1.355102,
+          "self": 0.45965,
+          "wall": 1.814853
+        },
+        "bytecode": {
+          "children": -0.0,
+          "self": 1.003369,
+          "wall": 1.003399
+        },
+        "contract": {
+          "children": -0.0,
+          "self": 0.060042,
+          "wall": 0.060035
+        },
+        "join": {
+          "children": -0.0,
+          "self": 4.4e-05,
+          "wall": 3.9e-05
+        },
+        "source": {
+          "children": -0.0,
+          "self": 1.897038,
+          "wall": 1.897193
+        },
+        "tokens": {
+          "children": -0.0,
+          "self": 0.007184,
+          "wall": 0.007177
+        }
+      },
+      "tokens": 125,
+      "vm_sha256": "0785617cbdc847e313214816fa8dd8aabfd47abbd5c7f280e35f20c5843e6319",
+      "words": 14251
+    },
+    "13069": {
+      "bin_sha256": "62638cfbb120b5bc138dfb3cae719d3643d6ba487270e2394446dbf05c3c4f59",
+      "leaves": 55,
+      "stages": {
+        "apply": {
+          "children": 1.172754,
+          "self": 0.457379,
+          "wall": 1.630221
+        },
+        "bytecode": {
+          "children": -0.0,
+          "self": 1.066973,
+          "wall": 1.067003
+        },
+        "contract": {
+          "children": -0.0,
+          "self": 0.070462,
+          "wall": 0.070456
+        },
+        "join": {
+          "children": 0.0,
+          "self": 4.4e-05,
+          "wall": 4e-05
+        },
+        "source": {
+          "children": -0.0,
+          "self": 1.629663,
+          "wall": 1.629708
+        },
+        "tokens": {
+          "children": -0.0,
+          "self": 0.007454,
+          "wall": 0.007448
+        }
+      },
+      "tokens": 109,
+      "vm_sha256": "be12c0b5fa99217ea523862f49ff68fae9c11972a1787cd4ef13d663bc3a85ed",
+      "words": 14251
+    },
+    "13070": {
+      "bin_sha256": "858c4edfba6e7e60c582f063eab81ae92c2ec1471881f24ad15862d9be603b22",
+      "leaves": 61,
+      "stages": {
+        "apply": {
+          "children": 1.302453,
+          "self": 0.434008,
+          "wall": 1.736518
+        },
+        "bytecode": {
+          "children": 0.0,
+          "self": 0.884113,
+          "wall": 0.884167
+        },
+        "contract": {
+          "children": 0.0,
+          "self": 0.065224,
+          "wall": 0.065217
+        },
+        "join": {
+          "children": 0.0,
+          "self": 4.4e-05,
+          "wall": 4e-05
+        },
+        "source": {
+          "children": 0.0,
+          "self": 1.845886,
+          "wall": 1.845949
+        },
+        "tokens": {
+          "children": 0.0,
+          "self": 0.007287,
+          "wall": 0.007282
+        }
+      },
+      "tokens": 121,
+      "vm_sha256": "f807d098df91b6dd01031b80919f2eff6394a0db896d217fc86ee1f498ef716c",
+      "words": 14251
+    },
+    "13071": {
+      "bin_sha256": "e9a7a396759ace93dffab7f7635c551a5be3fdc6ee82eef6b41f337231decf2d",
+      "leaves": 61,
+      "stages": {
+        "apply": {
+          "children": 1.299393,
+          "self": 0.427395,
+          "wall": 1.72687
+        },
+        "bytecode": {
+          "children": 0.0,
+          "self": 0.903052,
+          "wall": 0.903092
+        },
+        "contract": {
+          "children": 0.0,
+          "self": 0.050743,
+          "wall": 0.050737
+        },
+        "join": {
+          "children": 0.0,
+          "self": 4.1e-05,
+          "wall": 3.8e-05
+        },
+        "source": {
+          "children": 0.0,
+          "self": 1.666257,
+          "wall": 1.666282
+        },
+        "tokens": {
+          "children": 0.0,
+          "self": 0.007114,
+          "wall": 0.007109
+        }
+      },
+      "tokens": 121,
+      "vm_sha256": "28d43ea2559f13952c64a4ebcb1afea9882322bb0dcef28f35e5ddc583ece706",
+      "words": 14251
+    },
+    "13072": {
+      "bin_sha256": "60eb3e34a0e03c6030bfa6a05e7489241f03ef51f60cb4802386e03994728370",
+      "leaves": 81,
+      "stages": {
+        "apply": {
+          "children": 1.729398,
+          "self": 0.419657,
+          "wall": 2.149234
+        },
+        "bytecode": {
+          "children": 0.0,
+          "self": 0.898584,
+          "wall": 0.898596
+        },
+        "contract": {
+          "children": 0.0,
+          "self": 0.059483,
+          "wall": 0.059489
+        },
+        "join": {
+          "children": 0.0,
+          "self": 4.3e-05,
+          "wall": 3.9e-05
+        },
+        "source": {
+          "children": 0.0,
+          "self": 1.826353,
+          "wall": 1.826436
+        },
+        "tokens": {
+          "children": 0.0,
+          "self": 0.008144,
+          "wall": 0.008139
+        }
+      },
+      "tokens": 161,
+      "vm_sha256": "1d91f567d22fbc8ad5ab0306e4085d72d7d7f15797915088d11678db8f887727",
+      "words": 14251
+    },
+    "13073": {
+      "bin_sha256": "816e77bd73e6e64c944fdbbeca2e6b7d5ffd5fba77063c7a36ae1414f174bfb3",
+      "leaves": 36,
+      "stages": {
+        "apply": {
+          "children": 0.766903,
+          "self": 0.410519,
+          "wall": 1.177472
+        },
+        "bytecode": {
+          "children": 0.0,
+          "self": 1.002803,
+          "wall": 1.002839
+        },
+        "contract": {
+          "children": 0.0,
+          "self": 0.06281,
+          "wall": 0.062802
+        },
+        "join": {
+          "children": -0.0,
+          "self": 4.2e-05,
+          "wall": 3.8e-05
+        },
+        "source": {
+          "children": 0.0,
+          "self": 1.880292,
+          "wall": 1.880373
+        },
+        "tokens": {
+          "children": 0.0,
+          "self": 0.00579,
+          "wall": 0.005785
+        }
+      },
+      "tokens": 71,
+      "vm_sha256": "a0b7a9168e92be4b4415fd379312660a8187ad4d7e7bce6a6da61b09625f227b",
+      "words": 14251
+    },
+    "13074": {
+      "bin_sha256": "98905b8a17a2959b39182a017283f1c5ff0339c12bf9beacf110413086815345",
+      "leaves": 71,
+      "stages": {
+        "apply": {
+          "children": 1.515691,
+          "self": 0.408378,
+          "wall": 1.924157
+        },
+        "bytecode": {
+          "children": -0.0,
+          "self": 0.873291,
+          "wall": 0.873315
+        },
+        "contract": {
+          "children": -0.0,
+          "self": 0.062267,
+          "wall": 0.062267
+        },
+        "join": {
+          "children": -0.0,
+          "self": 4.4e-05,
+          "wall": 3.9e-05
+        },
+        "source": {
+          "children": -0.0,
+          "self": 1.585583,
+          "wall": 1.585646
+        },
+        "tokens": {
+          "children": -0.0,
+          "self": 0.007512,
+          "wall": 0.007507
+        }
+      },
+      "tokens": 141,
+      "vm_sha256": "9ca44e07daec1562bcd7d5b92e776cf73959a044dd14c100ef09b8bac0dfac95",
+      "words": 14251
+    },
+    "16608": {
+      "bin_sha256": "b6bd9fe1a046e263b5746f72ae0a742d78c7bdbdf0872cd157b13c6489b9eb2f",
+      "executed": 14270404836,
+      "leaves": 34610,
+      "packing_s": {
+        ".bin": [
+          0.654967,
+          0.652173,
+          0.648245,
+          0.700989,
+          0.65933
+        ],
+        ".vm": [
+          0.135049,
+          0.134087,
+          0.133448,
+          0.134805,
+          0.134516
+        ]
+      },
+      "per_function": {
+        "literals": 1325,
+        "nc_divrem": 109211760,
+        "nl_and": 50637690,
+        "nl_atn_poly": 9274332,
+        "nl_badd": 471577602,
+        "nl_baddn": 1286450896,
+        "nl_batn": 5547264,
+        "nl_bdouble": 18722016,
+        "nl_bgtm1": 0,
+        "nl_bhalf": 16641792,
+        "nl_binvpos": 63706860,
+        "nl_bmat": 0,
+        "nl_bmat0": 0,
+        "nl_bmatx": 0,
+        "nl_bmul": 3341784530,
+        "nl_bmulraw": 1746375840,
+        "nl_bneg": 67289328,
+        "nl_bnegtest": 415320,
+        "nl_bnorm": 0,
+        "nl_bpos": 2080224,
+        "nl_brecip": 54605880,
+        "nl_bround": 488094000,
+        "nl_bsmall": 0,
+        "nl_bsq": 606732,
+        "nl_bsqraw": 4680504,
+        "nl_bsqrt": 59633088,
+        "nl_bsub": 0,
+        "nl_bsubn": 572282320,
+        "nl_cellok4": 380710,
+        "nl_cert4": 2595720,
+        "nl_dmat_poly": 0,
+        "nl_eleft": 1245924,
+        "nl_eright": 1245924,
+        "nl_gmul": 15041880,
+        "nl_hmul": 97772220,
+        "nl_isqrt": 262108224,
+        "nl_isqrt_loop": 350126583,
+        "nl_isqrt_step": 180960435,
+        "nl_jcomplete": 1197208800,
+        "nl_kadd": 18274140,
+        "nl_katn2": 1646844,
+        "nl_kconst": 1011220,
+        "nl_ketok3": 519150,
+        "nl_kinv2": 1646844,
+        "nl_kmat": 0,
+        "nl_kmul": 3760470,
+        "nl_kmulv": 16141226,
+        "nl_kmulv1": 3075176,
+        "nl_kmulv2": 2926508,
+        "nl_kmulv3": 3000842,
+        "nl_kmulv4": 1275456,
+        "nl_kmulv5": 899860,
+        "nl_kmulv6": 825526,
+        "nl_kneg": 1663092,
+        "nl_kscale": 3581400,
+        "nl_ksqrt2": 3293688,
+        "nl_ksub": 9611070,
+        "nl_kvar": 3980150,
+        "nl_kvar1": 242270,
+        "nl_kvar2": 242270,
+        "nl_kvar3": 242270,
+        "nl_kvar4": 242270,
+        "nl_kvar5": 242270,
+        "nl_kvar6": 242270,
+        "nl_left": 1098212,
+        "nl_mat_poly": 0,
+        "nl_nth": 605556494,
+        "nl_right": 1098212,
+        "nl_run4": 80067928,
+        "nl_step4": 188491452,
+        "nl_tadd": 683452836,
+        "nl_tatnop2": 7280784,
+        "nl_tcomp": 253440624,
+        "nl_tconst": 23835900,
+        "nl_tinvop2": 5373912,
+        "nl_tmatop": 0,
+        "nl_tmul": 234760770,
+        "nl_tmulv1": 115673928,
+        "nl_tmulv2": 116610088,
+        "nl_tmulv3": 126266198,
+        "nl_tmulv4": 56512512,
+        "nl_tmulv5": 41878100,
+        "nl_tmulv6": 38418710,
+        "nl_tneg": 59686524,
+        "nl_tscale": 125707140,
+        "nl_tsqrtop2": 13694808,
+        "nl_tsub": 359454018,
+        "nl_tvar1": 5987530,
+        "nl_tvar2": 6022140,
+        "nl_tvar3": 6056750,
+        "nl_tvar4": 6091360,
+        "nl_tvar5": 6125970,
+        "nl_tvar6": 6125970,
+        "nl_up": 538743960,
+        "startup": 1
+      },
+      "per_opcode": {
+        "add": 1224566316,
+        "cond": 164619065,
+        "copy": 4347264916,
+        "div": 222382464,
+        "equal": 38178779,
+        "fst": 1707312560,
+        "halt": 1,
+        "ispair": 61064679,
+        "jump": 725671354,
+        "less": 56376363,
+        "literal": 1263105792,
+        "mod": 3900420,
+        "mul": 655514763,
+        "pair": 644101255,
+        "return": 327463694,
+        "snd": 2493894049,
+        "sub": 334988366
+      },
+      "stages": {
+        "apply": {
+          "children": 163.988141,
+          "self": 2.257649,
+          "wall": 166.258959
+        },
+        "bytecode": {
+          "children": -0.0,
+          "self": 1.033577,
+          "wall": 1.033612
+        },
+        "contract": {
+          "children": -0.0,
+          "self": 0.057813,
+          "wall": 0.057807
+        },
+        "join": {
+          "children": -0.0,
+          "self": 4.4e-05,
+          "wall": 4e-05
+        },
+        "source": {
+          "children": -0.0,
+          "self": 0.855176,
+          "wall": 0.855206
+        },
+        "tokens": {
+          "children": -0.0,
+          "self": 2.934388,
+          "wall": 2.934514
+        }
+      },
+      "tokens": 69219,
+      "vm_sha256": "a459b76653ba4a3e08e962256860545cccf3af16f60c934bb65803f5b5293b70",
+      "words": 13633
+    }
+  }
+}

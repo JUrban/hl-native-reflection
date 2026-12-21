@@ -193,3 +193,61 @@ in one warm session. The source reifier caches some intermediate theorems.
 We checked the conclusions against the first run and against each generated
 target. The last two runs include a one-time template proof outside the
 timed rows (about 0.35 s of CPU time).
+
+## A3 · Where does the time go?
+
+The [ten-record profile](results/vm-profile.json) used a warm session on
+CPU 67 of `ar-1` while the nonlinear and graph workers were active.
+It uses the wider reciprocal in all ten records. The timers cover the
+[proof steps](proof/nl_profile.ml) separately. Each result had the expected
+conclusion and no hypotheses. Case generation, loading and the common
+program proof precede the timers. The final MP took less than 1 ms in
+each row, including the eight-record sum.
+
+| Record | Leaves | Source proof (s) | Program proof (s) | Call theorem (s) | Token numeral (s) | Application (s) | Of which child CPU (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10171 | 1 | 0.345 | 0.876 | 0.072 | 0.003 | 0.408 | 0.006 |
+| 13067–13074 | 574 | 13.908 | 8.062 | 0.505 | 0.063 | 15.684 | 12.200 |
+| 16608 | 34,610 | 0.855 | 1.034 | 0.058 | 2.935 | 166.259 | 163.988 |
+
+The application includes the kernel checks and converting the observed
+relation into the antecedent of the source theorem. The final column is
+the change in child CPU time during application, including the hash process,
+monitor and guest. All preceding time columns are wall times.
+The [packing calibration](scripts/pack_profile.ml) ran the same OCaml
+bit-packer separately five times, checking its output against each export.
+The median program cost ranged from 0.135 to 0.160 s. Packing the 69,219
+tokens of 16608 took 0.655 s. These estimates overlap the application
+column. The development session had the earlier numeral audit. The
+reproduction target uses the compact byte audit.
+
+| Record | Executed bytecode instructions | Per leaf | Share in `nl_bmul` and `nl_bmulraw` |
+| --- | ---: | ---: | ---: |
+| 10171 | 47,850 | 47,850 | 32.4% |
+| 13067 | 162,138,372 | 1,110,537 | 40.8% |
+| 16608 | 14,270,404,836 | 412,320 | 35.7% |
+
+The [offline driver](scripts/vm_probe.c) ran on exported input identical
+to the data used by HOL. One build counts executions at each bytecode
+address. The [report](scripts/vm_profile.py) attributes each visit to the
+function owning that address. The count includes the top-level program,
+internal nodes and all leaves. It excludes time in callees when reporting
+a function's own count. On 16608, copies and the two pair selectors together
+account for 59.9% of executed instructions.
+
+A separate `perf` run on CPU 89 sampled user cycles every 1,000,003
+events in the original 987 interpreter bytes, compared at run time with
+`build/vm.bin`. Of 483,865 samples, 267,978 fell between `.Lloop` and
+`.Lcond` (fetch, stack reads, bounds checks and dispatch), 129,589
+between `.Lpush` and `.Lhalt` (result writes and loop back edge), and
+3,643 in the multiplication handler. These are approximate instruction
+locations, subject to sampling skid. The two large regions together
+account for 82.2%. This motivates using more of the addressing modes
+already present in each bytecode instruction.
+
+Run `make nl-profile CPU=67 PERF=--perf` after setup and `make candle`.
+Use a logical CPU available to your process. Omit `PERF=--perf` to skip
+cycle sampling. The target runs a fresh HOL session and writes
+`build/vm-profile.json`. Both offline builds run locally exported
+programs directly, outside the monitor. Use trusted local files. Neither
+offline execution supplies a theorem.
