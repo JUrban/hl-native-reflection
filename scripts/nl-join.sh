@@ -3,10 +3,27 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 workers=$1
 group=$2
-case "$group" in small|v4) ;; *) exit 2 ;; esac
+case "$group" in
+    small|v4) ordinary=$group ;;
+    mixed) ordinary=small ;;
+    all) ordinary=v4 ;;
+    *) exit 2 ;;
+esac
+case "${3:-standard}" in
+    standard) driver=nl_join; join=nc_join_nl; name=$group ;;
+    series) driver=nl_series_join; join=nc_join_series; name=series-$group ;;
+    *) exit 2 ;;
+esac
+extra=''
+finish='fun t -> t'
+if [[ $ordinary != "$group" ]]; then
+    python3 scripts/nl_extra.py
+    extra='needs "../../proof/nl_combine.ml";;'
+    finish=nc_join_remaining
+fi
 [[ $workers =~ ^[1-9][0-9]*$ ]]
-log=build/join-$group.log
-n=$(python3 scripts/nl_join.py "$group")
+log=build/join-$name.log
+n=$(python3 scripts/nl_join.py "$ordinary")
 NC_FLEET=1 NC_STOCK=0 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<HOL
 needs "x86/proofs/base.ml";;
 needs "../../proof/contract.ml";;
@@ -18,10 +35,12 @@ needs "../../proof/nl_v4.ml";;
 needs "../../proof/nl_prefix.ml";;
 #directory "+threads";;
 #load "threads.cma";;
-needs "../../proof/nl_join.ml";;
+needs "../../proof/$driver.ml";;
+$extra
 let get_result =
   if x86_log() <> [] then failwith "prior observations";
-  let t = nc_join_nl $workers 8 "../join-$group.tsv" $n in fun () -> t;;
+  let ordinary = $join $workers 8 "../join-$ordinary.tsv" $n in
+  let t = ($finish) ordinary in fun () -> t;;
 HOL
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
    ! grep -axF "# NC_PIN $(cat kernel/bootstrap.sha256)" "$log" ||
@@ -29,5 +48,9 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)'
     tail -25 "$log"
     exit 1
 fi
-python3 scripts/nl_join_report.py "$group" "$log" >build/join-$group.json
-sha256sum build/vm.bin build/join-"$group".{tsv,json}
+if [[ $ordinary != "$group" ]]; then
+    grep -aE '^(# *)?NC_COMBINE_OK 60 22 ' "$log"
+    python3 scripts/nl_aux_report.py "$log" --table "build/join-$name-extras.tsv"
+fi
+python3 scripts/nl_join_report.py "$ordinary" "$log" >"build/join-$name.json"
+sha256sum build/vm.bin "build/join-$ordinary.tsv" "build/join-$name.json"

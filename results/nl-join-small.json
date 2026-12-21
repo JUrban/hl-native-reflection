@@ -1,0 +1,1405 @@
+{
+  "group": "small",
+  "records": 1234,
+  "observations": 155,
+  "wall_s": 1777.181719,
+  "tsv_sha256": "725506ee090ca35bea947f455b7d272ce0d56435b1baea719c290434d1e9fef2",
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "groups": [
+    {
+      "first": 906,
+      "count": 8,
+      "tokens": 626,
+      "words": 23700,
+      "program_s": 2.847953,
+      "observation_s": 2.897063,
+      "source_s": 15.629683
+    },
+    {
+      "first": 7289,
+      "count": 8,
+      "tokens": 262,
+      "words": 13430,
+      "program_s": 0.967153,
+      "observation_s": 0.655367,
+      "source_s": 3.562539
+    },
+    {
+      "first": 7828,
+      "count": 8,
+      "tokens": 78,
+      "words": 38058,
+      "program_s": 5.735841,
+      "observation_s": 1.656737,
+      "source_s": 14.50807
+    },
+    {
+      "first": 7860,
+      "count": 8,
+      "tokens": 142,
+      "words": 41712,
+      "program_s": 2.473414,
+      "observation_s": 1.85705,
+      "source_s": 12.313984
+    },
+    {
+      "first": 7868,
+      "count": 8,
+      "tokens": 150,
+      "words": 41712,
+      "program_s": 4.717361,
+      "observation_s": 2.256393,
+      "source_s": 17.28612
+    },
+    {
+      "first": 7876,
+      "count": 8,
+      "tokens": 152,
+      "words": 41712,
+      "program_s": 3.162777,
+      "observation_s": 1.756752,
+      "source_s": 17.274773
+    },
+    {
+      "first": 7884,
+      "count": 8,
+      "tokens": 148,
+      "words": 41712,
+      "program_s": 4.467878,
+      "observation_s": 2.155287,
+      "source_s": 16.259733
+    },
+    {
+      "first": 7892,
+      "count": 8,
+      "tokens": 130,
+      "words": 41712,
+      "program_s": 2.572354,
+      "observation_s": 1.79367,
+      "source_s": 11.441368
+    },
+    {
+      "first": 7900,
+      "count": 8,
+      "tokens": 124,
+      "words": 41712,
+      "program_s": 2.430734,
+      "observation_s": 1.605997,
+      "source_s": 9.282008
+    },
+    {
+      "first": 7908,
+      "count": 8,
+      "tokens": 154,
+      "words": 41712,
+      "program_s": 2.515191,
+      "observation_s": 2.308097,
+      "source_s": 12.745267
+    },
+    {
+      "first": 7916,
+      "count": 8,
+      "tokens": 166,
+      "words": 41712,
+      "program_s": 4.442421,
+      "observation_s": 2.006015,
+      "source_s": 15.291295
+    },
+    {
+      "first": 7924,
+      "count": 8,
+      "tokens": 166,
+      "words": 41712,
+      "program_s": 4.102206,
+      "observation_s": 1.657449,
+      "source_s": 15.735985
+    },
+    {
+      "first": 7932,
+      "count": 8,
+      "tokens": 164,
+      "words": 41712,
+      "program_s": 2.440222,
+      "observation_s": 1.856065,
+      "source_s": 13.455595
+    },
+    {
+      "first": 7940,
+      "count": 8,
+      "tokens": 166,
+      "words": 41712,
+      "program_s": 2.345749,
+      "observation_s": 1.855087,
+      "source_s": 14.078606
+    },
+    {
+      "first": 7948,
+      "count": 8,
+      "tokens": 136,
+      "words": 41712,
+      "program_s": 2.414518,
+      "observation_s": 2.006596,
+      "source_s": 9.57361
+    },
+    {
+      "first": 7956,
+      "count": 8,
+      "tokens": 136,
+      "words": 41712,
+      "program_s": 4.863773,
+      "observation_s": 2.207073,
+      "source_s": 17.797642
+    },
+    {
+      "first": 7964,
+      "count": 8,
+      "tokens": 174,
+      "words": 41712,
+      "program_s": 4.909509,
+      "observation_s": 2.05648,
+      "source_s": 18.35825
+    },
+    {
+      "first": 7972,
+      "count": 8,
+      "tokens": 152,
+      "words": 41712,
+      "program_s": 4.55735,
+      "observation_s": 2.307145,
+      "source_s": 18.216251
+    },
+    {
+      "first": 7980,
+      "count": 8,
+      "tokens": 126,
+      "words": 41712,
+      "program_s": 2.469276,
+      "observation_s": 1.849243,
+      "source_s": 14.43107
+    },
+    {
+      "first": 7988,
+      "count": 8,
+      "tokens": 156,
+      "words": 41712,
+      "program_s": 2.612742,
+      "observation_s": 1.6062,
+      "source_s": 9.493714
+    },
+    {
+      "first": 7996,
+      "count": 8,
+      "tokens": 168,
+      "words": 41708,
+      "program_s": 4.635806,
+      "observation_s": 2.157467,
+      "source_s": 16.608327
+    },
+    {
+      "first": 8004,
+      "count": 8,
+      "tokens": 160,
+      "words": 41712,
+      "program_s": 4.363442,
+      "observation_s": 1.65556,
+      "source_s": 16.18347
+    },
+    {
+      "first": 8012,
+      "count": 8,
+      "tokens": 156,
+      "words": 41712,
+      "program_s": 2.356834,
+      "observation_s": 1.806248,
+      "source_s": 9.30616
+    },
+    {
+      "first": 8020,
+      "count": 8,
+      "tokens": 162,
+      "words": 41712,
+      "program_s": 2.427097,
+      "observation_s": 1.461295,
+      "source_s": 15.421482
+    },
+    {
+      "first": 8028,
+      "count": 8,
+      "tokens": 166,
+      "words": 41712,
+      "program_s": 2.171169,
+      "observation_s": 1.874683,
+      "source_s": 9.544522
+    },
+    {
+      "first": 8036,
+      "count": 8,
+      "tokens": 156,
+      "words": 41712,
+      "program_s": 2.220176,
+      "observation_s": 1.804948,
+      "source_s": 9.248595
+    },
+    {
+      "first": 8044,
+      "count": 8,
+      "tokens": 140,
+      "words": 41712,
+      "program_s": 2.440481,
+      "observation_s": 1.75587,
+      "source_s": 14.226525
+    },
+    {
+      "first": 8052,
+      "count": 8,
+      "tokens": 138,
+      "words": 41712,
+      "program_s": 4.197497,
+      "observation_s": 1.656532,
+      "source_s": 15.41023
+    },
+    {
+      "first": 8060,
+      "count": 8,
+      "tokens": 126,
+      "words": 41712,
+      "program_s": 2.524171,
+      "observation_s": 2.106073,
+      "source_s": 13.82196
+    },
+    {
+      "first": 8068,
+      "count": 8,
+      "tokens": 166,
+      "words": 41712,
+      "program_s": 4.208651,
+      "observation_s": 1.856869,
+      "source_s": 11.503225
+    },
+    {
+      "first": 8076,
+      "count": 8,
+      "tokens": 152,
+      "words": 41712,
+      "program_s": 2.657033,
+      "observation_s": 2.155236,
+      "source_s": 14.207268
+    },
+    {
+      "first": 8084,
+      "count": 8,
+      "tokens": 158,
+      "words": 41712,
+      "program_s": 2.409974,
+      "observation_s": 1.805749,
+      "source_s": 11.038464
+    },
+    {
+      "first": 8092,
+      "count": 8,
+      "tokens": 144,
+      "words": 41712,
+      "program_s": 2.453788,
+      "observation_s": 1.808245,
+      "source_s": 9.853593
+    },
+    {
+      "first": 8100,
+      "count": 8,
+      "tokens": 154,
+      "words": 41712,
+      "program_s": 2.515094,
+      "observation_s": 1.805664,
+      "source_s": 9.605391
+    },
+    {
+      "first": 8108,
+      "count": 8,
+      "tokens": 148,
+      "words": 41712,
+      "program_s": 2.361803,
+      "observation_s": 1.454857,
+      "source_s": 9.421088
+    },
+    {
+      "first": 8116,
+      "count": 8,
+      "tokens": 186,
+      "words": 41712,
+      "program_s": 2.484397,
+      "observation_s": 1.75705,
+      "source_s": 9.374998
+    },
+    {
+      "first": 8124,
+      "count": 8,
+      "tokens": 120,
+      "words": 41712,
+      "program_s": 2.3526,
+      "observation_s": 1.909738,
+      "source_s": 9.963915
+    },
+    {
+      "first": 8132,
+      "count": 8,
+      "tokens": 152,
+      "words": 41712,
+      "program_s": 2.336004,
+      "observation_s": 2.009187,
+      "source_s": 9.647473
+    },
+    {
+      "first": 8140,
+      "count": 8,
+      "tokens": 160,
+      "words": 41712,
+      "program_s": 1.861382,
+      "observation_s": 1.959593,
+      "source_s": 8.605867
+    },
+    {
+      "first": 8148,
+      "count": 8,
+      "tokens": 178,
+      "words": 41712,
+      "program_s": 1.971559,
+      "observation_s": 1.958639,
+      "source_s": 8.17339
+    },
+    {
+      "first": 8156,
+      "count": 8,
+      "tokens": 164,
+      "words": 41712,
+      "program_s": 2.133921,
+      "observation_s": 1.658071,
+      "source_s": 8.424897
+    },
+    {
+      "first": 8164,
+      "count": 8,
+      "tokens": 150,
+      "words": 41712,
+      "program_s": 2.075677,
+      "observation_s": 1.659082,
+      "source_s": 8.189673
+    },
+    {
+      "first": 8172,
+      "count": 8,
+      "tokens": 122,
+      "words": 41712,
+      "program_s": 2.055321,
+      "observation_s": 1.809093,
+      "source_s": 8.100692
+    },
+    {
+      "first": 8180,
+      "count": 8,
+      "tokens": 138,
+      "words": 41712,
+      "program_s": 2.047686,
+      "observation_s": 1.50823,
+      "source_s": 7.768444
+    },
+    {
+      "first": 8188,
+      "count": 8,
+      "tokens": 134,
+      "words": 41712,
+      "program_s": 1.794702,
+      "observation_s": 1.910503,
+      "source_s": 7.455512
+    },
+    {
+      "first": 8196,
+      "count": 8,
+      "tokens": 138,
+      "words": 41712,
+      "program_s": 1.980715,
+      "observation_s": 1.809863,
+      "source_s": 7.521195
+    },
+    {
+      "first": 8204,
+      "count": 8,
+      "tokens": 138,
+      "words": 41712,
+      "program_s": 1.964412,
+      "observation_s": 1.760725,
+      "source_s": 7.627068
+    },
+    {
+      "first": 8212,
+      "count": 8,
+      "tokens": 146,
+      "words": 41712,
+      "program_s": 1.949874,
+      "observation_s": 1.760341,
+      "source_s": 7.378035
+    },
+    {
+      "first": 8220,
+      "count": 8,
+      "tokens": 190,
+      "words": 41712,
+      "program_s": 1.86778,
+      "observation_s": 1.758216,
+      "source_s": 7.262679
+    },
+    {
+      "first": 8228,
+      "count": 8,
+      "tokens": 124,
+      "words": 41712,
+      "program_s": 1.96299,
+      "observation_s": 1.607307,
+      "source_s": 7.484326
+    },
+    {
+      "first": 8236,
+      "count": 8,
+      "tokens": 124,
+      "words": 41712,
+      "program_s": 1.893404,
+      "observation_s": 1.605886,
+      "source_s": 7.411793
+    },
+    {
+      "first": 8244,
+      "count": 8,
+      "tokens": 138,
+      "words": 41712,
+      "program_s": 1.898783,
+      "observation_s": 1.556179,
+      "source_s": 7.363587
+    },
+    {
+      "first": 8252,
+      "count": 8,
+      "tokens": 162,
+      "words": 41712,
+      "program_s": 1.884007,
+      "observation_s": 1.60708,
+      "source_s": 7.266451
+    },
+    {
+      "first": 8260,
+      "count": 8,
+      "tokens": 126,
+      "words": 41712,
+      "program_s": 2.008295,
+      "observation_s": 1.507235,
+      "source_s": 7.518903
+    },
+    {
+      "first": 8268,
+      "count": 8,
+      "tokens": 146,
+      "words": 41712,
+      "program_s": 1.83199,
+      "observation_s": 1.607815,
+      "source_s": 6.977543
+    },
+    {
+      "first": 8276,
+      "count": 8,
+      "tokens": 100,
+      "words": 41712,
+      "program_s": 1.896043,
+      "observation_s": 1.505994,
+      "source_s": 7.210818
+    },
+    {
+      "first": 8284,
+      "count": 8,
+      "tokens": 130,
+      "words": 41712,
+      "program_s": 1.990828,
+      "observation_s": 1.475632,
+      "source_s": 7.170528
+    },
+    {
+      "first": 8292,
+      "count": 8,
+      "tokens": 154,
+      "words": 41712,
+      "program_s": 2.034935,
+      "observation_s": 1.659881,
+      "source_s": 7.223178
+    },
+    {
+      "first": 8300,
+      "count": 8,
+      "tokens": 136,
+      "words": 41712,
+      "program_s": 1.650665,
+      "observation_s": 1.458332,
+      "source_s": 6.858541
+    },
+    {
+      "first": 8308,
+      "count": 8,
+      "tokens": 170,
+      "words": 41712,
+      "program_s": 1.936524,
+      "observation_s": 1.566668,
+      "source_s": 7.173853
+    },
+    {
+      "first": 8316,
+      "count": 8,
+      "tokens": 130,
+      "words": 41712,
+      "program_s": 1.969897,
+      "observation_s": 1.407202,
+      "source_s": 6.72537
+    },
+    {
+      "first": 8324,
+      "count": 8,
+      "tokens": 202,
+      "words": 41712,
+      "program_s": 2.089483,
+      "observation_s": 1.657337,
+      "source_s": 7.128918
+    },
+    {
+      "first": 8332,
+      "count": 8,
+      "tokens": 180,
+      "words": 41712,
+      "program_s": 2.14059,
+      "observation_s": 1.557318,
+      "source_s": 7.248637
+    },
+    {
+      "first": 8340,
+      "count": 8,
+      "tokens": 116,
+      "words": 31108,
+      "program_s": 1.339007,
+      "observation_s": 1.105592,
+      "source_s": 5.892308
+    },
+    {
+      "first": 8355,
+      "count": 8,
+      "tokens": 214,
+      "words": 13106,
+      "program_s": 0.59421,
+      "observation_s": 1.006092,
+      "source_s": 2.867652
+    },
+    {
+      "first": 8834,
+      "count": 8,
+      "tokens": 258,
+      "words": 13972,
+      "program_s": 0.577968,
+      "observation_s": 0.856063,
+      "source_s": 2.126497
+    },
+    {
+      "first": 11152,
+      "count": 8,
+      "tokens": 434,
+      "words": 23292,
+      "program_s": 1.448922,
+      "observation_s": 1.756231,
+      "source_s": 8.521553
+    },
+    {
+      "first": 13245,
+      "count": 8,
+      "tokens": 278,
+      "words": 24800,
+      "program_s": 1.310404,
+      "observation_s": 1.607117,
+      "source_s": 7.561703
+    },
+    {
+      "first": 13502,
+      "count": 8,
+      "tokens": 308,
+      "words": 21860,
+      "program_s": 0.934799,
+      "observation_s": 1.657196,
+      "source_s": 7.547013
+    },
+    {
+      "first": 13863,
+      "count": 8,
+      "tokens": 450,
+      "words": 27658,
+      "program_s": 1.053844,
+      "observation_s": 2.007484,
+      "source_s": 6.065277
+    },
+    {
+      "first": 13998,
+      "count": 8,
+      "tokens": 484,
+      "words": 27600,
+      "program_s": 1.042925,
+      "observation_s": 2.00749,
+      "source_s": 4.537794
+    },
+    {
+      "first": 14023,
+      "count": 8,
+      "tokens": 340,
+      "words": 27368,
+      "program_s": 1.096424,
+      "observation_s": 1.657151,
+      "source_s": 7.883843
+    },
+    {
+      "first": 14034,
+      "count": 8,
+      "tokens": 248,
+      "words": 27078,
+      "program_s": 1.066209,
+      "observation_s": 1.706939,
+      "source_s": 9.5986
+    },
+    {
+      "first": 14043,
+      "count": 8,
+      "tokens": 238,
+      "words": 26904,
+      "program_s": 1.037443,
+      "observation_s": 1.656952,
+      "source_s": 9.454306
+    },
+    {
+      "first": 14056,
+      "count": 8,
+      "tokens": 302,
+      "words": 32170,
+      "program_s": 1.622597,
+      "observation_s": 1.326721,
+      "source_s": 11.197957
+    },
+    {
+      "first": 14433,
+      "count": 8,
+      "tokens": 266,
+      "words": 40560,
+      "program_s": 2.041209,
+      "observation_s": 1.707579,
+      "source_s": 7.796939
+    },
+    {
+      "first": 14449,
+      "count": 8,
+      "tokens": 404,
+      "words": 40560,
+      "program_s": 1.918605,
+      "observation_s": 2.207669,
+      "source_s": 7.747121
+    },
+    {
+      "first": 14480,
+      "count": 8,
+      "tokens": 354,
+      "words": 40560,
+      "program_s": 1.895707,
+      "observation_s": 2.508114,
+      "source_s": 8.146339
+    },
+    {
+      "first": 14501,
+      "count": 8,
+      "tokens": 486,
+      "words": 40560,
+      "program_s": 2.117105,
+      "observation_s": 3.207891,
+      "source_s": 8.425834
+    },
+    {
+      "first": 14517,
+      "count": 8,
+      "tokens": 346,
+      "words": 40560,
+      "program_s": 1.920204,
+      "observation_s": 2.408269,
+      "source_s": 8.100286
+    },
+    {
+      "first": 14539,
+      "count": 8,
+      "tokens": 506,
+      "words": 40560,
+      "program_s": 1.895359,
+      "observation_s": 3.109255,
+      "source_s": 8.086648
+    },
+    {
+      "first": 14563,
+      "count": 8,
+      "tokens": 506,
+      "words": 40560,
+      "program_s": 2.056326,
+      "observation_s": 3.064109,
+      "source_s": 8.435315
+    },
+    {
+      "first": 14586,
+      "count": 8,
+      "tokens": 450,
+      "words": 40560,
+      "program_s": 2.02767,
+      "observation_s": 2.862565,
+      "source_s": 8.437694
+    },
+    {
+      "first": 14607,
+      "count": 8,
+      "tokens": 480,
+      "words": 40560,
+      "program_s": 1.915136,
+      "observation_s": 2.81191,
+      "source_s": 8.16346
+    },
+    {
+      "first": 14643,
+      "count": 8,
+      "tokens": 576,
+      "words": 40560,
+      "program_s": 1.957672,
+      "observation_s": 3.413919,
+      "source_s": 8.382476
+    },
+    {
+      "first": 14679,
+      "count": 8,
+      "tokens": 470,
+      "words": 40560,
+      "program_s": 1.989908,
+      "observation_s": 3.215436,
+      "source_s": 8.132682
+    },
+    {
+      "first": 14706,
+      "count": 8,
+      "tokens": 478,
+      "words": 40560,
+      "program_s": 2.007952,
+      "observation_s": 3.063959,
+      "source_s": 8.377007
+    },
+    {
+      "first": 14753,
+      "count": 8,
+      "tokens": 354,
+      "words": 40556,
+      "program_s": 1.815833,
+      "observation_s": 2.461735,
+      "source_s": 8.243422
+    },
+    {
+      "first": 14769,
+      "count": 8,
+      "tokens": 542,
+      "words": 40556,
+      "program_s": 1.768244,
+      "observation_s": 3.262472,
+      "source_s": 7.860246
+    },
+    {
+      "first": 14791,
+      "count": 8,
+      "tokens": 408,
+      "words": 40556,
+      "program_s": 1.835686,
+      "observation_s": 2.812777,
+      "source_s": 7.977206
+    },
+    {
+      "first": 14806,
+      "count": 8,
+      "tokens": 438,
+      "words": 40370,
+      "program_s": 2.004534,
+      "observation_s": 3.237962,
+      "source_s": 9.454096
+    },
+    {
+      "first": 14820,
+      "count": 8,
+      "tokens": 464,
+      "words": 39040,
+      "program_s": 1.729322,
+      "observation_s": 2.611228,
+      "source_s": 6.231236
+    },
+    {
+      "first": 14832,
+      "count": 8,
+      "tokens": 318,
+      "words": 39040,
+      "program_s": 1.6943,
+      "observation_s": 2.210623,
+      "source_s": 6.025683
+    },
+    {
+      "first": 14877,
+      "count": 8,
+      "tokens": 712,
+      "words": 39040,
+      "program_s": 1.740017,
+      "observation_s": 3.915117,
+      "source_s": 6.317427
+    },
+    {
+      "first": 14931,
+      "count": 8,
+      "tokens": 472,
+      "words": 40468,
+      "program_s": 1.954832,
+      "observation_s": 2.406972,
+      "source_s": 9.416484
+    },
+    {
+      "first": 15145,
+      "count": 8,
+      "tokens": 348,
+      "words": 40944,
+      "program_s": 1.915778,
+      "observation_s": 1.965169,
+      "source_s": 7.745369
+    },
+    {
+      "first": 15161,
+      "count": 8,
+      "tokens": 444,
+      "words": 40944,
+      "program_s": 1.90039,
+      "observation_s": 2.206879,
+      "source_s": 7.841937
+    },
+    {
+      "first": 15180,
+      "count": 8,
+      "tokens": 598,
+      "words": 40944,
+      "program_s": 1.901165,
+      "observation_s": 2.461113,
+      "source_s": 7.712699
+    },
+    {
+      "first": 15201,
+      "count": 8,
+      "tokens": 592,
+      "words": 40944,
+      "program_s": 1.906118,
+      "observation_s": 3.010576,
+      "source_s": 7.842593
+    },
+    {
+      "first": 15217,
+      "count": 8,
+      "tokens": 606,
+      "words": 40944,
+      "program_s": 2.1387,
+      "observation_s": 3.611107,
+      "source_s": 8.545509
+    },
+    {
+      "first": 15269,
+      "count": 8,
+      "tokens": 512,
+      "words": 40944,
+      "program_s": 2.184183,
+      "observation_s": 2.957825,
+      "source_s": 9.113432
+    },
+    {
+      "first": 15321,
+      "count": 8,
+      "tokens": 534,
+      "words": 40940,
+      "program_s": 2.347679,
+      "observation_s": 3.659473,
+      "source_s": 9.744535
+    },
+    {
+      "first": 15345,
+      "count": 8,
+      "tokens": 456,
+      "words": 40932,
+      "program_s": 2.488305,
+      "observation_s": 3.055126,
+      "source_s": 10.669494
+    },
+    {
+      "first": 15528,
+      "count": 8,
+      "tokens": 550,
+      "words": 41114,
+      "program_s": 2.499101,
+      "observation_s": 4.611988,
+      "source_s": 12.386628
+    },
+    {
+      "first": 15598,
+      "count": 8,
+      "tokens": 330,
+      "words": 41408,
+      "program_s": 2.580607,
+      "observation_s": 2.612811,
+      "source_s": 10.741636
+    },
+    {
+      "first": 15637,
+      "count": 8,
+      "tokens": 480,
+      "words": 41408,
+      "program_s": 2.570771,
+      "observation_s": 3.407556,
+      "source_s": 10.03079
+    },
+    {
+      "first": 15658,
+      "count": 8,
+      "tokens": 422,
+      "words": 40702,
+      "program_s": 2.415499,
+      "observation_s": 3.108936,
+      "source_s": 11.279742
+    },
+    {
+      "first": 15679,
+      "count": 8,
+      "tokens": 506,
+      "words": 39594,
+      "program_s": 2.243581,
+      "observation_s": 3.259481,
+      "source_s": 9.653496
+    },
+    {
+      "first": 15854,
+      "count": 8,
+      "tokens": 588,
+      "words": 33270,
+      "program_s": 1.789921,
+      "observation_s": 3.563662,
+      "source_s": 9.40513
+    },
+    {
+      "first": 15880,
+      "count": 8,
+      "tokens": 360,
+      "words": 31470,
+      "program_s": 2.343066,
+      "observation_s": 1.356576,
+      "source_s": 13.083433
+    },
+    {
+      "first": 16747,
+      "count": 8,
+      "tokens": 192,
+      "words": 38804,
+      "program_s": 2.028046,
+      "observation_s": 1.709192,
+      "source_s": 7.798267
+    },
+    {
+      "first": 17165,
+      "count": 8,
+      "tokens": 498,
+      "words": 39994,
+      "program_s": 2.149897,
+      "observation_s": 2.211603,
+      "source_s": 8.853764
+    },
+    {
+      "first": 17360,
+      "count": 8,
+      "tokens": 508,
+      "words": 38830,
+      "program_s": 2.022836,
+      "observation_s": 2.308097,
+      "source_s": 8.648479
+    },
+    {
+      "first": 17926,
+      "count": 8,
+      "tokens": 576,
+      "words": 31168,
+      "program_s": 1.535937,
+      "observation_s": 2.158528,
+      "source_s": 5.650633
+    },
+    {
+      "first": 18094,
+      "count": 8,
+      "tokens": 632,
+      "words": 37360,
+      "program_s": 1.726502,
+      "observation_s": 2.410849,
+      "source_s": 5.558992
+    },
+    {
+      "first": 18365,
+      "count": 8,
+      "tokens": 490,
+      "words": 38848,
+      "program_s": 1.868748,
+      "observation_s": 2.058639,
+      "source_s": 8.096412
+    },
+    {
+      "first": 18744,
+      "count": 8,
+      "tokens": 268,
+      "words": 34324,
+      "program_s": 1.936232,
+      "observation_s": 1.456655,
+      "source_s": 7.946231
+    },
+    {
+      "first": 19275,
+      "count": 8,
+      "tokens": 490,
+      "words": 22652,
+      "program_s": 1.167202,
+      "observation_s": 1.760176,
+      "source_s": 4.437002
+    },
+    {
+      "first": 19527,
+      "count": 8,
+      "tokens": 468,
+      "words": 32696,
+      "program_s": 1.482337,
+      "observation_s": 2.211671,
+      "source_s": 5.672849
+    },
+    {
+      "first": 19894,
+      "count": 8,
+      "tokens": 514,
+      "words": 36368,
+      "program_s": 1.86813,
+      "observation_s": 2.258144,
+      "source_s": 6.076004
+    },
+    {
+      "first": 19977,
+      "count": 8,
+      "tokens": 306,
+      "words": 43018,
+      "program_s": 2.276526,
+      "observation_s": 1.910941,
+      "source_s": 11.844018
+    },
+    {
+      "first": 20593,
+      "count": 8,
+      "tokens": 444,
+      "words": 42432,
+      "program_s": 2.183336,
+      "observation_s": 2.261149,
+      "source_s": 7.610985
+    },
+    {
+      "first": 20691,
+      "count": 8,
+      "tokens": 596,
+      "words": 39438,
+      "program_s": 2.083376,
+      "observation_s": 2.311109,
+      "source_s": 7.411447
+    },
+    {
+      "first": 20745,
+      "count": 8,
+      "tokens": 552,
+      "words": 34448,
+      "program_s": 1.613941,
+      "observation_s": 2.407019,
+      "source_s": 5.210716
+    },
+    {
+      "first": 20962,
+      "count": 8,
+      "tokens": 504,
+      "words": 34448,
+      "program_s": 1.759,
+      "observation_s": 2.157819,
+      "source_s": 5.109235
+    },
+    {
+      "first": 21065,
+      "count": 8,
+      "tokens": 518,
+      "words": 34448,
+      "program_s": 1.70954,
+      "observation_s": 2.107861,
+      "source_s": 5.103954
+    },
+    {
+      "first": 21086,
+      "count": 8,
+      "tokens": 572,
+      "words": 38802,
+      "program_s": 1.88849,
+      "observation_s": 2.609007,
+      "source_s": 7.540872
+    },
+    {
+      "first": 21181,
+      "count": 8,
+      "tokens": 532,
+      "words": 39424,
+      "program_s": 2.141245,
+      "observation_s": 2.658945,
+      "source_s": 6.729407
+    },
+    {
+      "first": 21204,
+      "count": 8,
+      "tokens": 636,
+      "words": 39750,
+      "program_s": 2.256352,
+      "observation_s": 2.757998,
+      "source_s": 8.04249
+    },
+    {
+      "first": 21231,
+      "count": 8,
+      "tokens": 512,
+      "words": 42032,
+      "program_s": 2.333161,
+      "observation_s": 2.558528,
+      "source_s": 7.229298
+    },
+    {
+      "first": 21328,
+      "count": 8,
+      "tokens": 612,
+      "words": 42032,
+      "program_s": 2.132992,
+      "observation_s": 2.662234,
+      "source_s": 7.10116
+    },
+    {
+      "first": 21382,
+      "count": 8,
+      "tokens": 512,
+      "words": 42032,
+      "program_s": 2.261188,
+      "observation_s": 2.512318,
+      "source_s": 7.04148
+    },
+    {
+      "first": 21414,
+      "count": 8,
+      "tokens": 638,
+      "words": 42032,
+      "program_s": 2.148098,
+      "observation_s": 2.461966,
+      "source_s": 7.02823
+    },
+    {
+      "first": 21438,
+      "count": 8,
+      "tokens": 534,
+      "words": 33662,
+      "program_s": 1.790678,
+      "observation_s": 2.16004,
+      "source_s": 7.106918
+    },
+    {
+      "first": 21768,
+      "count": 8,
+      "tokens": 592,
+      "words": 26016,
+      "program_s": 1.34059,
+      "observation_s": 2.160335,
+      "source_s": 4.669846
+    },
+    {
+      "first": 21793,
+      "count": 8,
+      "tokens": 730,
+      "words": 26016,
+      "program_s": 1.208351,
+      "observation_s": 2.211156,
+      "source_s": 4.112446
+    },
+    {
+      "first": 21855,
+      "count": 8,
+      "tokens": 554,
+      "words": 26016,
+      "program_s": 1.09962,
+      "observation_s": 2.010159,
+      "source_s": 3.655984
+    },
+    {
+      "first": 21898,
+      "count": 8,
+      "tokens": 662,
+      "words": 30688,
+      "program_s": 1.415011,
+      "observation_s": 2.260214,
+      "source_s": 5.751627
+    },
+    {
+      "first": 21961,
+      "count": 8,
+      "tokens": 712,
+      "words": 30688,
+      "program_s": 1.330537,
+      "observation_s": 2.411281,
+      "source_s": 5.033274
+    },
+    {
+      "first": 21983,
+      "count": 8,
+      "tokens": 590,
+      "words": 30688,
+      "program_s": 1.390909,
+      "observation_s": 2.009641,
+      "source_s": 4.753986
+    },
+    {
+      "first": 22042,
+      "count": 8,
+      "tokens": 526,
+      "words": 30688,
+      "program_s": 1.350956,
+      "observation_s": 2.009611,
+      "source_s": 4.497698
+    },
+    {
+      "first": 22065,
+      "count": 8,
+      "tokens": 528,
+      "words": 30688,
+      "program_s": 1.315483,
+      "observation_s": 1.810111,
+      "source_s": 4.425758
+    },
+    {
+      "first": 22079,
+      "count": 8,
+      "tokens": 612,
+      "words": 31364,
+      "program_s": 1.352788,
+      "observation_s": 2.059732,
+      "source_s": 5.282806
+    },
+    {
+      "first": 22255,
+      "count": 8,
+      "tokens": 600,
+      "words": 33392,
+      "program_s": 1.481659,
+      "observation_s": 2.110967,
+      "source_s": 4.676101
+    },
+    {
+      "first": 22330,
+      "count": 8,
+      "tokens": 564,
+      "words": 33392,
+      "program_s": 1.574557,
+      "observation_s": 2.360756,
+      "source_s": 4.803271
+    },
+    {
+      "first": 22355,
+      "count": 8,
+      "tokens": 538,
+      "words": 34060,
+      "program_s": 1.879365,
+      "observation_s": 1.909202,
+      "source_s": 6.512627
+    },
+    {
+      "first": 22525,
+      "count": 8,
+      "tokens": 354,
+      "words": 36064,
+      "program_s": 1.904455,
+      "observation_s": 2.161808,
+      "source_s": 5.768832
+    },
+    {
+      "first": 22543,
+      "count": 8,
+      "tokens": 534,
+      "words": 36064,
+      "program_s": 1.784935,
+      "observation_s": 2.311828,
+      "source_s": 5.824156
+    },
+    {
+      "first": 22559,
+      "count": 8,
+      "tokens": 322,
+      "words": 36402,
+      "program_s": 1.694556,
+      "observation_s": 2.010606,
+      "source_s": 6.901272
+    },
+    {
+      "first": 22601,
+      "count": 8,
+      "tokens": 458,
+      "words": 38768,
+      "program_s": 1.81006,
+      "observation_s": 2.210274,
+      "source_s": 6.319587
+    },
+    {
+      "first": 22641,
+      "count": 8,
+      "tokens": 512,
+      "words": 38768,
+      "program_s": 1.975402,
+      "observation_s": 2.161213,
+      "source_s": 6.526954
+    },
+    {
+      "first": 22659,
+      "count": 8,
+      "tokens": 536,
+      "words": 39770,
+      "program_s": 2.013928,
+      "observation_s": 2.411846,
+      "source_s": 7.756556
+    },
+    {
+      "first": 22829,
+      "count": 8,
+      "tokens": 548,
+      "words": 43258,
+      "program_s": 2.637172,
+      "observation_s": 2.763154,
+      "source_s": 11.209681
+    },
+    {
+      "first": 23026,
+      "count": 8,
+      "tokens": 128,
+      "words": 45168,
+      "program_s": 2.676391,
+      "observation_s": 1.709023,
+      "source_s": 16.219379
+    },
+    {
+      "first": 23220,
+      "count": 2,
+      "tokens": 22,
+      "words": 20908,
+      "program_s": 0.847383,
+      "observation_s": 0.885006,
+      "source_s": 6.282505
+    }
+  ]
+}

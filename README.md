@@ -18,8 +18,10 @@ All **23,242 nonlinear records** passed as individual HOL theorems across
 separate sessions. Of these, 51 use only the source verifier. The [full
 accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
 compares per-record times with Candle. A separate [batching experiment](RESULTS.md#can-one-observation-check-eight-small-records)
-proves a conjunction of eight inequalities with one observation. The same
-interpreter has also
+proves a conjunction of eight inequalities with one observation.
+[One HOL session](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
+has also combined all 1,234 small V4 records into a single closed theorem.
+The same interpreter has
 [classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
@@ -51,6 +53,8 @@ make vm-proof          # stock HOL proof about the 987 interpreter bytes
 make nl-native         # one record and a full eight-case source family
 make nl-fleet WORKERS=4 FOLDER=v4  # individual proofs in a new directory
 make nl-profile        # time the proof stages and count bytecode instructions
+make nl-prepare        # compare two proofs of the same source implication
+make nl-series         # check eight cells with a shared expression program
 make nl-many           # paired tests of eight records per call
 make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
 make tame-bench        # both C controls for triangles

@@ -182,14 +182,18 @@ nl-profile: corpus nl-sources vm-test fleet-overlay
 tame-path-test: tame-sources build/vm.bin fleet-overlay
 	scripts/tame-path-test.sh "$(WORKERS)"
 
-.PHONY: nl-many
+.PHONY: nl-many nl-series
+nl-series: corpus nl-sources vm-test fleet-overlay
+	taskset -c $(CPU) scripts/nl-many.sh series
+
 nl-many: corpus nl-sources vm-test fleet-overlay
 	taskset -c $(CPU) scripts/nl-many.sh
 
 .PHONY: nl-join
 GROUP ?= small
+METHOD ?= standard
 nl-join: corpus nl-sources vm-test fleet-overlay
-	scripts/nl-join.sh "$(WORKERS)" "$(GROUP)"
+	scripts/nl-join.sh "$(WORKERS)" "$(GROUP)" "$(METHOD)"
 
 .PHONY: nl-prepare
 nl-prepare: corpus nl-sources

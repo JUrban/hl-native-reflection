@@ -292,7 +292,7 @@ There are two distinct ways to group the work.
   24% and 14% respectively.
 * [Several calls](proof/vm_parallel.ml) can run in OCaml threads within
   one HOL session. Only `X86_RUN` runs in a worker. The parent prepares
-  proofs and [combines the results](proof/nl_join.ml) in the original
+  proofs and [combines the results](proof/nl_pipeline.ml) in the original
   order. The proof of the conjunction uses ordinary `CONJ`. The parent
   checks the statement against the original case list and verifies that
   there are no hypotheses and one audit entry per successful call.
@@ -307,5 +307,24 @@ Inspect `build/join-small.json` after a successful small run.
 The [threaded route](scripts/nl-join.sh) needs one process to generate
 all the source proofs. Only the monitor work overlaps. The compact audit
 reduces memory, while source preparation still costs significant time.
-The small run is in progress. Neither setting includes the exceptional
-60 records. The full-corpus results above remain individual theorems.
+In an [interactive session](results/nl-join-small.json) all 1,234 small
+records were joined into one closed theorem in 1,777.18 seconds using
+four monitor threads. The 155 successful calls used the direct compiler
+and the earlier numeral audit. The time includes reading the records,
+preparing source proofs, calling the monitor and assembling the theorem.
+It excludes loading the library and compiling the common prefix.
+Other jobs were active. The script replays with the compact audit.
+
+For a second strategy, add `METHOD=series`. It reuses a [theorem for
+variable bounds](proof/nl_bounds.ml) when possible, starts a new group
+at each change of expression program, and supplies that program just
+once per group. The result file for this method is `build/join-series-small.json`.
+
+`GROUP=mixed` adds all 60 special cases to the small records. `GROUP=all`
+adds them to the complete ordinary list. [The last step](proof/nl_combine.ml)
+joins four blocks in order, ordinary, legacy, arc and sharp. It keeps
+the native switch off during the legacy part and requires 22 additional
+observations for the remaining nine cases. The ordinary timing report
+and the extras TSV are separate. A single-session run of the full
+23,242 is unmeasured. The full-corpus results above remain individual
+theorems.
