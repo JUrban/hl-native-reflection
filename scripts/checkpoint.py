@@ -75,7 +75,7 @@ def stamp(files):
 
 
 def proof_directories():
-    return [ROOT / "proof", BUILD / "nl", BUILD / "nl/Multivariate",
+    return [ROOT / "proof", BUILD / "tame", BUILD / "nl", BUILD / "nl/Multivariate",
             BUILD / "formal", *(p for p in (BUILD / "formal").glob("*") if p.is_dir())]
 
 
