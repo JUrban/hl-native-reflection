@@ -8,7 +8,7 @@ import re
 from tame_tree import pops, finals, build, work
 
 
-def read_log(p, log, workers, combined=False):
+def schedule_data(p):
     base = work / f"p{p}"
     paths = [base.with_suffix(ext) for ext in (".tree", ".parts", ".archive")]
     paths.append(build / "vm.bin")
@@ -30,6 +30,11 @@ def read_log(p, log, workers, combined=False):
                          hints=hints, planned_pops=1 if branch else n))
     assert sum(r["hints"] for r in rows) == finals[p]
     assert sum(r["planned_pops"] for r in rows) == pops[p]
+    return rows, hashes
+
+
+def read_log(p, log, workers, combined=False):
+    rows, hashes = schedule_data(p)
     table, total = None, None
     pending = set(range(len(rows)))
     refused = set()

@@ -22,7 +22,7 @@ proves a conjunction of eight inequalities with one observation.
 [One HOL session](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
 has also combined all 1,234 small V4 records into a single closed theorem.
 The same interpreter has
-[classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
+[classified tame plane graphs in the triangle, quadrilateral and hexagon cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
 

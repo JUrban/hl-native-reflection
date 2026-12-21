@@ -163,6 +163,38 @@ incremental session with the earlier job preparation code and numeral
 audit, and the faster archive join. It excludes enumeration and loading
 the general proofs. Reproduce the case with `make tame-parts CASE=1 WORKERS=36`.
 
+## What happened on the hexagon case?
+
+One extended HOL session has now returned the following third closed
+case theorem, in the same process as the first two.
+
+```
+|- !g. g IN planeGraphsP 3 /\ tame g
+       ==> ?y. MEM y hex_archive /\ iso_fgraph (fgraph g) y
+```
+
+The archive contains 2,373 graphs. The planner counted 563,760,178
+worklist pops and 29,740 final visits. Each job ended in a theorem,
+including the 1,007 branch checks. The case proof used 4,364 successful
+observations and the common table theorem. The audit now held 5,345
+entries, one for the table and 11, 969 and 4,364 for the three cases.
+
+| Method | Submitted | Proved | Refused | Planned pops covered by successes |
+| --- | ---: | ---: | ---: | ---: |
+| Original traversal | 4,364 | 4,183 | 181 | 518,630,792 |
+| New traversal on remaining jobs | 181 | 89 | 92 | 27,712,694 |
+| Checked intermediate stacks | 92 | 92 | 0 | 17,416,692 |
+
+This [development run](results/tame-parts3.json.gz) used 72 monitor
+threads. The first pass ended with an incomplete result. After loading
+the new traversal into the same process, retrying the 181 missing jobs
+and assembling the theorem took 846.37 s. This excludes the first pass
+and the new traversal proof. Across both passes successful calls summed
+to 49.92 hours, including overlap and contention. The first driver did
+not time refusals. The [report reader](scripts/tame_hexagon.py) checks
+each round against the jobs still awaiting a proof. A fresh
+`make tame-parts CASE=3 WORKERS=72` starts with the new traversal.
+
 ## What is needed to combine all four cases?
 
 The [combination rule](proof/tame_all.ml) has replayed in stock HOL Light.
@@ -237,7 +269,8 @@ stack. A refusal makes no audit entry and gives no theorem.
 For cases 2 and 3 the [new traversal](src/forest7.sx) finishes each
 sibling with a numeric return, releasing its temporary pairs. Its
 [proof](proof/tame_forest.ml) uses the same step invariant. It uses
-lists of length 512 for pentagons and 1,024 for hexagons as recursion bounds. On refusal the driver
+lists of length 512 for pentagons and 1,024 for hexagons as recursion
+bounds. On refusal the driver
 can try again with [proposed intermediate stacks](proof/tame_guess.ml).
 The [path check](proof/tame_path.ml) recomputes each edge independently,
 checks the full resulting stack and releases the temporaries. The final
