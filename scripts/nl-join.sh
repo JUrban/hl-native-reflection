@@ -37,10 +37,12 @@ needs "../../proof/nl_prefix.ml";;
 #load "threads.cma";;
 needs "../../proof/$driver.ml";;
 $extra
+needs "../../proof/nl_inventory.ml";;
 let get_result =
   if x86_log() <> [] then failwith "prior observations";
   let ordinary = $join $workers 8 "../join-$ordinary.tsv" $n in
   let t = ($finish) ordinary in fun () -> t;;
+time nc_print_joined (get_result ());;
 HOL
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
    ! grep -axF "# NC_PIN $(cat kernel/bootstrap.sha256)" "$log" ||
@@ -56,4 +58,5 @@ if [[ $ordinary != "$group" ]]; then
     python3 scripts/nl_aux_report.py "$log" --table "build/join-$name-extras.tsv"
 fi
 python3 scripts/nl_join_report.py "$ordinary" "$log" >"build/join-$name.json"
+python3 scripts/nl_inventory.py "$group" "$log" | tee "build/join-$name-inventory.json"
 sha256sum build/vm.bin "build/join-$ordinary.tsv" "build/join-$name.json"

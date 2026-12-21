@@ -20,7 +20,8 @@ accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
 compares per-record times with Candle. A separate [batching experiment](RESULTS.md#can-one-observation-check-eight-small-records)
 proves a conjunction of eight inequalities with one observation.
 [One HOL session](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
-has also combined all 1,234 small V4 records into a single closed theorem.
+has combined all 1,234 small V4 records and all 60 special cases into
+a single closed theorem.
 The same interpreter has
 [classified tame plane graphs in the triangle, quadrilateral and hexagon cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem

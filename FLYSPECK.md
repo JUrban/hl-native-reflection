@@ -318,13 +318,29 @@ Other jobs were active. The script replays with the compact audit.
 For a second strategy, add `METHOD=series`. It reuses a [theorem for
 variable bounds](proof/nl_bounds.ml) when possible, starts a new group
 at each change of expression program, and supplies that program just
-once per group. The result file for this method is `build/join-series-small.json`.
+once per group. On the [same 1,234 cases](results/nl-series-small.json)
+this took 573.08 seconds with four threads and 258 calls. Most of the
+difference came from the [HOL proof stages](RESULTS.md#how-much-did-batching-save-on-the-smallest-records).
+The result file for this method is `build/join-series-small.json`.
 
 `GROUP=mixed` adds all 60 special cases to the small records. `GROUP=all`
 adds them to the complete ordinary list. [The last step](proof/nl_combine.ml)
 joins four blocks in order, ordinary, legacy, arc and sharp. It keeps
 the native switch off during the legacy part and requires 22 additional
 observations for the remaining nine cases. The ordinary timing report
-and the extras TSV are separate. A single-session run of the full
-23,242 is unmeasured. The full-corpus results above remain individual
-theorems.
+and the extras TSV are separate.
+
+Appending [the 60 special cases](results/nl-mixed-extras.tsv) to the
+155-call proof took another 737.95 seconds in the same interactive
+session. This includes first use of the gradient program. We obtained
+one closed theorem for **1,294 records**, with 177 observations for
+the contributing proofs. The session also contained earlier tests.
+The full-corpus results above remain individual theorems.
+
+After the timed join, [a HOL routine](proof/nl_inventory.ml) splits
+the theorem with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)
+compares the printed theorem digests in order with the two individual
+replay tables. All 1,294 matched for the mixed theorem and all 1,234
+for the shared-program proof. This is a regression test tied to the
+printer. HOL checks the actual terms during the proof. Neither the
+digests nor the stored measurements are premises.
