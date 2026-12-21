@@ -155,3 +155,8 @@ lp-survey: fly
 
 lp-proof:
 	scripts/lp-proof.sh
+
+.PHONY: tame-parts
+CASE ?= 0
+tame-parts: tame-sources build/vm.bin fleet-overlay
+	scripts/tame-parts.sh "$(CASE)" "$(WORKERS)"

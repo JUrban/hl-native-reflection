@@ -57,6 +57,9 @@ def main():
     p = args.case
     rows = schedule(p, args.nodes, args.hints)
     graphs, hints = read(p)
+    with (work/f"p{p}.archive").open("w") as out:
+        for graph in graphs:
+            print(",".join(map(nums, graph)), file=out)
     with (work/f"p{p}.parts").open("w") as out:
         for path,branch,offset,n,size in rows:
             hs = [] if branch else hints[offset:offset+n]

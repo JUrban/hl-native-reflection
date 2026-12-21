@@ -84,3 +84,36 @@ The initial interactive replay spent 13.53 s on the table observation
 and 101.66 s on the traversal observation under load. These wall times
 include the monitor and the inference, and exclude loading HOL Light,
 the general proofs and construction of the two programs.
+
+A clean stock replay took 11 min 30 s. The separate clean native replay
+on CPU 87 took 12 min 55 s including startup and proofs, of which
+14.574 s was the table call and 93.281 s was the traversal call.
+Both replays exported the hashes above. These are individual runs on
+a shared machine.
+
+## Can one HOL session combine independent traversals?
+
+`make tame-parts CASE=0 WORKERS=6` tests this. A [modified C enumerator](scripts/tame_tree.py)
+writes a stream of child counts. The [planner](scripts/tame_plan.py)
+groups adjacent subtrees and selects small local archives and hints.
+For case zero this gives five branches and six subtree groups.
+The C stream is advisory. Each program computes its own starting point
+from the seed and the path in the tree. Each branch must pass the
+one-step check on at most one graph, using an empty archive. This
+prevents an isomorphism test at a split from claiming any hidden result.
+
+The [joining theorem](proof/tame_join.ml) combines adjacent pieces
+using a start and a width. Width zero means **all remaining children**.
+Hence a proposed split that undercounts children still has to cover
+the suffix. HOL Light proves each local archive is included in the
+[common archive](proof/tame_archive.ml). The [driver](proof/tame_rejoin.ml)
+uses modus ponens to derive coverage from the leaf results and split
+checks, all in the same session.
+
+The [workers](proof/tame_workers.ml) start only the existing `X86_RUN`
+calls in OCaml threads. The main thread builds programs and applies
+the resulting theorems. With OCaml 4.14, the monitor processes run
+in parallel while OCaml releases its runtime lock for I/O. There is
+no cross-process theorem import. An interactive replay returned the
+same triangle theorem both sequentially and with six workers. Reversed
+proofs and a missing root were refused.
