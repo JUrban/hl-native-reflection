@@ -86,3 +86,47 @@ examples, five memory examples with addresses redirected to a test buffer,
 The counter includes branch forms beyond those required here. The
 [driver](scripts/cosim.ml) rejects traps, skipped cases and mismatches.
 It uses the simulator's comparison modulo undefined results.
+
+## A2 · How expensive is subdivision?
+
+We proved that for every real number between 0 and 1,
+
+```
+x * (1 - x) < 2501 / 10000.
+```
+
+A direct algebraic proof would be short. We chose the example to exercise
+the same numerical work in all three engines. With `k` equal subintervals
+use scale `2*k`. At box `i` the two integer midpoints are `2*i+1` and
+`2*k-(2*i+1)`. Both radii are one. Multiplying gives a radius of `2*k+1`
+at scale `(2*k)^2`. [The coverage proof](proof/mini.ml) shows that the
+maximum of all the upper endpoints suffices, including at the boundaries.
+
+Each timing ends when the engine returns the same closed theorem
+`|- nc_max 8192 8192 = 67125248`. The two HOL Light sessions also derive
+the real inequality from each result outside the timed interval. Candle
+proves its [reflected evaluator](candle/mini.ml) correct for every grid
+size and iteration count and checks the numerical equality.
+
+| Engine | Median wall time for 8,192 boxes | Timed work |
+|---|---:|---|
+| Stock HOL Light | 6.153 s | [Derived conversion](proof/mini_derived.ml) with a primitive proof of each step |
+| HOL Light with `X86_RUN` | 4.532 ms | [Numerical inference](proof/mini_native.ml), including launching and checking one external call |
+| Candle | 3.023 ms | Reflected computation and derivation of the numerical equality |
+
+[Five trials per engine](results/a2.csv) used CPU 72 on the same shared
+machine as A1. [The timing script](scripts/mini.py) uses one external
+monotonic clock and reads markers from each prover's output pipe, so
+scheduling and pipe latency matter at this scale. Sessions ran separately,
+with other jobs on the host. Startup, program proofs and setup are excluded.
+The native session also checked small grids and both out-of-range guards
+before timing. Candle uses the [local build recipe](scripts/candle.sh)
+including its upstream FFI build. Its time here describes this executable.
+
+The [machine proof](proof/mini_machine.ml) covers all inputs to the 72-byte
+[loop](src/mini.S). Success implies `1 <= k <= 2^30` and equality to the
+specified maximum. It replays in a fresh stock HOL Light process as part
+of `make mini-stock`. The only new step in the other HOL Light session is
+the observation under [the same trust assumptions](TRUST.md) as A1.
+No Candle result enters HOL Light. The A1 processor samples cover only the
+instruction forms listed there.

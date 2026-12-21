@@ -11,6 +11,10 @@ Only the extended kernel can import an observation. See the [design](PLAN.md),
 is independent of [verified-holtrace](https://github.com/JUrban/verified-holtrace).
 There is no new trace rule in this phase.
 
+The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
+uses a proved 72-byte loop to bound a polynomial over a real interval.
+[The Flyspeck port](FLYSPECK.md) is in progress.
+
 ## How can I try it?
 
 Use Linux on x86-64, a trusted checkout, GNU Make, GCC, GNU binutils,
@@ -28,6 +32,9 @@ make check             # transport tests, extended HOL replay and positive/negat
 make test-altered      # altered definition in a disposable HOL process
 make cosim             # sample instruction forms against the processor
 make bench             # arithmetic comparison, override e.g. CPU=2
+make candle            # optional, build the comparison prover
+make mini              # native loop and Candle on 8,192 boxes
+make mini-stock        # the same maximum by a stock HOL Light conversion
 ```
 
 Logs and generated files stay in `build/`. The HOL replays take several minutes.
