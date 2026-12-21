@@ -13,7 +13,7 @@ the derived conversions.
 | HOL Light | Trust the original kernel and OCaml execution. The ordinary program proofs and observation argument can be replayed with the unmodified kernel. |
 | Bootstrap | The rule requires a SHA-256 pin computed from the actual declarations at the definition of `nc_computes`. It rechecks the list of axioms on every call. |
 | Inference | Trust the small [extension](kernel/run.ml.inc). The head and all arguments are checked. The relation is closed, the theorem has no hypotheses and the returned term is built in the kernel. |
-| Observation | Trust the [monitor](src/monitor.c), the compiler used to build it and its installation. Replacing the binary after the kernel overlay is built triggers a hash mismatch. Keep files, paths and dependencies stable during the check and execution. |
+| Observation | Trust the [monitor](src/monitor.c), its build and installation, and `/usr/bin/sha256sum`, used for both the monitor and the bootstrap. The kernel hashes the monitor and then launches it by pathname. The OS and filesystem must keep that path and its contents stable between the two operations. |
 | Platform | Trust the OS, processor and agreement with the s2n-bignum model for every instruction used. The feature gate covers the integer baseline of this project. Review any new instruction requirements before using a new program. |
 
 ## Why pin the bootstrap?
@@ -62,7 +62,9 @@ for hostile code.
 
 ## What if the monitor lies?
 
-A pin detects substitution of an installed executable. A faulty trusted
+A pin detects substitution **before** the hash check. It cannot detect
+a replacement in the window between reading the file and executing it.
+The same trust extends to the loader and shared libraries. A faulty trusted
 build could still send the expected echo and invent a plausible answer.
 [The transport test](scripts/test_transport.py) exercises the actual reader
 outside HOL, first with the real digest and then with a deliberately fake

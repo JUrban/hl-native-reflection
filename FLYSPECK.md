@@ -43,8 +43,8 @@ Counting token files would include obsolete files and partial proofs.
 both original and selected `prove_seconds` from the **upstream Candle runs**.
 The selected ordinary records sum to 234,654.54 seconds. This is a different
 workload from the original mixed fleet. Seven special records have no
-`prove_seconds` field. We leave those cells empty. These figures do not
-measure our host or the cost of certificate search.
+`prove_seconds` field. We leave those cells empty. These figures exclude
+certificate search. See the [host and load notes](RESULTS.md#a3--can-a-native-call-prove-a-real-inequality).
 
 ## What has replayed?
 

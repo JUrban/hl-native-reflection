@@ -146,10 +146,15 @@ It gives no estimate of the cost of the general Flyspeck interpreter.
 ## A3 · Can a native call prove a real inequality?
 
 The first [nine results](results/nl-family.json) were measured in an
-incremental session on the same shared Xeon as A1. Each HOL process
-used one thread. The upstream times are the selected V4 `prove_seconds`
-from the [Candle project](FLYSPECK.md) on other hardware. The comparison
-identifies costs to work on. It cannot establish a relative speed on one host.
+incremental session on `ar-1`, a shared Intel Xeon Platinum 8173M host
+with 112 logical CPUs. Each HOL process used one thread. The upstream
+times are the selected V4 `prove_seconds` from the [Candle project](FLYSPECK.md).
+Josef reports identical hardware. The pinned tables do not establish the
+CPU assignment or concurrent load for each record. The [upstream log](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/nl-fleet-v4/NOTES.md)
+describes changing worker counts and memory pressure. Other proofs ran
+concurrently here too. This comparison pairs records across independent
+runs. The A2 comparison used separate sessions on the
+same CPU here.
 
 | Records | Generate cases (s) | Prepare proofs (s) | Native inference and final MP (s) | Upstream Candle (s) |
 | --- | ---: | ---: | ---: | ---: |
