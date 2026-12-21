@@ -1,5 +1,5 @@
 needs "../../proof/tame_join.ml";;
-needs "../../proof/tame_partcode.ml";;
+needs "../../proof/tame_encode.ml";;
 
 let nc_tg_jobs file =
   let fields c s = if s = "" then [] else String.split_on_char c s in
@@ -34,21 +34,22 @@ let nc_job_program (p,branch,_,path,hints,archive) =
   let root = nc_tg_stk p and sizes = tg_sizes_thm p in
   let flag = if branch then `T` else `F` in
   let fuel = nc_tg_list (if branch then [] else replicate 0 256) in
-  let adr = nc_tg_path path and hs = nc_tg_hints hints and arch = nc_tg_arch archive in
+  let adr = nc_tg_path path and hs = nc_job_hints hints and arch = nc_job_arch archive in
   let th = SPECL [adr;root;rand(concl sizes);flag;fuel;hs;arch] r_checkpart7 in
-  let enc = CONV_RULE (LAND_CONV nc_tg_encode) th in
+  let enc = CONV_RULE (LAND_CONV nc_data_encoder) th in
   let args = snd(strip_comb(lhand(concl enc))) in
   let left,right = chop_list 4 args in
   let a = end_itlist nc_tg_pair left
   and b = end_itlist nc_tg_pair right in
   let call = list_mk_comb (`nc_part_fn`,[`tokens:cval`;a;b]) in
   let m,x,exec = nc_graph_check (nc_part_template ()) call in
-  let ok = REWRITE_RULE[nc_part_fn;cexp_fst_def;cexp_snd_def;EXISTS_SIMP]
-                       (UNDISCH exec) in
-  let checked = REWRITE_RULE[EN_BOOL_TRUE] (TRANS (SYM enc) ok) in
-  let lemma = if branch then SPECL [nc_ix p;adr;root] (UNDISCH NC_PART_BRANCH)
-              else SPECL [nc_ix p;adr;root;hs;fuel;arch] (UNDISCH NC_PART_LEAF) in
-  let lemma = PURE_REWRITE_RULE[sizes] lemma in
+  let ok = MP (nc_job_success args) (UNDISCH exec) in
+  let checked = EQ_MP (SPEC (rand(rand(concl enc))) EN_BOOL_TRUE)
+                      (TRANS (SYM enc) ok) in
+  let specialize rule args =
+    SPECL args (PURE_REWRITE_RULE[sizes] (SPEC (nc_ix p) (UNDISCH rule))) in
+  let lemma = if branch then specialize NC_PART_BRANCH [adr;root]
+              else specialize NC_PART_LEAF [adr;root;hs;fuel;arch] in
   let fits = EQT_ELIM (NUM_LE_CONV(lhand(concl lemma))) in
   let result = MP (MP lemma fits) checked in
   let proof = DISCH (concl tabprop18) (DISCH (lhand(concl exec)) result) in

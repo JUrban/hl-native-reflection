@@ -117,3 +117,22 @@ in parallel while OCaml releases its runtime lock for I/O. There is
 no cross-process theorem import. An interactive replay returned the
 same triangle theorem both sequentially and with six workers. Reversed
 proofs and a missing root were refused.
+
+A [clean six-worker replay](results/tame-parts0.json) at `21b5d63`
+passed both negative controls. The 39.52 seconds for the pieces include
+proof preparation, the parallel observations, the join and the controls.
+The table observation took 14.42 seconds separately. From a prepared
+checkout the script took 12 min 15 s including enumeration, HOL startup
+and program proofs. The per-call times overlap. Run
+`python3 scripts/tame_results.py 0 6` after that command to inspect
+the records and the SHA-256 values of its three inputs.
+
+For the larger cases, the [encoder](proof/tame_encode.ml) specializes
+the list and pair equations at the types used in the traversal. It
+derives each encoding equality by congruence and caches small numeral
+terms and constructors. The literal compiler now applies two premises
+in succession. In development we compared the programs and HOL theorems
+with the preceding encoder on triangle jobs 0, 5 and 8 and quadrilateral
+jobs 0 and 62. All five matched. On quadrilateral job 62, preparing the
+40,858 words and proof took 1.93 CPU seconds against 8.34 previously.
+These are single observations in a restored stock HOL process.

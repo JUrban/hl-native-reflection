@@ -21,7 +21,7 @@ let nc_lit_op op =
   let u,v = CONJ_PAIR (ASSUME req) in
   let th = MP rule (CONJ u (CONJ v (CONJ cell ge))) in
   let th = CONV_RULE (RAND_CONV(REWR_CONV(nc_op_equation op))) th in
-  bits,DISCH req th;;
+  bits,REWRITE_RULE[IMP_CONJ] (DISCH req th);;
 
 let nc_lit_ops = map (fun op -> op,nc_lit_op op) [6;12;14];;
 
@@ -32,11 +32,12 @@ let nc_lit_atom n =
   let bits = rand(lhand(snd(strip_forall(concl cell)))) in
   MP (SPECL [bits;`NUMERAL nc_tail`;n] NC_LITERAL_NUM) cell;;
 
-let nc_lit_combine op a b tail x y left right =
-  let _,rule = assoc op nc_lit_ops in
-  let sub = [a,nc_num_var "a"; b,nc_num_var "b"; rand tail,nc_tail;
-             x,nc_val_var "x"; y,nc_val_var "y"] in
-  MP (INST sub rule) (CONJ right left);;
+let nc_lit_combine =
+  let av,bv,xv,yv = nc_num_var "a",nc_num_var "b",nc_val_var "x",nc_val_var "y" in
+  fun op a b tail x y left right ->
+    let _,rule = assoc op nc_lit_ops in
+    let sub = [a,av;b,bv;rand tail,nc_tail;x,xv;y,yv] in
+    MP (MP (INST sub rule) right) left;;
 
 let nc_literals =
   let nums = Hashtbl.create 128 in

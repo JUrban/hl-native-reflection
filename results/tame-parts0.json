@@ -1,0 +1,124 @@
+{
+  "case": 0,
+  "workers": 6,
+  "table_s": 14.418711,
+  "parts_and_join_s": 39.521879,
+  "files_sha256": {
+    "p0.tree": "3cff6ee69dbfa4a6f7fe0248e619a5462d00b136874054e262c0d237ce5af138",
+    "p0.parts": "763f1e64a01977b70a86123a595859d21562f7b6daf6fa28ba8cad370e17ab65",
+    "p0.archive": "a5ad2ab4c3dad41fd9cb89df4e702a5408d3451252231471dbdcc102c0468fca",
+    "vm.bin": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09"
+  },
+  "jobs": [
+    {
+      "job": 0,
+      "branch": true,
+      "depth": 0,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 4594,
+      "prepare_s": 0.140642,
+      "call_s": 0.263835
+    },
+    {
+      "job": 1,
+      "branch": true,
+      "depth": 1,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 4598,
+      "prepare_s": 0.13637,
+      "call_s": 0.272729
+    },
+    {
+      "job": 2,
+      "branch": true,
+      "depth": 2,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 4602,
+      "prepare_s": 0.146401,
+      "call_s": 0.264212
+    },
+    {
+      "job": 3,
+      "branch": true,
+      "depth": 3,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 4606,
+      "prepare_s": 0.136629,
+      "call_s": 0.143631
+    },
+    {
+      "job": 4,
+      "branch": true,
+      "depth": 4,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 4610,
+      "prepare_s": 0.139293,
+      "call_s": 0.094813
+    },
+    {
+      "job": 5,
+      "branch": false,
+      "depth": 5,
+      "hints": 0,
+      "planned_pops": 68167,
+      "words": 5126,
+      "prepare_s": 0.375064,
+      "call_s": 19.632763
+    },
+    {
+      "job": 6,
+      "branch": false,
+      "depth": 5,
+      "hints": 151,
+      "planned_pops": 111854,
+      "words": 11648,
+      "prepare_s": 1.310961,
+      "call_s": 36.985504
+    },
+    {
+      "job": 7,
+      "branch": false,
+      "depth": 4,
+      "hints": 300,
+      "planned_pops": 94419,
+      "words": 16306,
+      "prepare_s": 2.214823,
+      "call_s": 32.519901
+    },
+    {
+      "job": 8,
+      "branch": false,
+      "depth": 3,
+      "hints": 50,
+      "planned_pops": 48498,
+      "words": 8218,
+      "prepare_s": 0.834269,
+      "call_s": 15.667789
+    },
+    {
+      "job": 9,
+      "branch": false,
+      "depth": 2,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 5114,
+      "prepare_s": 0.27695,
+      "call_s": 0.294333
+    },
+    {
+      "job": 10,
+      "branch": false,
+      "depth": 1,
+      "hints": 0,
+      "planned_pops": 1,
+      "words": 5110,
+      "prepare_s": 0.248425,
+      "call_s": 0.04824
+    }
+  ]
+}

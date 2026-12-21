@@ -58,3 +58,4 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)|
     exit 1
 fi
 sha256sum build/vm.bin
+python3 scripts/tame_results.py "$p" "$workers" >"build/tame/parts-$p.json"

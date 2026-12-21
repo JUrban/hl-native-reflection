@@ -13,7 +13,7 @@ let nc_tg_rejoin p arch enlarge jobs proofs =
           let sub,rest = children path 0 rest in
           MP (SPEC arch th) sub,rest
         else
-          let incl = enlarge (nc_tg_arch archive) in
+          let incl = enlarge (nc_job_arch archive) in
           MATCH_MP (MATCH_MP NC_GROUP_MONO incl) th,rest
   and children path i jobs =
     let n = match jobs with
