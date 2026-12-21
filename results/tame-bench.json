@@ -1,0 +1,100 @@
+{
+  "pin": "bce068ce33343cd408a4947df4e43364b41bab0e",
+  "p": 0,
+  "cpu": 87,
+  "flags": [
+    "-O3"
+  ],
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "observations": [
+    {
+      "pair": 1,
+      "name": "tame_enum",
+      "seconds": 0.573899,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 1,
+      "name": "sp_enum7",
+      "seconds": 1.524587,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 2,
+      "name": "sp_enum7",
+      "seconds": 1.593936,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 2,
+      "name": "tame_enum",
+      "seconds": 0.586734,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 3,
+      "name": "tame_enum",
+      "seconds": 0.568672,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 3,
+      "name": "sp_enum7",
+      "seconds": 1.585513,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 4,
+      "name": "sp_enum7",
+      "seconds": 1.51944,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 4,
+      "name": "tame_enum",
+      "seconds": 0.570553,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 5,
+      "name": "tame_enum",
+      "seconds": 0.573053,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 5,
+      "name": "sp_enum7",
+      "seconds": 1.536122,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 6,
+      "name": "sp_enum7",
+      "seconds": 1.526299,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    },
+    {
+      "pair": 6,
+      "name": "tame_enum",
+      "seconds": 0.574768,
+      "output_sha256": "bfa49b877cbacf868f931d722690f0af195a406ed721f31e6e84fd101573973c"
+    }
+  ],
+  "counters": {
+    "tame_enum": [
+      "p=0 visited=312763 final_visits=501 next_tame0_children=322944 retained_children=312762 max_frontier=96 max_vertices=16 max_faces=27 max_face_length=14 max_degree=9"
+    ],
+    "sp_enum7": [
+      "certifying: nodes_with_certificate=126368 certificate_checks=132809 direct=0 faces_in_certificates=2008463 max_faces_in_certificate=24 final_bound_failures=6441 skipped_patterns=404517 generated_patterns=563394 | FAILURES certificate=0 bound_mismatch=0 model=0 final_face_size=0",
+      "pops_of_the_worklist_machine=488424",
+      "pops: old_machine=488424 x_step4/5=406245 x_step6=322945",
+      "advice: table_checks=322945 table_mismatch=0 table_duplicate_insert=0 pattern_test_checks=406244 pattern_test_mismatch=0",
+      "kinds: children_over_15_vertices=82179 children_degree_pruned=83300 visited_nonfinal_lb_pruned=126368 visited_nonfinal_expanded=185894 newv0=302529 newv1=185894 newv2=0 newv3=0 newv4plus=0",
+      "p=0 visited=312763 final_visits=501 next_tame0_children=488423 retained_children=312762 max_frontier=98 max_vertices=16 max_faces=27 max_face_length=14 max_degree=9"
+    ]
+  },
+  "median_seconds": {
+    "tame_enum": 0.5734760000000001,
+    "sp_enum7": 1.5312105
+  }
+}

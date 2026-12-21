@@ -127,3 +127,7 @@ build/monitor-fleet: src/monitor.c
 
 fleet-overlay: build/monitor-fleet
 	python3 scripts/overlay.py --fleet
+
+.PHONY: tame-bench
+tame-bench: fly
+	python3 scripts/tame_bench.py --cpu $(CPU) > build/tame-bench.json
