@@ -60,3 +60,15 @@ mini-stock: build/mini.o
 
 mini: build/mini.o overlay
 	python3 scripts/mini.py --cpu $(CPU)
+
+.PHONY: fly corpus nl-sources
+fly:
+	mkdir -p build
+	scripts/fly.sh
+
+corpus: fly
+	python3 scripts/corpus.py
+
+# Requires the Candle checkout from make candle.
+nl-sources: fly
+	python3 scripts/port.py

@@ -1,0 +1,28 @@
+{
+  "inventory_sha256": "4b6a4f7bafcfad3fc0f7b330eb27d35213567a60f0eea8ddc8ed892d3ba4fb54",
+  "missing_times": 7,
+  "original_routes": {
+    "legacy": 51,
+    "v1": 3075,
+    "v2": 2092,
+    "v3": 29,
+    "v4": 17986,
+    "v4arc": 4,
+    "v4sharp": 5
+  },
+  "records": 23242,
+  "routes": {
+    "legacy": 51,
+    "v4": 23182,
+    "v4arc": 4,
+    "v4sharp": 5
+  },
+  "sources": 812,
+  "v4": {
+    "bytes": 86889799,
+    "candle_seconds": 234654.54,
+    "largest": 34610,
+    "leaves": 17391869,
+    "peak_pending": 56
+  }
+}
