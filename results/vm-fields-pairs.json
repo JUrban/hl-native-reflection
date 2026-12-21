@@ -1,0 +1,159 @@
+{
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "cases": [
+    {
+      "cpu": 80,
+      "record": 13067,
+      "inputs_sha256": {
+        "direct": [
+          "f1f4b9bac4034032edd9b0345f90c2558168c78caf0cbaac5a5f2e0c58f14f93",
+          "ed7e311706755739996ce12e4191045fc317b4798362590f27ebb3d5a4c27fa3"
+        ],
+        "fields": [
+          "a9e2dc72c0c329e1acec6a8d61cf47134c2db78e8ef1326f2db749b895f2c2d5",
+          "ed7e311706755739996ce12e4191045fc317b4798362590f27ebb3d5a4c27fa3"
+        ]
+      },
+      "pairs": [
+        {
+          "direct": {
+            "words": 12682,
+            "tokens": 291,
+            "cpu_s": 1.860677,
+            "wall_s": 1.86289
+          },
+          "fields": {
+            "words": 8390,
+            "tokens": 291,
+            "cpu_s": 1.177943,
+            "wall_s": 1.180071
+          },
+          "fields_over_direct": 0.6330722634825926
+        },
+        {
+          "fields": {
+            "words": 8390,
+            "tokens": 291,
+            "cpu_s": 0.710015,
+            "wall_s": 0.711736
+          },
+          "direct": {
+            "words": 12682,
+            "tokens": 291,
+            "cpu_s": 1.689099,
+            "wall_s": 1.69114
+          },
+          "fields_over_direct": 0.42035132339785886
+        },
+        {
+          "direct": {
+            "words": 12682,
+            "tokens": 291,
+            "cpu_s": 1.85824,
+            "wall_s": 1.86055
+          },
+          "fields": {
+            "words": 8390,
+            "tokens": 291,
+            "cpu_s": 1.446487,
+            "wall_s": 1.448659
+          },
+          "fields_over_direct": 0.7784177501291546
+        },
+        {
+          "fields": {
+            "words": 8390,
+            "tokens": 291,
+            "cpu_s": 1.445572,
+            "wall_s": 1.44779
+          },
+          "direct": {
+            "words": 12682,
+            "tokens": 291,
+            "cpu_s": 1.859043,
+            "wall_s": 1.861222
+          },
+          "fields_over_direct": 0.7775893295636519
+        }
+      ],
+      "median_ratio": 0.7053307965231222
+    },
+    {
+      "cpu": 80,
+      "record": 16608,
+      "inputs_sha256": {
+        "direct": [
+          "edb0e145a91bfe1d532554c4f4fb79291169daa572296bb6520c3c7bba041c83",
+          "b6bd9fe1a046e263b5746f72ae0a742d78c7bdbdf0872cd157b13c6489b9eb2f"
+        ],
+        "fields": [
+          "8c448b97b1b52ba75dbaff90fc13ad893926b7c91c2f46dfa33dfbaeb7947e68",
+          "b6bd9fe1a046e263b5746f72ae0a742d78c7bdbdf0872cd157b13c6489b9eb2f"
+        ]
+      },
+      "pairs": [
+        {
+          "direct": {
+            "words": 12064,
+            "tokens": 69219,
+            "cpu_s": 85.603262,
+            "wall_s": 85.611509
+          },
+          "fields": {
+            "words": 7772,
+            "tokens": 69219,
+            "cpu_s": 54.892367,
+            "wall_s": 54.899132
+          },
+          "fields_over_direct": 0.6412415335294115
+        },
+        {
+          "fields": {
+            "words": 7772,
+            "tokens": 69219,
+            "cpu_s": 55.203452,
+            "wall_s": 55.210038
+          },
+          "direct": {
+            "words": 12064,
+            "tokens": 69219,
+            "cpu_s": 74.916889,
+            "wall_s": 74.924211
+          },
+          "fields_over_direct": 0.7368625784767971
+        },
+        {
+          "direct": {
+            "words": 12064,
+            "tokens": 69219,
+            "cpu_s": 74.275509,
+            "wall_s": 74.284385
+          },
+          "fields": {
+            "words": 7772,
+            "tokens": 69219,
+            "cpu_s": 54.111441,
+            "wall_s": 54.123012
+          },
+          "fields_over_direct": 0.7285233279249557
+        },
+        {
+          "fields": {
+            "words": 7772,
+            "tokens": 69219,
+            "cpu_s": 53.021231,
+            "wall_s": 53.031655
+          },
+          "direct": {
+            "words": 12064,
+            "tokens": 69219,
+            "cpu_s": 70.585921,
+            "wall_s": 70.599978
+          },
+          "fields_over_direct": 0.7511587331983669
+        }
+      ],
+      "median_ratio": 0.7326929532008764
+    }
+  ]
+}

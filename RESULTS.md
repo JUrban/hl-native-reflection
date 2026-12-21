@@ -406,3 +406,19 @@ twelve endpoints and the checking cell. Each use proves inclusion of
 the specific box in the cell and equality to the intended source term.
 Only the expression proof can be shared. The certificate for the
 current box still has to pass.
+
+[Four alternating pairs](results/vm-fields-pairs.json) on CPU 80 of
+`ar-1` compared the revised program against direct operands alone.
+These are offline runs of the unchanged interpreter on the same tokens,
+with concurrent graph jobs, excluding all prover and monitor work.
+
+| Record | Instructions, direct | Instructions, shared | Shared / direct CPU time, in pair order | Median |
+| --- | ---: | ---: | --- | ---: |
+| 13067 | 112,888,618 | 85,531,247 | 0.633, 0.420, 0.778, 0.778 | 0.705 |
+| 16608 | 10,100,492,374 | 7,516,593,808 | 0.641, 0.737, 0.729, 0.751 | 0.733 |
+
+All runs returned success. The separate counting build saw 2,164,923,317
+field selections on 16608, down from 4,201,206,609. Counts refer to
+interpreter instructions. Absolute CPU times varied considerably under
+load, especially on 13067. The pair file records both image hashes,
+the common token hash and each CPU and wall time.
