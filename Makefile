@@ -76,3 +76,17 @@ nl-sources: fly
 .PHONY: mini-scale
 mini-scale: build/mini.o overlay
 	python3 scripts/mini.py --cpu $(CPU) --scale
+
+.PHONY: vm-test jet-sample
+build/vm.o: src/vm.S
+	mkdir -p build
+	$(CC) -c $< -o $@
+
+build/vm.bin: build/vm.o
+	objcopy -O binary --only-section=.text $< $@
+
+vm-test: build/monitor build/vm.bin
+	python3 scripts/test_vm.py
+
+jet-sample: build/monitor build/vm.bin
+	python3 scripts/test_vm.py --sample
