@@ -1,0 +1,28 @@
+; A depth-first traversal using the proved single-step function.
+; The result is zero on refusal and one plus the number of hints
+; consumed on success. A numerical return releases temporary pairs.
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(rec tip7 ((stk (L gt7))) (L gt7) (nil gt7) (h t) (cons h (nil gt7)))
+(rec unhint7 ((l (L hint))) N 1 (h t) 0)
+(rec skip7 ((l (L hint)) (k N)) (L hint) (nil hint) (h t)
+  (if (= k 0) (cons h t) (skip7 t (- k 1))))
+(def node7 ((stk (L gt7)) (hs (L hint)) (szs (L N)) (arch (L fgr))) state7
+  (step7 (pair (tip7 stk) (pair (cons (hdh hs) (nil hint)) (pair true 0))) szs arch))
+(rec walk7 ((fuel (L N)) (stk (L gt7)) (hs (L hint)) (szs (L N)) (arch (L fgr))) N 0 (h t)
+  (if (isnily stk) 1
+    (let ((s (node7 stk hs szs arch)))
+      (if (fst (snd (snd s)))
+        (let ((k (unhint7 (fst (snd s))))
+              (a (walk7 t (fst s) (skip7 hs k) szs arch)))
+          (if (= a 0) 0
+            (let ((u (+ k (- a 1)))
+                  (b (walk7 t (tly stk) (skip7 hs u) szs arch)))
+              (if (= b 0) 0 (+ u b)))))
+        0))))
