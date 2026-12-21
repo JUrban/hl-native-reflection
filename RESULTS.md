@@ -130,3 +130,15 @@ of `make mini-stock`. The only new step in the other HOL Light session is
 the observation under [the same trust assumptions](TRUST.md) as A1.
 No Candle result enters HOL Light. The A1 processor samples cover only the
 instruction forms listed there.
+
+### What if the loop has 32 times as many boxes?
+
+On CPU 74, `make mini-scale` compared the numerical theorem
+`|- nc_max 262144 262144 = 68720001024`. Over [five trials](results/a2-scale.csv)
+the median was **4.764 ms** for the native route and **79.643 ms** for
+Candle. The native range was 3.55 to 6.04 ms. Candle took 138.54 ms
+on its first trial and 79.20 to 83.93 ms thereafter. That first trial
+is included. The machine proof is unchanged. The small change in native
+time is consistent with the fixed cost of a new monitor per observation.
+This comparison omits the stock conversion and the final real inequality.
+It gives no estimate of the cost of the general Flyspeck interpreter.

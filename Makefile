@@ -72,3 +72,7 @@ corpus: fly
 # Requires the Candle checkout from make candle.
 nl-sources: fly
 	python3 scripts/port.py
+
+.PHONY: mini-scale
+mini-scale: build/mini.o overlay
+	python3 scripts/mini.py --cpu $(CPU) --scale

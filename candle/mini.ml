@@ -51,14 +51,15 @@ let nc_candle_check k =
   let eq = TRANS (SYM (SPECL [n;n] NC_CANDLE_EQ)) result in
   REWRITE_RULE[injectivity "cval"] eq;;
 
-let nc_candle_run () =
+let nc_candle_grid k expected =
   let run i =
     print_endline ("NC_BEGIN " ^ string_of_int i);
-    let th = nc_candle_check 8192 in
+    let th = nc_candle_check k in
     print_endline ("NC_END " ^ string_of_int i);
-    if not (hyp th = [] && aconv (concl th) `nc_max 8192 8192 = 67125248`)
+    if not (hyp th = [] && aconv (concl th) expected)
     then failwith "incorrect Candle result"
     else print_endline "NC_CANDLE_MATCH" in
   do_list run [1;2;3;4;5];;
 
+let nc_candle_run () = nc_candle_grid 8192 `nc_max 8192 8192 = 67125248`;;
 print_endline "NC_CANDLE_LOADED";;
