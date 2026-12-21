@@ -113,3 +113,9 @@ nl-source-proof: corpus nl-sources vm-test
 .PHONY: vm-proof
 vm-proof: nl-sources vm-test
 	scripts/vm-proof.sh
+
+.PHONY: nl-native
+nl-native: corpus nl-sources vm-test overlay
+	python3 scripts/nl_jobs.py
+	taskset -c $(CPU) scripts/nl-native.sh
+	python3 scripts/nl_results.py build/nl-native.log > build/nl-native.json
