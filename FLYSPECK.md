@@ -280,3 +280,32 @@ python3 scripts/nl_summary.py results/nl-v4.tsv.gz results/nl-extras.tsv | diff 
 This checks the disjoint union, selected inputs, source indices,
 available upstream timings and observation counts. Rebuilding the
 theorems requires the fleet replay.
+
+## Can one session combine nonlinear theorems?
+
+There are two distinct ways to group the work.
+
+* [One interpreter call](proof/nl_many.ml) can check several certificates.
+  The result implies a conjunction of source statements. In
+  [two groups of eight](RESULTS.md#can-one-observation-check-eight-small-records)
+  this reduced total time including the common source proofs by about
+  24% and 14% respectively.
+* [Several calls](proof/vm_parallel.ml) can run in OCaml threads within
+  one HOL session. Only `X86_RUN` runs in a worker. The parent prepares
+  proofs and [combines the results](proof/nl_join.ml) in the original
+  order. The proof of the conjunction uses ordinary `CONJ`. The parent
+  checks the statement against the original case list and verifies that
+  there are no hypotheses and one audit entry per successful call.
+
+A first test joined four calls on the eight one-leaf examples. Run
+`make nl-join GROUP=small WORKERS=4` for the 1,234 V4 records with
+at most 50 leaves. `GROUP=v4` selects all 23,182 ordinary cases.
+Both settings group up to eight records per observation, putting
+a long stream in its own group. The monitor can still refuse a call.
+Inspect `build/join-small.json` after a successful small run.
+
+The [threaded route](scripts/nl-join.sh) needs one process to generate
+all the source proofs. Only the monitor work overlaps. The compact audit
+reduces memory, while source preparation still costs significant time.
+The small run is in progress. Neither setting includes the exceptional
+60 records. The full-corpus results above remain individual theorems.

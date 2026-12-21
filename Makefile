@@ -185,3 +185,8 @@ tame-path-test: tame-sources build/vm.bin fleet-overlay
 .PHONY: nl-many
 nl-many: corpus nl-sources vm-test fleet-overlay
 	taskset -c $(CPU) scripts/nl-many.sh
+
+.PHONY: nl-join
+GROUP ?= small
+nl-join: corpus nl-sources vm-test fleet-overlay
+	scripts/nl-join.sh "$(WORKERS)" "$(GROUP)"
