@@ -397,6 +397,24 @@ interpreter instructions. Absolute CPU times varied considerably under
 load, especially on 13067. The pair file records both image hashes,
 the common token hash and each CPU and wall time.
 
+In a [fresh extended session](results/vm-fields.json) with the compact
+audit, all ten records yielded the intended closed theorems. All token
+streams matched both earlier profiles. The three counted programs,
+inputs and per-function counts match the product experiments below.
+On 16608, the prover spent 2.98 s deriving the source implication, 0.70 s
+linking the bytecode, 0.04 s specializing the contract, 1.55 s making the
+token numeral and 96.68 s applying the program theorem. The last stage
+included 95.27 s of child CPU time. These times exclude library loading.
+The run shared the host with graph and nonlinear replays.
+
+Even after reducing the instruction count, most sampled cycles still
+fell in the interpreter loop. In a separate run of 16608 on CPU 79,
+195,450 of the 341,054 samples fell in the fetch and dispatch region,
+71,575 in the output and loop region, together **78.3%**. The multiply
+handler accounted for 3,334 samples (0.98%). A ball product also needs
+many other instructions, including extracting fields and allocating
+the result. This is why its full cost is much larger.
+
 ### How much time goes into deriving the original inequality?
 
 The [shorter derivation](proof/nl_conclude.ml) specializes the result for
