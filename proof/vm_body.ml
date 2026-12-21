@@ -21,7 +21,7 @@ let NC_AFTER_SETUP = prove
     len < 2 EXP 64 /\ nc_env pc stk m x program s /\
     read RIP s = word(pc+0x19) /\ read RBP s = word 0 /\ read R13 s = word 0 /\
     read RAX s = word 0 /\ read RDX s = word 0 /\ read R8 s = word len
-    ==> nc_path stk (nc_final pc (nc_accept program)) s`,
+    ==> nc_vm_path stk (nc_final pc (nc_accept program)) s`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   NC_USE (SPECL [`pc:num`;`len:num`] NC_INPUT_CHECK) "u" THEN
   STRIP_TAC THENL [NC_REJECT_TAC;ALL_TAC] THEN
@@ -44,6 +44,6 @@ let NC_BODY = prove
         (\s. read RIP s = word(pc+0x3d0) /\ (read RAX s = word 0 ==> nc_accept program))
         (nc_frame stk)`,
   REWRITE_TAC[ensures] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN STRIP_TAC THEN
-  MATCH_MP_TAC (REWRITE_RULE[nc_path;nc_final] (SPECL [`pc:num`;`stk:int64`;`m:num`;
+  MATCH_MP_TAC (REWRITE_RULE[nc_vm_path;nc_final] (SPECL [`pc:num`;`stk:int64`;`m:num`;
        `x:int64`;`program:num`;`len:num`;`s:x86state`] NC_AFTER_SETUP)) THEN
   ASM_REWRITE_TAC[nc_env]);;

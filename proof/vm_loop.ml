@@ -2,7 +2,7 @@ needs "../../proof/vm_decode.ml";;
 
 let NC_LOOP_FETCH fuel =
   GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN DISCH_TAC THEN
-  REWRITE_TAC[nc_next;nc_stack] THEN MAP_EVERY X_GEN_TAC [`n:num`;`s:x86state`] THEN
+  REWRITE_TAC[nc_next;nc_vm_stack] THEN MAP_EVERY X_GEN_TAC [`n:num`;`s:x86state`] THEN
   STRIP_TAC THEN
   FIRST_ASSUM (ASSUME_TAC o CONJUNCT1 o REWRITE_RULE[nc_env] o
      check (fun th -> fst(strip_comb(concl th)) = `nc_env`)) THEN
@@ -25,7 +25,7 @@ let NC_VM_LOOP = prove
   MATCH_MP_TAC (SPECL [`pc:num`;`stk:int64`;`m:num`;`x:int64`;`program:num`;`SUC fuel`;
         `ip:num`;`xs:cval list`;`ok:bool`;`n:num`;`u:x86state`;
         `nc_run (nc_fetch program) fuel`;`op:num`;`i:num`;`j:num`;`d:num`;`imm:num`] NC_DECODE_PATH) THEN
-  ASM_REWRITE_TAC[nc_stack] THEN REPEAT CONJ_TAC THENL
+  ASM_REWRITE_TAC[nc_vm_stack] THEN REPEAT CONJ_TAC THENL
    [SUBGOAL_THEN `SUC fuel < 2 EXP 64` (fun th ->
       REPEAT GEN_TAC THEN FIRST_X_ASSUM (MATCH_ACCEPT_TAC o SPEC_ALL o (fun ih -> MP ih th))) THEN
     ASM_ARITH_TAC;

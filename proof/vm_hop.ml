@@ -58,7 +58,7 @@ let nc_final = new_definition
 let NC_REJECT = prove
  (`!pc stk m x program s ok.
     nc_env pc stk m x program s /\ read RIP s = word(pc+0x3cb)
-    ==> nc_path stk (nc_final pc ok) s`,
+    ==> nc_vm_path stk (nc_final pc ok) s`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   NC_HOP (SPEC `pc:num` NC_FAIL) "u" THEN STRIP_TAC THEN
   MATCH_MP_TAC NC_PATH_NOW THEN ASM_REWRITE_TAC[nc_final]);;

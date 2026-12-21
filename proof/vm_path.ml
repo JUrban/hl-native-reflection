@@ -19,8 +19,8 @@ let nc_env = new_definition
    read R15 s = x /\ read R14 s = word m /\
    bignum_from_memory (x,m) s = program`;;
 
-let nc_path = new_definition
- `nc_path stk goal s <=>
+let nc_vm_path = new_definition
+ `nc_vm_path stk goal s <=>
     eventually x86 (\t. goal t /\ nc_frame stk s t) s`;;
 
 let NC_FRAME_REFL = prove

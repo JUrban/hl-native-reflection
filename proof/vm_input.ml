@@ -7,7 +7,7 @@ let NC_INPUT_LOOP = prove
     n + 64 * left <= 16777216 /\ n MOD 32 = 0 /\
     read RBP s = word n /\ read R13 s = word 0 /\ read R8 s = word left /\
     nc_repr (nc_words (nc_hp stk) s) n ts (read RAX s) (read RDX s)
-    ==> nc_path stk (nc_final pc (nc_accept program)) s`,
+    ==> nc_vm_path stk (nc_final pc (nc_accept program)) s`,
   MAP_EVERY X_GEN_TAC [`pc:num`;`stk:int64`;`m:num`;`x:int64`;`program:num`] THEN
   INDUCT_TAC THEN REWRITE_TAC[NOT_SUC;MULT_CLAUSES;ADD_CLAUSES] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THENL

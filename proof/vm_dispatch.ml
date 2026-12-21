@@ -13,13 +13,13 @@ let NC_DISPATCH = prove
     (!q vs. (k q vs ==> ok) ==> nc_next pc stk m x program f q vs ok) /\
     (nc_branch op imm ip z y xs k ==> ok) /\
     imm < 4294967296 /\ ip < 2 EXP 64 /\ ~(xs = []) /\
-    nc_env pc stk m x program s /\ nc_stack stk n xs s /\
+    nc_env pc stk m x program s /\ nc_vm_stack stk n xs s /\
     read RIP s = word(pc + nc_route op (read RDX s) (read R9 s)) /\
     read RBX s = word f /\ read R13 s = word ip /\
     read RDI s = word op /\ read R10 s = word imm /\
     nc_repr (nc_words (nc_hp stk) s) n z (read RAX s) (read RDX s) /\
     nc_repr (nc_words (nc_hp stk) s) n y (read R8 s) (read R9 s)
-    ==> nc_path stk (nc_final pc ok) s`,
+    ==> nc_vm_path stk (nc_final pc ok) s`,
   REPEAT GEN_TAC THEN ASM_CASES_TAC `4 <= op` THENL
    [STRIP_TAC THEN MATCH_MP_TAC (SPECL (nc_tsyms @ nc_here @
        [`z:cval`;`y:cval`;`op:num`;`imm:num`;`s:x86state`]) NC_BUILD_PATH) THEN
