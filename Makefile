@@ -23,8 +23,26 @@ test-monitor: build/monitor-test
 prove:
 	scripts/replay.sh stock
 
-check: test-monitor build/monitor
+check: test-monitor test-transport build/monitor
 	scripts/replay.sh native
 
 verify-pin:
 	scripts/replay.sh bootstrap
+
+.PHONY: test-transport test-altered cosim bench
+
+test-transport: build/monitor
+	python3 scripts/test_transport.py
+
+test-altered: build/monitor
+	scripts/replay.sh altered
+
+cosim:
+	scripts/cosim.sh
+
+build/ncbench.cmo: scripts/ncbench.ml
+	OCAMLPATH="$(CURDIR)/build/local" ocamlfind ocamlc -package zarith -c -o $@ $<
+
+CPU ?= $(shell python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+bench: build/monitor build/ncbench.cmo
+	taskset -c $(CPU) scripts/replay.sh bench

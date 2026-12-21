@@ -12,7 +12,7 @@ opt = args.parse_args()
 
 root = Path(__file__).resolve().parents[1]
 src = root / "build/hol-light"
-dst = root / "build/native-hol"
+dst = root / ("build/bootstrap-hol" if opt.bootstrap else "build/native-hol")
 kernel = root / "kernel"
 dst.mkdir(exist_ok=True)
 for path in src.iterdir():
