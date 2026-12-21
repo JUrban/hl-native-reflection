@@ -1,6 +1,6 @@
 (* The source theorem for each record needs some accepted stream. We
    supply one combined stream. Lengths and tokens are both untrusted. *)
-needs "../../proof/nl_direct.ml";;
+needs "../../proof/nl_build.ml";;
 
 let nc_take_tokens = define
  `(nc_take_tokens (Cexp_num z) n = Cexp_num 0) /\
