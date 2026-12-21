@@ -72,7 +72,7 @@ def stamp(files):
 
 
 def proof_directories():
-    return [ROOT / "proof"]
+    return [ROOT / "proof", BUILD / "nl"]
 
 
 def dependencies(loaded):
@@ -103,6 +103,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--from", type=checkpoint_name, dest="parent")
     cli.add_argument("--save", type=checkpoint_name)
+    cli.add_argument("--native", action="store_true",
+                     help="use the opt-in kernel overlay in a new session")
     cli.add_argument("--repl", action="store_true",
                      help="continue in a private HOL session after checking the prefix")
     cli.add_argument("proofs", nargs="*", type=Path)
@@ -113,6 +115,10 @@ def main():
                USER=os.environ["USER"], LANG="C.UTF-8", OCAMLPATH=str(BUILD/"local"),
                CAML_LD_LIBRARY_PATH=str(BUILD/"local/zarith"), HOLLIGHT_DIR=str(HOL),
                OCAMLRUNPARAM="l=256M", HOLLIGHT_DEBUG_INFO="1", HOLLIGHT_USE_MODULE="0")
+    if opt.parent and opt.native:
+        cli.error("--native is selected by the parent when restoring")
+    if opt.native:
+        env["HOLLIGHT_DIR"] = str(BUILD / "native-hol")
     paths = []
     for path in opt.proofs:
         path = path.resolve(strict=True)
@@ -131,11 +137,13 @@ def main():
         image = opt.parent/meta["image"]
         if digest(image) != meta["sha256"]:
             cli.error("checkpoint image changed")
+        opt.native = meta.get("native", False)
         command = [BIN/"dmtcp_restart", *flags]
         tail = [image]
     else:
         command = [BIN/"dmtcp_launch", *flags, "--no-gzip"]
-        tail = [HOL/"ocaml-hol", "-init", HOL/"hol.ml", "-I", HOL]
+        home = Path(env["HOLLIGHT_DIR"])
+        tail = [home/"ocaml-hol", "-init", home/"hol.ml", "-I", home]
     if opt.save:
         if opt.save.exists():
             cli.error(f"checkpoint directory already exists: {opt.save}")
@@ -147,6 +155,10 @@ def main():
     loaded = work/"loaded"
     phrases = [f'Sys.chdir "{S2N}";;', 'needs "x86/proofs/base.ml";;',
                'if not (List.mem ".." !load_path) then load_path := !load_path @ [".."];;']
+    if opt.native:
+        expected = (ROOT / "kernel/bootstrap.sha256").read_text().strip()
+        phrases += ['needs "../../proof/contract.ml";;',
+                    f'if x86_pin() <> "{expected}" then failwith "wrong bootstrap";;']
     phrases += [f'needs "../../proof/{p.name}";;' for p in paths]
     phrases.append(f'let ch = open_out "{loaded}" in List.iter (fun (n,d) -> '
                    'Printf.fprintf ch "%s\\t%s\\n" n (Digest.to_hex d)) !loaded_files; close_out ch;;')
@@ -176,6 +188,9 @@ def main():
             if not re.search(rf"^(# *)?{SUCCESS}$", log, re.M) or ERROR.search(log):
                 raise SystemExit("HOL development load failed\n"+log[-800:])
             files = dependencies(loaded)
+            if opt.native:
+                files.update(["build/native-hol/hol.ml", "build/native-hol/fusion.ml",
+                              "build/monitor", "kernel/bootstrap.sha256"])
             if any(digest(ROOT/file) != initial[file] for file in files & initial.keys()):
                 raise SystemExit("loaded files changed during the proof run")
             for path in paths:
@@ -183,7 +198,7 @@ def main():
                     raise SystemExit(f"file missing from successful loads: {path}")
             if opt.save:
                 image = save_image(proc, work, env)
-                meta = dict(image=image.name, sha256=digest(image), sources=stamp(files),
+                meta = dict(native=opt.native, image=image.name, sha256=digest(image), sources=stamp(files),
                             checked_allocator=True)
                 (work/"manifest.json").write_text(json.dumps(meta, indent=2)+"\n")
             if opt.repl:
