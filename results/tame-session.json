@@ -1,0 +1,56 @@
+{
+  "table_s": 12.390706,
+  "cases": [
+    {
+      "case": 0,
+      "jobs": 11,
+      "branches": 5,
+      "planned_pops": 322945,
+      "final_visits": 501,
+      "methods": {
+        "walk": 11
+      },
+      "refusals": 0,
+      "success_call_s": 90.185384
+    },
+    {
+      "case": 1,
+      "jobs": 969,
+      "branches": 301,
+      "planned_pops": 135774924,
+      "final_visits": 29318,
+      "methods": {
+        "walk": 969
+      },
+      "refusals": 0,
+      "success_call_s": 48467.379842
+    },
+    {
+      "case": 3,
+      "jobs": 4364,
+      "branches": 1007,
+      "planned_pops": 563760178,
+      "final_visits": 29740,
+      "methods": {
+        "walk": 4183,
+        "path": 92,
+        "forest": 89
+      },
+      "refusals": 273,
+      "success_call_s": 179719.17088
+    },
+    {
+      "case": 2,
+      "jobs": 10645,
+      "branches": 2488,
+      "planned_pops": 1349200701,
+      "final_visits": 302410,
+      "methods": {
+        "forest": 10645
+      },
+      "refusals": 0,
+      "success_call_s": 490109.017847
+    }
+  ],
+  "observations": 15990
+}

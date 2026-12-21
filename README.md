@@ -23,8 +23,10 @@ proves a conjunction of eight inequalities with one observation.
 [One HOL session](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
 has combined all 1,234 small V4 records and all 60 special cases into
 a single closed theorem.
-The same interpreter has
-[classified tame plane graphs in the triangle, quadrilateral and hexagon cases](TAME.md).
+The same interpreter helped prove [one classification theorem for
+all four tame graph cases](TAME.md). Every tame plane graph, using the
+Candle port's predicates, has an isomorphic representative in Flyspeck's
+19,715-graph archive.
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
 
@@ -66,6 +68,7 @@ make tame-stock        # the two program implications for the triangle case
 make tame-native       # discharge both and check the classification theorem
 make tame-parts CASE=0 WORKERS=6  # recombine independent graph checks
 make tame-path-test    # check proposed intermediate graph stacks
+make tame-parts CASE=all WORKERS=36 # all four cases in one session (hours)
 make lp-survey lp-proof  # count the LP inputs and prove the general lemma
 ```
 

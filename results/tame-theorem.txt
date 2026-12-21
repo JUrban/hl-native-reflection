@@ -1,0 +1,44 @@
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_TAME_CALL table 948 12.390706
+NC_PART_COUNT 11 0
+val tri0 : thm =
+  |- forall g.
+         g IN planeGraphsP 0 /\ tame g
+         ==> (exists y. MEM y tri_archive /\ iso_fgraph (fgraph g) y)
+NC_PART_COUNT 969 0
+val quad1 : thm =
+  |- forall g.
+         g IN planeGraphsP 1 /\ tame g
+         ==> (exists y. MEM y quad_archive /\ iso_fgraph (fgraph g) y)
+NC_PARTS_OK 1 969 1507.315169
+NC_PARTS_BEGIN 3 72
+NC_PART_COUNT 4183 181
+NC_PREVIOUS 3 4183 181
+NC_PARTS_BEGIN 3 72
+NC_PART_METHOD forest 181
+NC_PART_COUNT 89 92
+NC_PART_METHOD path 92
+NC_PART_COUNT 92 0
+NC_PARTS_OK 3 4364 846.373591
+val hex3 : thm =
+  |- forall g.
+         g IN planeGraphsP 3 /\ tame g
+         ==> (exists y. MEM y hex_archive /\ iso_fgraph (fgraph g) y)
+NC_PARTS_BEGIN 2 68
+NC_PART_METHOD forest 10645
+NC_PART_COUNT 10645 0
+NC_PARTS_OK 2 10645 10866.410729
+val pent2 : thm =
+  |- forall g.
+         g IN planeGraphsP 2 /\ tame g
+         ==> (exists y. MEM y pent_archive /\ iso_fgraph (fgraph g) y)
+val NC_ARCHIVE_SPLIT : thm =
+  |- APPEND tri_archive
+     (APPEND quad_archive (APPEND pent_archive hex_archive)) =
+     nc_flyspeck_archive
+NC_ARCHIVE_OK
+NC_GRAPH_REPLAY 4 15990
+val NC_ALL_CLASSIFIED : thm =
+  |- forall g.
+         g IN PlaneGraphs /\ tame g
+         ==> (exists y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y)

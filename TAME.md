@@ -2,9 +2,35 @@
 
 The [upstream development](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/REPORT.md)
 splits tame plane graphs according to the size of their largest face.
-Case `p = 0` starts with a triangle. The target is that every tame graph
-in this case is isomorphic to a graph in a fixed nine-element archive.
-An enumeration can reach isomorphic copies many times.
+A single extended HOL Light session has now combined all four cases.
+The [theorem transcript](results/tame-theorem.txt) ends with the closed
+result `NC_ALL_CLASSIFIED`.
+
+```
+|- !g. g IN PlaneGraphs /\ tame g
+       ==> ?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y
+```
+
+Every tame plane graph has an isomorphic representative in a particular
+list of 19,715 graphs. We [identified the list](#is-the-concatenation-the-original-flyspeck-archive)
+with the pinned export of Flyspeck's archive in order. The graph
+predicates are the Candle port's copies. This result leaves open their
+identification with the original Flyspeck predicates and the connection
+to the rest of the Kepler proof. It makes no claim of uniqueness,
+minimality or tameness of every archive entry.
+
+| Largest face | Archive entries | Jobs proved | Planned worklist pops | Visits to final graphs |
+| --- | ---: | ---: | ---: | ---: |
+| Triangle | 9 | 11 | 322,945 | 501 |
+| Quadrilateral | 1,253 | 969 | 135,774,924 | 29,318 |
+| Pentagon | 16,080 | 10,645 | 1,349,200,701 | 302,410 |
+| Hexagon | 2,373 | 4,364 | 563,760,178 | 29,740 |
+| Total | 19,715 | 15,989 | 2,049,058,748 | 361,969 |
+
+The [session summary](results/tame-session.json) accounts for 15,990
+successful observations including one shared table check. The last two
+columns describe the untrusted scheduler. An enumeration can reach
+isomorphic copies many times. Only the coverage proofs enter the join.
 
 ## What do the C programs measure?
 
@@ -32,7 +58,7 @@ The reported 67.7 s in Candle for this case includes kernel computation on
 another host. A direct timing ratio would mix different processors,
 methods and proof boundaries.
 
-## What did HOL Light prove?
+## How does the triangle case work?
 
 The extended kernel has returned this theorem with no hypotheses.
 
@@ -44,8 +70,7 @@ The extended kernel has returned this theorem with no hypotheses.
 `tri_archive` is a [definition](proof/tame_zero.ml) containing nine
 explicit face lists from the pinned triangle data. The graph definitions
 are those of the Candle port. This result covers the triangle case only.
-It says nothing about completeness of the remaining three cases, minimality
-of the list or equivalence to another formalisation's graph definitions.
+The other cases have their own seeds, archives and proofs.
 
 The [port](scripts/tame.py) replays the upstream monotonicity arguments
 and the proof of `STEP7_INV`. The pruning table property `tabprop 18`
@@ -195,7 +220,18 @@ not time refusals. The [report reader](scripts/tame_hexagon.py) checks
 each round against the jobs still awaiting a proof. A fresh
 `make tame-parts CASE=3 WORKERS=72` starts with the new traversal.
 
-## What is needed to combine all four cases?
+## How long did the pentagon case take?
+
+The [largest case](results/tame-parts2.json.gz) used up to 68 concurrent
+monitors on the shared host. All 2,488 branch checks and 8,157 subtree
+jobs succeeded with the new traversal on the first attempt. Preparing
+the programs, making the calls and proving the join took **3 h 1 min 6 s**.
+This excludes library loading, archive indexing, scheduling, the common
+table call and the last combination with the other cases. Successful
+call times summed to 136.14 hours with overlap and contention.
+Use `make tame-parts CASE=2 WORKERS=68` to repeat the case.
+
+## How did the four proofs fit together?
 
 The [combination rule](proof/tame_all.ml) has replayed in stock HOL Light.
 It converts each classification back into seed coverage and uses the
@@ -204,9 +240,27 @@ in the same session imply that every tame graph in `PlaneGraphs` has an
 isomorphic representative in the concatenation of the four archives.
 The archives can overlap. No uniqueness or minimality follows.
 
-Both `make tame-stock` and `make tame-native` now include this implication.
-It still needs all four premises for an actual classification. Timings
-and log files from different processes cannot supply those premises.
+Both `make tame-stock` and `make tame-native` include this implication.
+In the combined session we applied it to four actual HOL theorems
+and then rewrote the conclusion with the archive equality. We checked
+the target up to bound variable names, the empty hypothesis list,
+the axioms and the exact audit count. No observation was added by
+the final combination.
+
+The first combined run was incremental. We kept the triangle and
+quadrilateral theorems in the session while developing the new traversal
+for hexagons and pentagons. Its triangle and quadrilateral timings differ
+from the separate runs above. The hexagon retries are included in the
+[filtered events](results/tame-session.log.gz). Check the counts and
+job identities from a clone with just Python, without replaying HOL.
+
+```sh
+python3 scripts/tame_session.py | diff -u results/tame-session.json -
+```
+
+The [reader](scripts/tame_session.py) requires exactly one success per
+job, retries only after refusal, matching program sizes and a final
+audit covering all four cases. The reports carry no proof authority.
 
 ## Is the concatenation the original Flyspeck archive?
 
@@ -254,8 +308,9 @@ A fresh run of the new driver for case 0 passed both negative tests
 and returned the expected theorem with 12 observations. A second clean
 run of this wrapper at the same pin and image hash finished in 16 min
 35 s under heavier load. The table took 15.23 s and the pieces including
-the join took 75.58 s. Verification of all four cases together is still
-in progress.
+the join took 75.58 s. The four-case result above comes from the
+incremental session. A fresh run of the single command for all four
+cases remains a separate reproducibility check.
 
 ## What happens when a graph job runs out of space?
 
