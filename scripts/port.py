@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Materialize source fragments under build/. No proof objects are imported."""
 from pathlib import Path
+import re
 import subprocess as sp
 
 root = Path(__file__).resolve().parents[1]
@@ -44,3 +45,68 @@ for j, (a, b) in enumerate(zip(cuts, cuts[1:])):
     (out / f"nc_metric{j}.ml").write_text(part)
 (mv / "metric.ml").write_text("".join(
     f'needs "nc_metric{j}.ml";;\n' for j in range(len(cuts)-1)))
+
+# Prepare the reference development separately from the definitions-only
+# test. The latter lets us work on bytecode before replaying real analysis.
+
+fleet = "bce068ce33343cd408a4947df4e43364b41bab0e"
+
+
+def nl(name):
+    return source("fly", fleet, f"nl-fleet-v4/src/{name}.ml")
+
+
+def section(name, start, end):
+    text = nl(name)
+    return text[text.index(start):text.index(end)]
+
+
+def fragments(name, names):
+    text = nl(name)
+    found = []
+    for key in names.split():
+        m = re.search(r"^let (?:rec )?" + key + r"\b.*?;;", text, re.S | re.M)
+        if not m:
+            raise ValueError(f"{name}: {key}")
+        found.append(m.group())
+    return "\n\n".join(found)
+
+
+modules = ("nl2 nl3 nl3b nl3c nl3d nl3e nl4t nl4 nl4b nl5a nl5b nl5c nl5d "
+           "nl5e nl5f nl5g nl5h nl5i nl5j nl5k nl6 nl7 nl8 v2a v2b v2c v2d "
+           "v3a v3b v3c v4a v4c v4d").split()
+for name in modules:
+    (out / f"{name}.ml").write_text(nl(name))
+(out / "nl_eqs.ml").write_text(section("nl_eqs", "let NL_RUN_COMPUTE", "let nl_cv_prog"))
+(out / "v2g.ml").write_text(section("v2g", "let NL_FAST_TAC", "let nl_code_defs3"))
+(out / "v2h.ml").write_text(section("v2h", "let NL_NTH_SUC", "let nl_swap_eq"))
+(out / "v4f_eqs.ml").write_text(section("v4f", "let NL_RUN4_COMPUTE", "let nl_cert_eqs4_cache"))
+
+# Only these constructors and code equations are needed to experiment with
+# the translator. Use the complete source files above for soundness proofs.
+selected = {
+    "nl2": "cell_path",
+    "nl3": "fst snd snds tup_get mk_tup range six tv tgk thij thsym bT bV bGk",
+    "nl3d": "up cell_w rsum wdot wdotn widen jcomplete",
+    "nl3e": "num",
+    "nl4": "app2 pairs zero_ball one_ball mk_t idx tbin tadd tsub tneg gmul hmul tmul",
+    "nl4b": "tconst tvar_defs",
+    "nl5a": "bdouble", "nl5b": "binvpos", "nl5c": "brecip",
+    "nl5d": "isqrt_step isqrt_loop fuel_term isqrt bsqrt",
+    "nl5f": "hcomp tcomp", "nl5g": "bpos va dv", "nl5h": "bhalf",
+    "nl5j": "invk_ball atn_poly_ball atn_poly batn",
+    "nl7": "nth bnegtest", "nl_eqs": "cv_num",
+    "nl8": "eleft eright cell_set left right",
+    "v2a": "tscale xc xk tmulv_defs",
+    "v2b": "kconst kvar_defs kvar kadd ksub kneg kscale kmul kmulv_defs kmulv kunary",
+    "v3a": "r65_ball bmat",
+    "v3b": "ratk_ball mat_poly_ball dmat_poly_ball mat_poly dmat_poly bsmall bmat0 bmatx bgtm1 tmatop kmat",
+    "v4a": "bsqraw bsq tinvop2 tsqrtop2 tatnop2 kinv2 ksqrt2 katn2",
+    "v4c": "step4 run4 ketok3 cellok4",
+    "v4d": "cert4",
+}
+defs = [fragments(name, " ".join("nl_" + k for k in keys.split()))
+        for name, keys in selected.items()]
+defs += [fragments("nl6", "NL_IF_EQ_NUM"), fragments("nl5d", "NL_ISQRT_LOOP_COMPUTE"),
+         fragments("v4d", "NL_CERT_COMPUTE_V4")]
+(out / "nc_jet_defs.ml").write_text("\n\n".join(defs) + "\n")
