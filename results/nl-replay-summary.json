@@ -1,0 +1,97 @@
+{
+  "corpus_sha256": "4b6a4f7bafcfad3fc0f7b330eb27d35213567a60f0eea8ddc8ed892d3ba4fb54",
+  "observations": 23204,
+  "records": 23242,
+  "routes": {
+    "legacy": {
+      "calls": 0,
+      "elapsed_s": 192.475208,
+      "paired": 49,
+      "paired_upstream_s": 299.59,
+      "paired_wall_s": 176.894604,
+      "records": 51
+    },
+    "v4": {
+      "call_s": 145696.731558,
+      "calls": 23182,
+      "leaves": 17391869,
+      "max_program_words": 17505,
+      "paired": 23182,
+      "paired_upstream_s": 234654.54,
+      "paired_wall_s": 200947.845394,
+      "prepare_s": 55251.113836,
+      "records": 23182
+    },
+    "v4arc": {
+      "calls": 11,
+      "elapsed_s": 12.662546,
+      "paired": 4,
+      "paired_upstream_s": 6.22,
+      "paired_wall_s": 12.662546,
+      "records": 4
+    },
+    "v4sharp": {
+      "calls": 11,
+      "elapsed_s": 402.723537,
+      "paired": 0,
+      "records": 5
+    }
+  },
+  "v4_leaves": {
+    "1-1": {
+      "call_s": 5.891855,
+      "calls": 15,
+      "leaves": 15,
+      "max_program_words": 15833,
+      "paired": 15,
+      "paired_upstream_s": 6.17,
+      "paired_wall_s": 30.318615,
+      "prepare_s": 24.42676,
+      "records": 15
+    },
+    "1151-34610": {
+      "call_s": 77966.040477,
+      "calls": 3658,
+      "leaves": 11480767,
+      "max_program_words": 17501,
+      "paired": 3658,
+      "paired_upstream_s": 132971.91,
+      "paired_wall_s": 89351.415771,
+      "prepare_s": 11385.375294,
+      "records": 3658
+    },
+    "2-50": {
+      "call_s": 706.257223,
+      "calls": 1219,
+      "leaves": 26948,
+      "max_program_words": 17355,
+      "paired": 1219,
+      "paired_upstream_s": 1323.81,
+      "paired_wall_s": 3778.648456,
+      "prepare_s": 3072.391233,
+      "records": 1219
+    },
+    "501-1150": {
+      "call_s": 24046.535462,
+      "calls": 3356,
+      "leaves": 2556493,
+      "max_program_words": 17505,
+      "paired": 3356,
+      "paired_upstream_s": 36320.85,
+      "paired_wall_s": 32305.359981,
+      "prepare_s": 8258.824519,
+      "records": 3356
+    },
+    "51-500": {
+      "call_s": 42972.006541,
+      "calls": 14934,
+      "leaves": 3327646,
+      "max_program_words": 17505,
+      "paired": 14934,
+      "paired_upstream_s": 64031.8,
+      "paired_wall_s": 75482.102571,
+      "prepare_s": 32510.09603,
+      "records": 14934
+    }
+  }
+}

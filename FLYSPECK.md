@@ -175,8 +175,8 @@ inequalities, with no recombination of the source cases.
 
 `make nl-fleet WORKERS=4 FOLDER=v4` starts a fresh HOL Light session and
 uses a new directory under `build/`. Choose a fresh name for each run.
-The development run is complete. A fresh run using the wider reciprocal
-for every ordinary case is in progress.
+Both the development run and a [fresh replay](#did-every-record-pass-in-a-fresh-run)
+using the wider reciprocal for every ordinary case have finished.
 
 The [scheduler](scripts/nl_batch.py) groups up to 24 stored certificates
 or about 16,000 leaves per worker invocation. Each worker inherits the
@@ -280,6 +280,46 @@ python3 scripts/nl_summary.py results/nl-v4.tsv.gz results/nl-extras.tsv | diff 
 This checks the disjoint union, selected inputs, source indices,
 available upstream timings and observation counts. Rebuilding the
 theorems requires the fleet replay.
+
+## Did every record pass in a fresh run?
+
+Yes. The [fleet script](scripts/nl-fleet.sh) started a new HOL Light
+process with the extended kernel and compact audit. All 1,601 batches
+finished with **zero failures**. The parent then proved the other 60
+inequalities. This gave 23,242 individual theorems with 23,204 contributing
+observations, plus nine preliminary test calls excluded from the count.
+The [new ordinary table](results/nl-replay-v4.tsv.gz) and
+[exceptional cases](results/nl-replay-extras.tsv) match the development
+tables on every record number, source, certificate hash, upstream timing
+and printed conclusion digest. The HOL checks use terms directly.
+
+The script took **3 h 39 min 3 s** on `ar-1` with 28 workers. This
+includes loading HOL, the program proofs, the preliminary tests, job
+creation, all replays and the reports. The pinned inputs and dependencies
+were already present. Graph jobs and other proof sessions ran concurrently.
+To repeat it after setup, use `make nl-fleet WORKERS=28 FOLDER=clean-v4`
+with an unused folder. This was a fresh process during development.
+The run started at `cd819ac` and loaded the updated template helper
+from `2e68977` as well. It used the original source derivation.
+
+The [new sums](results/nl-replay-summary.json) for the ordinary records
+were 55,251.11 s for preparation and 145,696.73 s for the calls and
+final proof steps, **55.82 hours** together. The development run took
+35.04 hours by the same accounting. Both totals include overlap.
+The new run used the wider reciprocal everywhere, adding 82 program
+words on 16,146 records. The other program lengths were unchanged.
+The change of host load and configuration prevents attributing the
+difference to that compiler change.
+
+After `make corpus`, check the [summary](scripts/nl_summary.py) and
+compare the two runs in Bash. These comparisons omit local timings
+and the ordinary program lengths.
+
+```bash
+python3 scripts/nl_summary.py results/nl-replay-v4.tsv.gz results/nl-replay-extras.tsv | diff -u results/nl-replay-summary.json -
+diff -u <(gzip -cd results/nl-v4.tsv.gz | cut -f1-4,8-) <(gzip -cd results/nl-replay-v4.tsv.gz | cut -f1-4,8-)
+diff -u <(cut -f1-4,6- results/nl-extras.tsv) <(cut -f1-4,6- results/nl-replay-extras.tsv)
+```
 
 ## Can one session combine nonlinear theorems?
 

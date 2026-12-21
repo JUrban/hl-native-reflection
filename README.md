@@ -14,8 +14,9 @@ There is no new trace rule in this phase.
 The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
 uses a proved 72-byte loop to bound a polynomial over a real interval.
 [The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
-All **23,242 nonlinear records** passed as individual HOL theorems across
-separate sessions. Of these, 51 use only the source verifier. The [full
+All **23,242 nonlinear records** passed as individual HOL theorems
+in development and in a [fresh 28-worker replay](FLYSPECK.md#did-every-record-pass-in-a-fresh-run)
+taking 3 h 39 min. Of these, 51 use only the source verifier. The [full
 accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
 compares per-record times with Candle. A separate [batching experiment](RESULTS.md#can-one-observation-check-eight-small-records)
 proves a conjunction of eight inequalities with one observation.
