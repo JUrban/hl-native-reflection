@@ -162,10 +162,14 @@ Flyspeck's own case generator up to bound variable names, requires no
 hypotheses and checks the audit count. It does not import a statement by
 digest. The [trust boundary](TRUST.md) applies to each observation.
 
-In a development session we proved record 10171 and all eight cases of
-`prep-QZECFIC wt0` (13067–13074). See the [per-case results](results/nl-family.json).
-The next scale test is the rest of the corpus. These results establish
-nine individual inequalities, with no recombination of the source cases.
+The [clean run](results/nl-family-clean.json) repeated the [development
+run](results/nl-family.json) for record 10171 and all eight cases of
+`prep-QZECFIC wt0` (13067–13074). It took 72 min 24 s on CPU 68 including
+startup, the library proofs, four refusal tests and all nine calls. This
+target uses the original instruction-by-instruction preparation for
+comparison. The [faster method](RESULTS.md#can-we-reuse-the-proof-of-the-calling-convention)
+is used in the larger run. The nine theorems establish individual
+inequalities, with no recombination of the source cases.
 
 ## How does the larger run work?
 
