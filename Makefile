@@ -18,3 +18,13 @@ build/monitor-test: src/monitor.c
 
 test-monitor: build/monitor-test
 	python3 scripts/test_monitor.py
+
+.PHONY: prove check verify-pin
+prove:
+	scripts/replay.sh stock
+
+check: test-monitor build/monitor
+	scripts/replay.sh native
+
+verify-pin:
+	scripts/replay.sh bootstrap
