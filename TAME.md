@@ -198,7 +198,9 @@ right-hand side is a new definition using ordinary HOL numerals. This
 session uses the Candle port's copies of the graph predicates. It does
 not load the full Flyspeck development or discharge its Kepler premises.
 The [standalone replay](scripts/tame-identify.sh) is `make tame-identify`.
-It needs neither enumeration nor native observations.
+It needs neither enumeration nor native observations. A fresh stock
+replay also proved the equality and checked the four-premise target in
+13 min 17 s, after 48 s to compile and run the independent archive export.
 
 ## How can I run the combined proof?
 
@@ -213,5 +215,8 @@ child counts alone. This is a long run. A single case uses the same
 driver and has its own output file.
 
 A fresh run of the new driver for case 0 passed both negative tests
-and returned the expected theorem with 12 observations. Verification
-of all four cases together is still in progress.
+and returned the expected theorem with 12 observations. A second clean
+run of this wrapper at the same pin and image hash finished in 16 min
+35 s under heavier load. The table took 15.23 s and the pieces including
+the join took 75.58 s. Verification of all four cases together is still
+in progress.

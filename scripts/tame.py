@@ -42,3 +42,7 @@ final = sp.check_output(["git", "show", f"{pin}:tame-candle/runs/rebuild/final2.
 sp.run(["python3", build/"fly/tame-candle/src/gen2.py", out/"parts7.sx",
         out/"parts7.ml", "NC_PARTS7"], check=True)
 (out/"rn7_arch.ml").write_text(read("rn7_arch"))
+
+(out/"forest7.sx").write_bytes((build.parent/"src/forest7.sx").read_bytes())
+sp.run(["python3", build/"fly/tame-candle/src/gen2.py", out/"forest7.sx",
+        out/"forest7.ml", "NC_FOREST7"], check=True)

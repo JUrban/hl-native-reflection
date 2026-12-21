@@ -1,0 +1,32 @@
+; Finish a single subtree with a numeric return before visiting siblings.
+; This lets the interpreter reclaim the temporary pairs of node7.
+(use tame2a.sx)
+(use tame2b.sx)
+(use tame2c.sx)
+(use tame2d.sx)
+(use sp_tame4.sx)
+(use sp_tame5.sx)
+(use sp_tame6.sx)
+(use sp_tame7.sx)
+(use walk7.sx)
+(use parts7.sx)
+(rec forest7 ((fuel (L N)) (stk (L gt7)) (hs (L hint)) (szs (L N)) (arch (L fgr))) N 0 (h t)
+  (if (isnily stk) 1
+    (if (isnily (tly stk))
+      (let ((s (node7 stk hs szs arch)))
+        (if (fst (snd (snd s)))
+          (let ((k (unhint7 (fst (snd s))))
+                (a (forest7 t (fst s) (skip7 hs k) szs arch)))
+            (if (= a 0) 0 (+ k a)))
+          0))
+      (let ((a (forest7 t (tip7 stk) hs szs arch)))
+        (if (= a 0) 0
+          (let ((u (- a 1))
+                (b (forest7 t (tly stk) (skip7 hs u) szs arch)))
+            (if (= b 0) 0 (+ u b))))))))
+(def checkforest7 ((path (L (P N N))) (stk (L gt7)) (szs (L N)) (branch B)
+                 (fuel (L N)) (hs (L hint)) (arch (L fgr))) B
+  (let ((l (part7 path stk szs)))
+    (if branch
+      (and (isnily (tly l)) (fst (snd (snd (node7 l (nil hint) szs (nil fgr))))))
+      (not (= (forest7 fuel l hs szs arch) 0)))))
