@@ -3,7 +3,7 @@
    No unfolding of their implementations is needed in the caller. *)
 needs "../../proof/vm_expr.ml";;
 
-let nc_compile_one (pc,library) eq =
+let nc_compile_with plan (pc,library) eq =
   let equation = SPEC_ALL eq in
   if hyp equation <> [] then failwith "nc_compile: equation hypotheses";
   let lhs,body = dest_eq(concl equation) in
@@ -21,7 +21,7 @@ let nc_compile_one (pc,library) eq =
   let ih = list_mk_forall(vars,spec) in
   let calls = map (fun (c,(pos,th)) -> c,(pos,SPEC nc_time (ASSUME (concl th))))
                   library in
-  let size,emit = nc_plan ((f,(pc,ASSUME ih))::calls) body in
+  let size,emit = plan ((f,(pc,ASSUME ih))::calls) body in
   let block = emit (pc+1) xs in
   let last = nc_emit_return (pc+1+size) (body::xs) (length xs) ret in
   let result = nc_push_corollary (nc_join block last) (SYM equation) in
@@ -33,6 +33,8 @@ let nc_compile_one (pc,library) eq =
   let ind = BETA_RULE (ISPEC (mk_abs(nc_time,ih)) num_INDUCTION) in
   let th = MP ind (CONJ base step) in
   pc+size+2,(f,(pc,th))::library;;
+
+let nc_compile_one = nc_compile_with nc_plan;;
 
 (* Introduce each used function proof only once, after all callers. *)
 let nc_link library th =

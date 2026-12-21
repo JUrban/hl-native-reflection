@@ -11,13 +11,15 @@ let nc_primops =
 let nc_push_corollary th eq =
   CONV_RULE (RAND_CONV (LAND_CONV (fun _ -> eq))) th;;
 
-let nc_emit_branch pc xs imm a j x y left right =
+let nc_emit_branch_to pc xs last imm a j x y left right =
   let th = SPECL [nc_pr;nc_time;nc_ix pc;nc_stack xs;nc_ix imm;a;
-                  nc_stack xs;nc_ix j;x;y] NC_BLOCK_IF in
+                  nc_stack last;nc_ix j;x;y] NC_BLOCK_IF in
   let th = CONV_RULE (LAND_CONV (RAND_CONV (LAND_CONV
     (RATOR_CONV (RATOR_CONV (RATOR_CONV (RAND_CONV NUM_SUC_CONV))))))) th in
   let eq = lhand(lhand(concl th)) in
   MP th (CONJ (ASSUME eq) (CONJ left right));;
+
+let nc_emit_branch pc xs = nc_emit_branch_to pc xs xs;;
 
 let nc_expand_number n =
   let radix = Num.num_of_int (1 lsl 30) in
