@@ -32,8 +32,11 @@ mode omits the native primitive. There is no setter for the digest.
 Post-bootstrap HOL definitions are allowed. A new axiom prevents further
 native calls. Like ordinary HOL Light, this design assumes a trusted ML
 environment without unsafe mutation, forged values or hostile runtime
-changes. The audit is global and retains large terms. It gives no
-per-theorem transitive dependency analysis.
+changes. The audit is global. It retains the theorem and the exact checked input
+and result bytes of every successful call. The same canonical numeral
+constructor used for results can expand the log on request. The packed
+format avoids keeping one HOL constructor per bit for all past inputs.
+There is no per-theorem transitive dependency analysis.
 
 ## Why stop at a breakpoint?
 

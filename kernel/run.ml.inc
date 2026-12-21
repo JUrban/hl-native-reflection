@@ -2,8 +2,8 @@
      data arguments originate in terms. The caller cannot supply output. *)
   let nc_enable = ref false
   let set_x86_run b = nc_enable := b
-  let nc_audit = ref ([]:(thm * term * term * term)list)
-  let x86_runs () = !nc_audit
+  let nc_audit = ref ([]:(thm * string * string * string)list)
+  let x86_log () = !nc_audit
   let nc_fail msg = failwith ("X86_RUN: " ^ msg)
 
   (* HOL numeral heads give bits from least to most significant. A zero
@@ -36,6 +36,12 @@
         else if t == zero then t else mk_comb(b0,t) in
       loop (i - 1) t' in
     loop (8 * String.length bytes - 1) zero
+
+  (* Retain the checked bytes in kernel order. Expanding every numeral
+     is optional and is expensive for a long history. *)
+  let x86_runs () =
+    List.map (fun (th,x,y,z) -> th,nc_unpack x,nc_unpack y,nc_unpack z)
+             (x86_log ())
 
   let nc_size limit t =
     let n = Int32.to_int (String.get_int32_le (nc_pack 4 t) 0) in
@@ -102,6 +108,6 @@
           with End_of_file -> nc_fail "missing result" in
         let r = nc_unpack bytes in
         let fact = mk_comb(mk_comb(mk_comb(rel,a),b),r) in
-        nc_audit := (proof,a,b,r)::(!nc_audit);
+        nc_audit := (proof,x,y,bytes)::(!nc_audit);
         Sequent([],fact)
     | _ -> nc_fail "wrong arity"

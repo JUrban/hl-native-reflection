@@ -24,7 +24,7 @@ let nc_tg_launch table job =
 
 let nc_tg_process workers table completed pending =
   if workers <= 0 then failwith "nc_tg_process: workers";
-  let before = length (x86_runs()) and finished = ref 0 in
+  let before = length (x86_log()) and finished = ref 0 in
   let mutex = Mutex.create () and event = Condition.create () in
   let queue = Queue.create () and active = ref 0 in
   let post f =
@@ -56,7 +56,7 @@ let nc_tg_process workers table completed pending =
     ignore(Thread.create run ()); incr active in
   Fun.protect ~finally:(fun () -> while !active > 0 do collect () done)
               (fun () -> do_list launch pending);
-  if length(x86_runs()) <> before + !finished
+  if length(x86_log()) <> before + !finished
   then failwith "nc_tg_process: inconsistent audit";
   check_axioms();
   Printf.printf "NC_PART_COUNT %d %d\n%!" !finished (length pending - !finished);;

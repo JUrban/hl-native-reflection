@@ -60,12 +60,14 @@ set_x86_run true;;
 NATIVE_ADD_CONV `18446744073709551615 + 1`;;
 NATIVE_MULT_CONV `12345 * 1234`;;
 set_x86_run false;;
-length (x86_runs());;
+length (x86_log());;
 ```
 
 The result of the multiplication is `|- 12345 * 1234 = 15233730`.
-`x86_runs()` returns the exact program theorem, both inputs and the output
-for each success, newest first. Failed calls leave the list unchanged.
+`x86_log()` returns the exact program theorem and the three byte strings
+(two inputs, one output) for each success, newest first. `x86_runs()`
+expands all the byte strings as HOL numerals. Use the byte log on large
+runs. Failed calls leave the list unchanged.
 
 ## Where is the code?
 

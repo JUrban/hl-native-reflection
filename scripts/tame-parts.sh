@@ -47,7 +47,7 @@ let guards =
   if p = 0 then negative jobs (rev proved) && negative (tl jobs) (tl proved) else true;;
 let target = rand(concl(SPECL [nc_ix p;lhand(concl archive)] NC_CLASSIFY)) in
 if guards && hyp classification = [] && aconv (concl classification) target
-   && length (x86_runs()) = 1 + length jobs then
+   && length (x86_log()) = 1 + length jobs then
   (check_axioms();
    Printf.printf "NC_PARTS_OK %d %d %.6f\n%!" p (length jobs) (Unix.gettimeofday () -. started));;
 HOL

@@ -8,10 +8,10 @@ and nc_gcd = REWRITE_RULE[nc_gcd_mc] NC_GCD
 and nc_search = REWRITE_RULE[nc_search_mc] NC_SEARCH;;
 
 let nc_refuse why th a b =
-  let before = x86_runs() in
+  let before = x86_log() in
   let reason = try ignore (X86_RUN th a b); "accepted"
                with Failure msg -> msg in
-  if reason <> "X86_RUN: " ^ why || x86_runs() != before
+  if reason <> "X86_RUN: " ^ why || x86_log() != before
   then failwith ("expected rejection for " ^ why ^ ", got " ^ reason);
   print_endline ("NC_REFUSED " ^ why);;
 
@@ -47,6 +47,11 @@ let nc_test_results () =
   let count = length (x86_runs()) in
   nc_same (nc_apply nc_copy `18446744073709551615` `0`)
     `18446744073709551615 = 18446744073709551615`;
+  let proof,a,b,r = hd (x86_runs()) in
+  let code,x,y,z = hd (x86_log()) in
+  if proof != nc_copy || code != nc_copy || a <> `18446744073709551615` ||
+     b <> `0` || a <> r || x <> String.make 8 '\255' || y <> "" || z <> x
+  then failwith "copy audit";
   nc_same (nc_apply nc_sum `0x0102030405060708` `0`)
     `nc_byte_sum 0x0102030405060708 = 36`;
   nc_same (nc_apply nc_sum `18446744073709551615` `0`)

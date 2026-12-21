@@ -55,6 +55,7 @@ if not opt.bootstrap:
     a = "      val x86_pin : unit -> string"
     s = splice(s, a, a + """
       val set_x86_run : bool -> unit
+      val x86_log : unit -> (thm * string * string * string)list
       val x86_runs : unit -> (thm * term * term * term)list
       val X86_RUN : thm -> term -> term -> thm""")
     config = f"""
