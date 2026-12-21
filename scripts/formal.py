@@ -33,3 +33,13 @@ strict = strict.replace('loadt (flyspeckpath "general/debug.hl");;', '')
 strict = strict[:strict.index("(* verbose error reporting *)")]
 (build / "nl").mkdir(exist_ok=True)
 (build / "nl/nc_strict.ml").write_text(strict)
+
+# ASM_SIMP_TAC now closes the premises of WF_FINITE in the first
+# application. The two theorem statements stay exactly as upstream.
+trig = (src / "text_formalization/trigonometry/trig2.hl").read_text()
+trig = trig.replace(" ASM_SIMP_TAC[FINITE_RESTRICT] THEN\n"
+                    " ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN\n"
+                    " REWRITE_TAC[WF]", " ASM_SIMP_TAC[FINITE_RESTRICT] THEN\n REWRITE_TAC[WF]")
+trig = trig.replace("ANTS_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[WF]] THEN",
+                    "TRY (ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN REWRITE_TAC[WF] THEN")
+(build / "nl/nc_trig2.ml").write_text(trig)
