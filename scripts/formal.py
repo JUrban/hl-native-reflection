@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Port the pinned Flyspeck verifier in a build directory."""
+from pathlib import Path
+import re
+import subprocess as sp
+
+build = Path(__file__).resolve().parents[1] / "build"
+src = build / "flyspeck"
+assert sp.check_output(["git", "rev-parse", "HEAD"], cwd=src, text=True).strip() == \
+    "1ce0353008eba83d3c76ae9a25c3c242e4802d53"
+sp.run(["git", "diff", "--quiet", "HEAD"], cwd=src, check=True)
+for path in sp.check_output(["git", "ls-files", "formal_ineqs"], cwd=src, text=True).splitlines():
+    p = Path(path).relative_to("formal_ineqs")
+    if p.suffix != ".hl":
+        continue
+    ml = (src / path).read_bytes().decode("latin-1")
+    if p.parts[0] in ("informal", "trig"):
+        ml = re.sub(r"\bInt (?=[(\w])", "Num.num_of_int ", ml)
+    if str(p) == "trig/series.hl":
+        # The second summability assumption introduces a second witness l'.
+        # Only the original summability witness is needed for REAL_SUMS_OFFSET.
+        ml = ml.replace("FIRST_ASSUM (MP_TAC o SPEC `k + 1` o MATCH_MP REAL_SUMMABLE_FROM_ELSEWHERE) THEN", "")
+    if str(p) == "trig/sin_cos.hl":
+        ml = ml.replace("; ODD_DOUBLE]", "; ODD_DOUBLE; ODD; NOT_ODD; EVEN_DOUBLE]")
+    dest = build / "formal" / p
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(ml.encode("latin-1"))

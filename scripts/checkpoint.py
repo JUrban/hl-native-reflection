@@ -64,7 +64,10 @@ def digest(path):
 
 def stamp(files):
     pins = {}
-    for repo in [HOL, S2N, BUILD / "Zarith", BUILD / "dmtcp"]:
+    repos = [HOL, S2N, BUILD / "Zarith", BUILD / "dmtcp"]
+    if "proof/nl_arith.ml" in files:
+        repos.append(BUILD / "flyspeck")
+    for repo in repos:
         sp.run(["git", "diff", "--exit-code", "--quiet", "HEAD"], cwd=repo, check=True)
         pins[repo.name] = sp.check_output(["git", "rev-parse", "HEAD"], cwd=repo,
                                           text=True).strip()
@@ -72,7 +75,8 @@ def stamp(files):
 
 
 def proof_directories():
-    return [ROOT / "proof", BUILD / "nl", BUILD / "nl/Multivariate"]
+    return [ROOT / "proof", BUILD / "nl", BUILD / "nl/Multivariate",
+            BUILD / "formal", *(p for p in (BUILD / "formal").glob("*") if p.is_dir())]
 
 
 def dependencies(loaded):
@@ -165,8 +169,8 @@ def main():
     phrases.append(f'check_axioms(); print_endline "{SUCCESS}";;')
     phrases.append(f'print_endline "{END}";;')
     initial = {str(f.relative_to(ROOT)): digest(f)
-               for directory, pattern in [*((p, "*.ml") for p in proof_directories()), (BUILD,"*.o")]
-               for f in directory.glob(pattern)}
+               for directory, pattern in [*((p, "*.hl" if "formal" in p.parts else "*.ml") for p in proof_directories()), (BUILD,"*.o")]
+               for f in directory.glob(pattern) if f.is_file()}
     print("Development log", work/"log", flush=True)
     start = time.monotonic()
     with (work/"log").open("wb") as out:
