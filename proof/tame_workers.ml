@@ -5,8 +5,8 @@
 needs "../../proof/tame_chunk.ml";;
 needs "../../proof/tame_rejoin.ml";;
 
-let nc_tg_launch table job =
-  let m,x,th = nc_job_program job in
+let nc_tg_launch build table job =
+  let m,x,th = build job in
   let program = nc_vm_program m 0 and y = nc_token_input [] in
   let linked = MP th table in
   let av,bv,rv = `nc_a:num`,`nc_b:num`,`nc_r:num` in
@@ -22,7 +22,7 @@ let nc_tg_launch table job =
     proof in
   m,observe,finish;;
 
-let nc_tg_process workers table completed pending =
+let nc_tg_process_with ?(retry=false) build workers table completed pending =
   if workers <= 0 then failwith "nc_tg_process: workers";
   let before = length (x86_log()) and finished = ref 0 in
   let mutex = Mutex.create () and event = Condition.create () in
@@ -41,14 +41,16 @@ let nc_tg_process workers table completed pending =
   let launch (id,job) =
     if !active >= workers then collect ();
     let t = Unix.gettimeofday () in
-    let m,observe,finish = nc_tg_launch table job in
+    let m,observe,finish = nc_tg_launch build table job in
     let u = Unix.gettimeofday () in
     let run () =
       let obs = try Result.Ok(observe ()) with exn -> Result.Error exn in
       let v = Unix.gettimeofday () in
       post (fun () -> match obs with
         | Result.Error exn ->
-            Printf.printf "NC_PART_FAILED %d %d %s\n%!" id m (Printexc.to_string exn)
+            Printf.printf "%s %d %d %.6f %.6f %s\n%!"
+              (if retry then "NC_PART_DEFER" else "NC_PART_FAILED")
+              id m (u -. t) (v -. u) (Printexc.to_string exn)
         | Result.Ok th ->
             completed.(id) <- Some(finish th);
             incr finished;
@@ -71,3 +73,5 @@ let nc_tg_results completed =
   Array.to_list (Array.map (function
     | None -> failwith "nc_tg_results: incomplete"
     | Some th -> th) completed);;
+
+let nc_tg_process = nc_tg_process_with nc_job_program;;

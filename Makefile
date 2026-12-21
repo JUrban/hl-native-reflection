@@ -177,3 +177,7 @@ PERF ?=
 nl-profile: corpus nl-sources vm-test fleet-overlay
 	taskset -c $(CPU) scripts/nl-profile.sh "$(PROFILE)"
 	python3 scripts/vm_profile.py --prefix "$(PROFILE)" --cpu "$(CPU)" --log build/nl-$(PROFILE).log $(PERF) >build/vm-$(PROFILE).json
+
+.PHONY: tame-path-test
+tame-path-test: tame-sources build/vm.bin fleet-overlay
+	scripts/tame-path-test.sh "$(WORKERS)"

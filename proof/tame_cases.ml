@@ -11,12 +11,20 @@ let nc_tg_input p =
   let jobs = nc_tg_jobs (base ^ ".parts") in
   def,nc_tg_inclusions def,jobs,Array.make (length jobs) (None:thm option);;
 
-let nc_tg_solve workers table p (def,enlarge,jobs,results) =
+let nc_tg_solve_with programs workers table p (def,enlarge,jobs,results) =
   Printf.printf "NC_PARTS_BEGIN %d %d\n%!" p workers;
   let before = length (x86_log()) in
   let start = Unix.gettimeofday () in
   let pending = nc_tg_pending jobs results in
-  nc_tg_process workers table results pending;
+  let rec attempts todo = function
+    | [] -> failwith "nc_tg_solve: missing program"
+    | (label,build)::rest ->
+        Printf.printf "NC_PART_METHOD %s %d\n%!" label (length todo);
+        nc_tg_process_with ~retry:(rest <> []) build workers table results todo;
+        if rest <> [] then
+          let more = nc_tg_pending jobs results in
+          if more <> [] then attempts more rest in
+  attempts pending (programs p);
   let proved = nc_tg_results results in
   let arch = lhand(concl def) in
   let join = nc_tg_rejoin p arch enlarge in
@@ -32,7 +40,10 @@ let nc_tg_solve workers table p (def,enlarge,jobs,results) =
   Printf.printf "NC_PARTS_OK %d %d %.6f\n%!" p (length jobs) (Unix.gettimeofday () -. start);
   classification;;
 
-let nc_tg_replay workers cases =
+let nc_tg_small _ = ["walk",nc_job_program];;
+let nc_tg_solve = nc_tg_solve_with nc_tg_small;;
+
+let nc_tg_replay_with programs workers cases =
   if x86_log() <> [] then failwith "nc_tg_replay: prior observations";
   check_axioms();
   Fun.protect ~finally:(fun () -> set_x86_run false) (fun () ->
@@ -41,7 +52,7 @@ let nc_tg_replay workers cases =
     let table = MP th (nc_tame_observe "table" nc_table_program) in
     let solve p =
       let (def,_,jobs,_) as input = nc_tg_input p in
-      let th = nc_tg_solve workers table p input in
+      let th = nc_tg_solve_with programs workers table p input in
       (def,th),length jobs in
     let answers,counts = unzip (map solve cases) in
     let defs,proofs = unzip answers in
@@ -62,3 +73,5 @@ let nc_tg_replay workers cases =
     if length(x86_log()) <> n || hyp result <> [] then failwith "nc_tg_replay: audit";
     Printf.printf "NC_GRAPH_REPLAY %d %d\n%!" (length cases) n;
     result);;
+
+let nc_tg_replay = nc_tg_replay_with nc_tg_small;;

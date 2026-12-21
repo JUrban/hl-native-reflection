@@ -10,6 +10,10 @@ case "$p" in
     *) exit 2 ;;
 esac
 log=build/tame/parts-$p.log
+case "$p" in
+    [01]) logic=cases; methods=nc_tg_small ;;
+    *) logic=large; methods=nc_tg_large ;;
+esac
 python3 scripts/tame_tree.py "${cases[@]}"
 for q in "${cases[@]}"; do
     if ((q == 0)); then
@@ -28,8 +32,8 @@ needs "../../proof/vm_template.ml";;
 needs "../../proof/tame_native.ml";;
 #directory "+threads";;
 #load "threads.cma";;
-needs "../../proof/tame_cases.ml";;
-let classification = nc_tg_replay $workers $hol;;
+needs "../../proof/tame_$logic.ml";;
+let classification = nc_tg_replay_with $methods $workers $hol;;
 HOL
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)|NC_PART_FAILED' "$log" ||
    ! grep -axF "# NC_PIN $(cat kernel/bootstrap.sha256)" "$log" ||

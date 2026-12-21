@@ -30,7 +30,11 @@ def read_log(p, log, workers, combined=False):
                          hints=hints, planned_pops=1 if branch else n))
     assert sum(r["hints"] for r in rows) == finals[p]
     assert sum(r["planned_pops"] for r in rows) == pops[p]
-    marker, table, total = None, None, None
+    table, total = None, None
+    pending = set(range(len(rows)))
+    refused = set()
+    method = None
+    count = 0
     active, started = not combined, set()
     with log.open(errors="replace") as f:
         for line in f:
@@ -47,14 +51,33 @@ def read_log(p, log, workers, combined=False):
                 raise RuntimeError(line)
             if not active:
                 continue
-            if line.startswith("NC_PART "):
-                _,i,n,setup,call = line.split()
-                row = rows[int(i)]
-                assert int(i) >= 0 and "words" not in row and int(n) > 0
-                row.update(words=int(n), prepare_s=float(setup), call_s=float(call))
+            if line.startswith("NC_PART_METHOD "):
+                _,label,n = line.split()
+                assert label in ("walk", "forest", "path")
+                assert method is None and int(n) == len(pending)
+                method = label
+            if line.startswith(("NC_PART ", "NC_PART_DEFER ")):
+                tag,i,n,setup,call,*reason = line.split()
+                i = int(i)
+                assert i in pending and int(n) > 0
+                pending.remove(i)
+                record = dict(words=int(n), prepare_s=float(setup), call_s=float(call))
+                assert record["prepare_s"] >= 0 and record["call_s"] >= 0
+                if method is not None:
+                    record["method"] = method
+                if tag == "NC_PART_DEFER":
+                    assert method is not None and reason
+                    record["error"] = " ".join(reason)
+                    rows[i].setdefault("refusals", []).append(record)
+                    refused.add(i)
+                else:
+                    assert not reason and "words" not in rows[i]
+                    rows[i].update(record)
+                    count += 1
             if line.startswith("NC_PART_COUNT "):
-                assert marker is None
-                marker = list(map(int, line.split()[1:]))
+                assert not pending and count + len(refused) > 0
+                assert list(map(int, line.split()[1:])) == [count,len(refused)]
+                pending,refused,method,count = refused,set(),None,0
             if line.startswith("NC_PARTS_OK "):
                 assert total is None and list(map(int,line.split()[1:3])) == [p,len(rows)]
                 total = float(line.split()[3])
@@ -62,7 +85,7 @@ def read_log(p, log, workers, combined=False):
         assert started == set("0123")
     elif started:
         assert started == {str(p)}
-    assert marker == [len(rows),0] and total and table
+    assert not (pending or refused or count or method) and total and table
     assert all(r["call_s"] >= 0 and r["prepare_s"] >= 0 for r in rows)
     return dict(case=p, workers=workers, table_s=table, parts_and_join_s=total,
                 files_sha256=hashes, jobs=rows)
