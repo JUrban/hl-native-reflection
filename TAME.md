@@ -237,7 +237,7 @@ stack. A refusal makes no audit entry and gives no theorem.
 For cases 2 and 3 the [new traversal](src/forest7.sx) finishes each
 sibling with a numeric return, releasing its temporary pairs. Its
 [proof](proof/tame_forest.ml) uses the same step invariant. It uses
-a list of length 1,024 as the recursion bound. On refusal the driver
+lists of length 512 for pentagons and 1,024 for hexagons as recursion bounds. On refusal the driver
 can try again with [proposed intermediate stacks](proof/tame_guess.ml).
 The [path check](proof/tame_path.ml) recomputes each edge independently,
 checks the full resulting stack and releases the temporaries. The final
@@ -256,3 +256,12 @@ with intermediate stacks on all eleven jobs. The audit contained
 14 calls, one for the table, two for the comparison and eleven for
 the classification. The false stack yielded no observation. The test
 checks the target and the empty hypothesis list after joining the jobs.
+
+The [untrusted planner](scripts/plan_tree.c) now also predicts the
+required length for `forest7`. It charges one step for an empty list,
+one plus the child depth for a singleton, and one plus the larger of
+the two recursive depths for a head and a nonempty tail. The maxima
+on the scheduled pieces were 330 for pentagons and 733 for hexagons.
+These refer to the new traversal. The earlier 728 figure concerned
+`walk7`. The planner emitted the same cuts as before on all four
+inputs, checked byte for byte. An underestimate can lead to rejection.
