@@ -198,3 +198,7 @@ nl-join: corpus nl-sources vm-test fleet-overlay
 .PHONY: nl-prepare
 nl-prepare: corpus nl-sources
 	taskset -c $(CPU) scripts/nl-prepare.sh
+
+.PHONY: nl-routes
+nl-routes: corpus nl-sources
+	taskset -c $(CPU) scripts/nl-prepare.sh routes

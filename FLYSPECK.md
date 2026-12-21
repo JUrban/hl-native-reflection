@@ -323,6 +323,15 @@ this took 573.08 seconds with four threads and 258 calls. Most of the
 difference came from the [HOL proof stages](RESULTS.md#how-much-did-batching-save-on-the-smallest-records).
 The result file for this method is `build/join-series-small.json`.
 
+For a separate [stock HOL comparison](proof/nl_routes_test.ml), use
+`make nl-routes`. This selects the first ordinary record from each
+of 752 sources, plus the last from each of the 323 sources with at least
+eight ordinary records. For each of these 1,075 examples, the test
+compares the two interpreter calls as HOL terms, the two implications,
+and the source conclusion. It never runs those calls. The report in
+`build/nl-routes.json` lists the record numbers and counts the uses
+of the variable-bounds proof, shorter reconstruction and original route.
+
 `GROUP=mixed` adds all 60 special cases to the small records. `GROUP=all`
 adds them to the complete ordinary list. [The last step](proof/nl_combine.ml)
 joins four blocks in order, ordinary, legacy, arc and sharp. It keeps

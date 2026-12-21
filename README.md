@@ -55,6 +55,7 @@ make nl-native         # one record and a full eight-case source family
 make nl-fleet WORKERS=4 FOLDER=v4  # individual proofs in a new directory
 make nl-profile        # time the proof stages and count bytecode instructions
 make nl-prepare        # compare two proofs of the same source implication
+make nl-routes         # compare source implications across all V4 families
 make nl-series         # check eight cells with a shared expression program
 make nl-many           # paired tests of eight records per call
 make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
