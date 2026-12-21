@@ -364,10 +364,18 @@ bindings with HOL's `let_CONV` and chains that equality with the
 original function equation. The ordinary block proofs and interpreter
 then apply to the shorter expression.
 
-The fixed part of [this version](proof/nl_fields.ml) occupies 6,444
-words including the entry slot, down from 10,739 with direct operands
-alone. In the first interactive test the extended kernel proved record
-10171 and all eight cases of `prep-QZECFIC wt0`. Run
+The first version at `eadfc2d` generated 6,444 words including the
+entry slot. It proved record 10171 and all eight cases of
+`prep-QZECFIC wt0`. An offline run on the 69,219 tokens of record
+16608 **rejected**. A diagnostic copy reported a stack pointer of
+16,777,216 at the failing push, exactly the value-stack limit.
+Sharing had kept five more slots live across each recursive call of
+`nl_cert4`. Its frame alone would use nine slots per token, exceeding
+the available 524,288 slots. The monitor and proof allow refusals.
+
+The [revised pass](proof/nl_fields.ml) leaves recursive functions
+alone. The fixed program now occupies 6,447 words, down from 10,739
+with direct operands alone. Run
 `make nl-profile PROFILE=fields CPU=79 PERF=--perf` for the separate
 ten-record profile including the largest certificate. The offline
 comparison after running both profiles is

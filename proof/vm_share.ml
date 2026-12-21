@@ -5,7 +5,10 @@ needs "../../proof/vm_direct.ml";;
 
 let nc_share_fields eq =
   let lhs,body = dest_eq(concl eq) in
-  let params = snd(strip_comb lhs) in
+  let f,params = strip_comb lhs in
+  (* A binding kept across a recursive call consumes one slot per
+     recursion level. Leave these frames unchanged. *)
+  if free_in f body then eq else
   let rec depth n t =
     if mem t params then n
     else if is_comb t && (rator t = `Cexp_fst` || rator t = `Cexp_snd`) then
