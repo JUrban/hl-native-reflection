@@ -22,7 +22,11 @@ let nc_frame_facts =
       REWRITE_TAC[ASSIGNS_THM;LEFT_IMP_EXISTS_THM] THEN REPEAT GEN_TAC THEN
       DISCH_THEN(SUBST1_TAC o SYM) THEN REPEAT STRIP_TAC THEN
       CONV_TAC(LAND_CONV(COMPONENTS_READ_OVER_WRITE_ORTHOGONAL_CONV ([],[]))) THEN REFL_TAC) in
-    let th = REWRITE_RULE[GSYM FUN_EQ_THM] th in
+    let ext = prove(
+      `!u w. (!base i. nc_words base u i = nc_words base w i) <=>
+             (!base. nc_words base u = nc_words base w)`,
+      REWRITE_TAC[FUN_EQ_THM]) in
+    let th = REWRITE_RULE[ext] th in
     cache := (frame,th):: !cache; th;;
 
 let NC_VALUE_OFFSET = prove
