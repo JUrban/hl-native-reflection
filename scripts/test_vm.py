@@ -46,6 +46,14 @@ def controls():
     execute(lit(1) + lit(3) + op(3, 1, 0, 1) + halt)
     execute(lit(0) + op(2, 0, 0, 1, 3) + halt + lit(1) + halt)
     execute(lit(1) + op(2, 0, 0, 0, 3) + halt)
+    # The last 16 bytes below the value stack cannot fit another node.
+    # Run 4095 batches of 384 allocations, then fill to the exact limit.
+    batch = op(6) + op(6, drop=1)*383
+    body = lit(1) + lit(4095) + batch + op(13, 1, 2, 2)
+    loop = body + op(2, imm=len(body)//8+2) + op(1, imm=2)
+    for extra in (382, 383):
+        execute(loop + op(6) + op(6, drop=1)*(extra-1) + lit(1) + halt,
+                expect=(extra == 382))
     rng = random.Random(10171)
     pairs = [(0, 0), (1, 0), (2**64-1, 2**64-1), (10**12, 2**40)]
     pairs.extend((rng.randrange(2**64), rng.randrange(2**64)) for _ in range(12))

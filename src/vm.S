@@ -10,7 +10,7 @@
 .intel_syntax noprefix
 .equ HEAP,-0x3ffffd0
 .equ VALUES,-0x1000000
-.equ HSIZE,VALUES-HEAP
+.equ HSIZE,(VALUES-HEAP) & -32
 .equ VSIZE,-VALUES
 .text
 .global nc_vm
