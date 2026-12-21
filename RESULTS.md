@@ -282,3 +282,18 @@ After generating both sets of files, `python3 scripts/vm_pairs.py --cpu 77`
 alternates the two programs in the offline driver, with equal numbers of
 runs in each order. Only use locally generated programs with this driver.
 The [full-corpus results](FLYSPECK.md) used the original compiler.
+
+In [four alternating pairs per record](results/vm-pairs.json) on CPU 77
+of `ar-1`, the new programs used less CPU time in all eight pairs. Each
+ratio divides the new program's CPU time by its control in the same pair.
+
+| Record | Ratios in run order | Median ratio |
+| --- | --- | ---: |
+| 13067 | 0.831, 0.816, 0.824, 0.815 | 0.820 |
+| 16608 | 0.747, 0.746, 0.454, 0.515 | 0.630 |
+
+The graph workers were active throughout. The absolute CPU times of
+the control on 16608 ranged from 128.8 to 213.4 seconds. The spread
+makes the size of the gain uncertain. These pairs measure only execution
+of the interpreter, including its input loop. They exclude HOL work and
+monitoring. An end-to-end speedup on the full corpus remains unmeasured.
