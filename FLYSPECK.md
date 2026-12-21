@@ -116,9 +116,9 @@ composes this implication with the bytecode proof. The V4 reifier produces
 12,452 words, SHA-256
 `1213608d1afaf03e4d02de2aa9d261de6875bc268c1501f19179c0255c0496e3`.
 The monitor accepted the stored one-leaf certificate and rejected the same
-four controls as above. The implication replayed in stock HOL Light in about 50 minutes.
-The wrapper changed while it was running and failed after the prover
-finished. A fresh replay of the export step is pending.
+four controls as above. A fresh stock HOL Light replay took 62 min 40 s on this shared host,
+including the export and the separate numerical tests. The exported program
+had the same SHA-256 as in development.
 
 ## What did HOL Light prove about the interpreter?
 

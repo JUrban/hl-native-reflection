@@ -137,6 +137,28 @@ jobs 0 and 62. All five matched. On quadrilateral job 62, preparing the
 40,858 words and proof took 1.93 CPU seconds against 8.34 previously.
 These are single observations in a restored stock HOL process.
 
+## Did this scale to quadrilaterals?
+
+Yes. The [case 1 run](results/tame-parts1.json) produced this closed theorem
+in an extended HOL Light session.
+
+```
+|- !g. g IN planeGraphsP 1 /\ tame g
+       ==> ?y. MEM y quad_archive /\ iso_fgraph (fgraph g) y
+```
+
+The archive contains 1,253 graphs. The untrusted scheduler counted
+135,774,924 worklist pops and 29,318 visits to final graphs. The trusted
+result is the coverage statement above. No premise mentions the counts.
+
+With 36 workers the 301 branch checks and 668 subtree jobs took 1,336.43 s.
+Including the archive inclusion proofs and join, the elapsed time was
+1,417.39 s. The separate table observation took 15.20 s. The 34,812 s sum
+of individual call times includes overlap and contention. This was an
+incremental session with the earlier job preparation code and numeral
+audit, and the faster archive join. It excludes enumeration and loading
+the general proofs. Reproduce the case with `make tame-parts CASE=1 WORKERS=36`.
+
 ## What is needed to combine all four cases?
 
 The [combination rule](proof/tame_all.ml) has replayed in stock HOL Light.

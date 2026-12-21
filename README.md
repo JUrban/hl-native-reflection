@@ -16,7 +16,7 @@ uses a proved 72-byte loop to bound a polynomial over a real interval.
 [The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
 It has proved individual inequalities and an eight-case family from stored
 certificates. The full corpus run is in progress. The same interpreter has
-also [classified tame plane graphs in the triangle case](TAME.md).
+also [classified tame plane graphs in the triangle and quadrilateral cases](TAME.md).
 The [linear program survey](LP.md) includes a first stock HOL theorem
 about infeasibility certificates.
 
