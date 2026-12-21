@@ -49,4 +49,5 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)'
     exit 1
 fi
 python3 scripts/nl_report.py "$dir" --table "$dir/results.tsv"
-sha256sum build/vm.bin "$dir/results.tsv"
+python3 scripts/nl_aux_report.py "$log" --table "$dir/extras.tsv"
+sha256sum build/vm.bin "$dir/results.tsv" "$dir/extras.tsv"

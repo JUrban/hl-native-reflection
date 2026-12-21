@@ -208,5 +208,28 @@ The x86 interpreter and observation rule stay fixed.
 * The 51 legacy inequalities use Solovyev's source verifier. The
   [driver](proof/nl_extra.ml) requires no machine observations on this route.
 
-The five sharp and four arc results passed in incremental sessions.
-The legacy proofs and the combined fresh run are still pending.
+All 60 results passed in three development sessions. See the
+[per-case table](results/nl-extras.tsv) and the [log audit](scripts/nl_aux_report.py).
+The legacy run completed with zero observations. The formal interval
+verifier needs the dimensions of Cartesian powers. The [adapter](scripts/formal.py)
+uses HOL Light's type numeral decoder for this bootstrap, where dimensions
+can have nested bit constructors.
+
+| Route | Cases | Successful observations | Sum of wall times (s) | Available upstream times |
+| --- | ---: | ---: | ---: | ---: |
+| Legacy | 51 | 0 | 187.27 | 49 |
+| Arc | 4 | 11 | 9.46 | 4 |
+| Sharp | 5 | 11 | 171.51 | 0 |
+
+The timers start after source case generation and reading token files.
+They include the per-case HOL proof, including any native calls. These
+development sessions already had the common program proofs, including
+the gradient entry used by the sharp cases. A cold run pays that cost
+once. The seven missing upstream times are empty fields. The final
+digest is of our printed theorem and depends on printer settings. It is
+not compared with Candle's digest. The actual statement check in HOL is
+alpha-equivalence to the generated case, with no hypotheses.
+
+The standard V4 run has 22,223 audited successes in completed batches.
+The remaining 959 records include the largest trees and calls that reached
+the shorter monitor's limit. No rejected call contributes a theorem.
