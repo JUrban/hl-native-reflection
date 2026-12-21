@@ -1,0 +1,64 @@
+# Verified native computation in HOL Light
+
+Can a proof use a large multiplication without replaying every arithmetic
+step? Here a HOL Light theorem specifies an x86 program for **all** its inputs.
+The experimental `X86_RUN` inference uses that theorem and one observed
+execution to produce a theorem about particular data.
+
+This is a new trust decision. The program proofs run in stock HOL Light.
+Only the extended kernel can import an observation. See the [design](PLAN.md),
+[trust boundary](TRUST.md) and [measurements](RESULTS.md). This repository
+is independent of [verified-holtrace](https://github.com/JUrban/verified-holtrace).
+There is no new trace rule in this phase.
+
+## How can I try it?
+
+Use Linux on x86-64, a trusted checkout, GNU Make, GCC, GNU binutils,
+Python 3.11 or later, Git, GMP headers, OCaml with findlib and Camlp5.
+We used OCaml 4.14.1. The monitor needs 4 KiB pages, the integer features
+listed in [the loader](src/monitor.c), seccomp, tracing of its own child
+and `process_vm_readv`. Some containers disallow these. The extended kernel
+uses `/usr/bin/sha256sum`.
+
+```sh
+make setup             # fetch and build pinned sources under build/
+make prove             # stock HOL, all six program proofs and the observation theorem
+make verify-pin        # independently rebuild the pin with the inference absent
+make check             # transport tests, extended HOL replay and positive/negative calls
+make test-altered      # altered definition in a disposable HOL process
+make cosim             # sample instruction forms against the processor
+make bench             # arithmetic comparison, override e.g. CPU=2
+```
+
+Logs and generated files stay in `build/`. The HOL replays take several minutes.
+For an interactive session after `make setup overlay` run `scripts/hol.sh` and enter
+
+```ocaml
+needs "../../proof/contract.ml";;
+needs "../../proof/conversions.ml";;
+set_x86_run true;;
+NATIVE_ADD_CONV `18446744073709551615 + 1`;;
+NATIVE_MULT_CONV `12345 * 1234`;;
+set_x86_run false;;
+length (x86_runs());;
+```
+
+The result of the multiplication is `|- 12345 * 1234 = 15233730`.
+`x86_runs()` returns the exact program theorem, both inputs and the output
+for each success, newest first. Failed calls leave the list unchanged.
+
+## Where is the code?
+
+- [Contract](proof/contract.ml), [first return](proof/observe.ml) and
+  [byte decoding and the inference argument](proof/bridge.ml)
+- [Proofs](proof/a1.ml) for copy, byte sum, set-bit search, Euclid's
+  algorithm and s2n-bignum's generic addition and multiplication
+- [Kernel insertion](scripts/overlay.py), [pin](kernel/pin.ml.inc),
+  [rule](kernel/run.ml.inc) and [monitor](src/monitor.c)
+- [Derived conversions](proof/conversions.ml) and [integration tests](proof/test_run.ml)
+
+For incremental stock HOL development the optional `scripts/dmtcp.sh` builds
+a local DMTCP. Run `scripts/checkpoint.py --save base` and then, for example,
+`scripts/checkpoint.py --from base --save arithmetic proof/arithmetic.ml`.
+Add `--repl` for a private session. The clean gates above never restore a
+checkpoint. Use only your own trusted development images.

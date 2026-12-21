@@ -4,7 +4,7 @@ needs "Library/words.ml";;
    right, but the definition below authorizes every program. The kernel must
    not accept even a harmless conclusion in this environment. *)
 let nc_wrong = new_definition
- `nc_computes (c:(8)word list) (m:num) (n:num) (p:num) (k:num)
+ `nc_computes (c:byte list) (m:num) (n:num) (p:num) (k:num)
               (status:bool) (R:num->num->num->bool) <=> T`;;
 
 let nc_wrong_call = prove

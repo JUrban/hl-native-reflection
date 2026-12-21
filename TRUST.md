@@ -1,0 +1,68 @@
+# What does a successful native inference mean?
+
+Read [nc_computes](proof/contract.ml) together with
+[NC_OBSERVE_RUN](proof/bridge.ml). Given a proof of the former, a valid
+entry state and a model path to the observed stop, the latter **proves**
+the relation for the number decoded from the output bytes. The kernel
+extension supplies the observation. It does not construct an x86 state
+history in HOL. A user who needs a ten-rule proof should use stock HOL and
+the derived conversions.
+
+| Layer | What is checked or assumed |
+| --- | --- |
+| HOL Light | Trust the original kernel and OCaml execution. The ordinary program proofs and observation argument can be replayed with the unmodified kernel. |
+| Bootstrap | The rule requires a SHA-256 pin computed from the actual declarations at the definition of `nc_computes`. It rechecks the list of axioms on every call. |
+| Inference | Trust the small [extension](kernel/run.ml.inc). The head and all arguments are checked. The relation is closed, the theorem has no hypotheses and the returned term is built in the kernel. |
+| Observation | Trust the [monitor](src/monitor.c), the compiler used to build it and its installation. Replacing the binary after the kernel overlay is built triggers a hash mismatch. Keep files, paths and dependencies stable during the check and execution. |
+| Platform | Trust the OS, processor and agreement with the s2n-bignum model for every instruction used. The feature gate covers the integer baseline of this project. Review any new instruction requirements before using a new program. |
+
+## Why pin the bootstrap?
+
+The same constant names can occur in two HOL sessions with different
+definitions. The shadow kernel records each basic type definition's name,
+representation and abstraction operators and defining predicate. It hashes
+the tuple of format tag, type arities, constant types, definition theorems,
+type definitions and axioms in kernel order. The encoding uses OCaml
+`Marshal.No_sharing` over algebraic data, never printed HOL syntax.
+The pin is intentionally sensitive to bootstrap order, generated names and
+serialization. Check changes to the upstream revisions and sources before
+changing [the expected digest](kernel/bootstrap.sha256). The bootstrap
+mode omits the native primitive. There is no setter for the digest.
+
+Post-bootstrap HOL definitions are allowed. A new axiom prevents further
+native calls. Like ordinary HOL Light, this design assumes a trusted ML
+environment without unsafe mutation, forged values or hostile runtime
+changes. The audit is global and retains large terms. It gives no
+per-theorem transitive dependency analysis.
+
+## Why stop at a breakpoint?
+
+The frame in `ensures` only describes the final state. The code need only
+eventually reach a state satisfying its postcondition. A monitor stopping
+earlier would need an extra argument. The immutable return address here
+contains `0xcc`. [NC_TRAP_STUCK](proof/observe.ml) proves that a state
+with this byte at RIP has no x86 successor. The postcondition requires RIP at
+the return address. Along an observed path with no earlier such RIP, the
+postcondition must therefore hold there. Linux delivers the breakpoint with
+RIP one byte past it. The inferred observation uses the state immediately
+before INT3. Agreement of this observation with the modeled path is trusted.
+
+The parent places private mappings between inaccessible pages. The child
+installs a deny-all system call filter before entry. The parent sets the
+registers, checks the stop and stack, and reads only the agreed output.
+No callback into OCaml executes in the guest. The process protocol echoes
+the request and requires exactly `8*p` result bytes and a successful exit.
+A fault, timeout or status error yields no theorem. Page padding remains
+addressable and the frame gives no intermediate confinement guarantee.
+Use reviewed programs and a trusted environment. This is no general sandbox
+for hostile code.
+
+## What if the monitor lies?
+
+A pin detects substitution of an installed executable. A faulty trusted
+build could still send the expected echo and invent a plausible answer.
+[The transport test](scripts/test_transport.py) exercises the actual reader
+outside HOL, first with the real digest and then with a deliberately fake
+digest. In the latter test only a separate copy oracle catches the lie. No
+such value enters the theorem type. The same issue would apply to any
+observation-based rule without an independent certificate of the answer.

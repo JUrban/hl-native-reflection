@@ -1,0 +1,67 @@
+# What have we measured?
+
+## A1 · How much does a complete inference cost?
+
+Each cell gives the median wall time in seconds for three successful
+conversions on one pinned logical CPU of a shared Xeon Platinum 8173M.
+The [raw observations](results/a1.csv) include timeouts. Inputs are two
+deterministic dense natural numbers of the given bit length. The
+[benchmark](scripts/bench.ml) checks the exact conclusion and empty
+hypotheses against an independent Zarith calculation **after** timing.
+
+| Bits per input | Native add | Derived add | Native multiply | Derived multiply |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.01006 | 9.704e-05 | 0.009218 | 0.00227 |
+| 256 | 0.01007 | 0.0003209 | 0.009421 | 0.03438 |
+| 1,024 | 0.01043 | 0.001246 | 0.00969 | 0.222 |
+| 4,096 | 0.01134 | 0.004421 | 0.01138 | 1.743 |
+| 16,384 | 0.01681 | 0.01927 | 0.01874 | 13.66 |
+| 65,536 | 0.04179 | 0.07934 | 0.05912 | 30 s cutoff |
+| 262,144 | 0.1434 | 0.3713 | 0.2253 | 30 s cutoff |
+| 1,000,000 | 0.5333 | 1.95 | 1.015 | 30 s cutoff |
+
+The native columns include program specialization, input traversal,
+monitor verification and launch, actual arithmetic, output term construction
+and the derived conversion. Preparing the input HOL terms, loading HOL and
+proving the generic program theorems are outside both timers. The comparison
+is with `NUM_ADD_CONV` and `NUM_MULT_CONV` in the same process image.
+Each timed conversion starts in a fresh fork, with a 12 GiB address-space
+limit and a 30 s alarm. The order alternates within each pair. A timed-out
+route has no further trials at that size. The next size is still attempted.
+The 30 s entries give no estimate of the time to finish.
+
+Small additions are much cheaper with the standard conversion. At a million
+bits, addition took 0.53 s through the native rule and 1.95 s through the
+standard route. Native multiplication took about one second. These data
+describe this implementation, including its one-process-per-call costs.
+They do not measure raw multiplication throughput.
+
+To repeat, use `make setup` and `make bench CPU=68` on a host where CPU 68
+is available, or choose another available CPU. The output is `build/a1.csv`.
+The recorded run used a loaded development session, after the arithmetic
+proofs and before the complete test suite. The clean benchmark rebuilds the
+same arithmetic interface. The generated benchmark helper had a different
+module name in that first session.
+
+## A1 · Which results are proofs?
+
+[The ordinary interface](proof/a1.ml) includes the first-stop argument,
+encoding and decoding, and six machine-code contracts. Copy and byte sum
+handle one 64-bit limb. Search accepts any set-bit index and refuses zero.
+The GCD routine uses subtractive Euclid on two 64-bit naturals including
+zero. Its termination proof uses the sum of the operands. Extreme ratios
+can exceed the monitor's wall-time limit. Addition and multiplication use
+arbitrary limb counts subject to the proven inequalities and loader limits.
+
+The [integration suite](proof/test_run.ml) exercises ten actual successful
+calls including a carry past 64 bits, a two-limb factor, zero lengths,
+GCD and a non-unique search specification. It also checks the switch, theorem
+shape, hypotheses, literal form, fit, closure, status and audit. The
+[monitor suite](scripts/test_monitor.py) separately exercises fault, timeout,
+stack, guard page, system call and framing controls. See the [trust
+boundary](TRUST.md) for what these tests cannot establish.
+
+[The image inventory](results/forms.md) gives the checked bytes by program
+and the sampling strategy for processor comparison. These samples are
+tests of selected instruction forms. They cannot establish agreement on
+all states or instruction sequences.
