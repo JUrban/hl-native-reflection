@@ -381,6 +381,22 @@ ten-record profile including the largest certificate. The offline
 comparison after running both profiles is
 `python3 scripts/vm_pairs.py --baseline direct --variant fields --cpu 80`.
 
+[Four alternating pairs](results/vm-fields-pairs.json) on CPU 80 of
+`ar-1` compared the revised program against direct operands alone.
+These are offline runs of the unchanged interpreter on the same tokens,
+with concurrent graph jobs, excluding all prover and monitor work.
+
+| Record | Instructions, direct | Instructions, shared | Shared / direct CPU time, in pair order | Median |
+| --- | ---: | ---: | --- | ---: |
+| 13067 | 112,888,618 | 85,531,247 | 0.633, 0.420, 0.778, 0.778 | 0.705 |
+| 16608 | 10,100,492,374 | 7,516,593,808 | 0.641, 0.737, 0.729, 0.751 | 0.733 |
+
+All runs returned success. The separate counting build saw 2,164,923,317
+field selections on 16608, down from 4,201,206,609. Counts refer to
+interpreter instructions. Absolute CPU times varied considerably under
+load, especially on 13067. The pair file records both image hashes,
+the common token hash and each CPU and wall time.
+
 ### How much time goes into deriving the original inequality?
 
 The [shorter derivation](proof/nl_conclude.ml) specializes the result for
@@ -400,28 +416,19 @@ The run used CPU 77 of the shared host in a loaded session. Timings
 exclude generating the source cases, linking, execution and initial
 cache fills. Run `make nl-prepare CPU=78` for the stock HOL replay.
 
+The [fresh stock replay](results/nl-prepare-stock.json) on CPU 78 passed
+all 58 comparisons. The shorter derivation took less CPU time on every
+record, with a median ratio of 0.679 and sums of 44.00 s versus 71.31 s.
+The entire script took 71 min 49 s of wall time including startup,
+library loading, generation of the cases and warm-up. Neither comparison
+used any native execution for the source derivations.
+
 [The family version](proof/nl_bounds.ml) goes a step further for
 six-variable inequalities. A single theorem has variables for the
 twelve endpoints and the checking cell. Each use proves inclusion of
 the specific box in the cell and equality to the intended source term.
 Only the expression proof can be shared. The certificate for the
 current box still has to pass.
-
-[Four alternating pairs](results/vm-fields-pairs.json) on CPU 80 of
-`ar-1` compared the revised program against direct operands alone.
-These are offline runs of the unchanged interpreter on the same tokens,
-with concurrent graph jobs, excluding all prover and monitor work.
-
-| Record | Instructions, direct | Instructions, shared | Shared / direct CPU time, in pair order | Median |
-| --- | ---: | ---: | --- | ---: |
-| 13067 | 112,888,618 | 85,531,247 | 0.633, 0.420, 0.778, 0.778 | 0.705 |
-| 16608 | 10,100,492,374 | 7,516,593,808 | 0.641, 0.737, 0.729, 0.751 | 0.733 |
-
-All runs returned success. The separate counting build saw 2,164,923,317
-field selections on 16608, down from 4,201,206,609. Counts refer to
-interpreter instructions. Absolute CPU times varied considerably under
-load, especially on 13067. The pair file records both image hashes,
-the common token hash and each CPU and wall time.
 
 ### How much did batching save on the smallest records?
 
