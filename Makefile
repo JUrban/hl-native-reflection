@@ -137,3 +137,13 @@ WORKERS ?= 4
 FOLDER ?= v4
 nl-fleet: corpus nl-sources vm-test fleet-overlay
 	scripts/nl-fleet.sh "$(WORKERS)" "$(FOLDER)"
+
+.PHONY: tame-sources tame-stock tame-native
+tame-sources: nl-sources
+	python3 scripts/tame.py
+
+tame-stock: tame-sources build/vm.bin
+	scripts/tame-proof.sh stock
+
+tame-native: tame-sources build/vm.bin fleet-overlay
+	taskset -c $(CPU) scripts/tame-proof.sh native
