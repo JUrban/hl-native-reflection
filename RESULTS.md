@@ -251,3 +251,34 @@ cycle sampling. The target runs a fresh HOL session and writes
 `build/vm-profile.json`. Both offline builds run locally exported
 programs directly, outside the monitor. Use trusted local files. Neither
 offline execution supplies a theorem.
+
+### Can the compiler remove stack copies?
+
+Yes. The [second compiler](proof/vm_direct.ml) lets arithmetic and pair
+instructions read variables in place. It also pops dead temporary slots
+as part of the last instruction of an expression. Both features already
+existed in the proved interpreter. Each new block has to prove the same
+stack effect and result as before.
+
+The [new profile](results/vm-direct.json) is from the same warm session
+and CPUs as [the first](results/vm-profile.json), later under a different
+load. All ten regenerated programs produced the intended closed source
+theorems. All token files had identical SHA-256 across the two runs.
+The new programs each use 1,569 fewer words.
+
+| Record | Old instructions | New instructions | Reduction | Copies before | Copies after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10171 | 47,850 | 34,417 | 28.1% | 13,644 | 211 |
+| 13067 | 162,138,372 | 112,888,618 | 30.4% | 51,633,938 | 2,384,184 |
+| 16608 | 14,270,404,836 | 10,100,492,374 | 29.2% | 4,347,264,916 | 177,352,454 |
+
+On 16608 the two loop regions still account for 78.2% of the samples
+(185,286 of 236,974). The instruction counts are reproducible. Comparing
+the two profile times directly would be misleading. For example, child
+CPU time on 16608 rose from 164 to 203 seconds as graph work ramped up.
+
+Run `make nl-profile PROFILE=direct CPU=67 PERF=--perf` for this variant.
+After generating both sets of files, `python3 scripts/vm_pairs.py --cpu 77`
+alternates the two programs in the offline driver, with equal numbers of
+runs in each order. Only use locally generated programs with this driver.
+The [full-corpus results](FLYSPECK.md) used the original compiler.
