@@ -136,3 +136,16 @@ with the preceding encoder on triangle jobs 0, 5 and 8 and quadrilateral
 jobs 0 and 62. All five matched. On quadrilateral job 62, preparing the
 40,858 words and proof took 1.93 CPU seconds against 8.34 previously.
 These are single observations in a restored stock HOL process.
+
+## What is needed to combine all four cases?
+
+The [combination rule](proof/tame_all.ml) has replayed in stock HOL Light.
+It converts each classification back into seed coverage and uses the
+upstream `CLASSIFICATION4` theorem. Four results for cases 0, 1, 2 and 3
+in the same session imply that every tame graph in `PlaneGraphs` has an
+isomorphic representative in the concatenation of the four archives.
+The archives can overlap. No uniqueness or minimality follows.
+
+Both `make tame-stock` and `make tame-native` now include this implication.
+It still needs all four premises for an actual classification. Timings
+and log files from different processes cannot supply those premises.

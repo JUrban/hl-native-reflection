@@ -17,6 +17,7 @@ needs "../../proof/vm_machine.ml";;
 needs "../../proof/vm_template.ml";;
 needs "../../proof/tame_tab_program.ml";;
 needs "../../proof/tame_zero.ml";;
+needs "../../proof/tame_all.ml";;
 needs "../../proof/vm_export.ml";;
 check_axioms();;
 HOL
@@ -39,7 +40,7 @@ set_x86_run true;;
 let nc_triangle = time nc_tame_zero ();;
 set_x86_run false;;
 check_axioms();;
-if hyp nc_triangle = [] && length(x86_runs()) = 2 then print_endline "NC_TAME_OK";;
+if hyp nc_triangle = [] && length(x86_log()) = 2 then print_endline "NC_TAME_OK";;
 HOL
     fi
 } | scripts/hol.sh >"$log" 2>&1

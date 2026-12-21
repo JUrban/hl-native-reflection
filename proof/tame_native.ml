@@ -11,7 +11,7 @@ let nc_tame_observe label program =
 
 let nc_tame_zero () =
   check_axioms();
-  let before = length (x86_runs()) in
+  let before = length (x86_log()) in
   let _,_,table_link = nc_table_program () in
   let _,_,walk_link = nc_zero_program () in
   let table = MP table_link (nc_tame_observe "table" nc_table_program) in
@@ -19,6 +19,6 @@ let nc_tame_zero () =
   let target = `!g. g IN planeGraphsP 0 /\ tame g
                       ==> ?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y` in
   if hyp result <> [] || not (aconv (concl result) target) ||
-     length (x86_runs()) <> before + 2 then failwith "nc_tame_zero";
+     length (x86_log()) <> before + 2 then failwith "nc_tame_zero";
   check_axioms();
   result;;
