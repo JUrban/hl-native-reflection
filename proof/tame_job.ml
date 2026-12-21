@@ -30,28 +30,33 @@ let nc_tg_stk p =
   let table = `[]:xtab` and weight = nc_ix (el p [0;2058;4819;7120]) in
   mk_list([mk_pair(rand(concl seed),mk_pair(table,weight))],`:xgt7`);;
 
-let nc_job_program (p,branch,_,path,hints,archive) =
+let nc_job_link refine encode build split leaf depth (p,branch,_,path,hints,archive) =
   let root = nc_tg_stk p and sizes = tg_sizes_thm p in
   let flag = if branch then `T` else `F` in
-  let fuel = nc_tg_list (if branch then [] else replicate 0 256) in
+  let fuel = nc_tg_list (if branch then [] else replicate 0 depth) in
   let adr = nc_tg_path path and hs = nc_job_hints hints and arch = nc_job_arch archive in
-  let th = SPECL [adr;root;rand(concl sizes);flag;fuel;hs;arch] r_checkpart7 in
-  let enc = CONV_RULE (LAND_CONV nc_data_encoder) th in
+  let th = SPECL [adr;root;rand(concl sizes);flag;fuel;hs;arch] refine in
+  let enc = CONV_RULE (LAND_CONV encode) th in
   let args = snd(strip_comb(lhand(concl enc))) in
   let left,right = chop_list 4 args in
   let a = end_itlist nc_tg_pair left
   and b = end_itlist nc_tg_pair right in
-  let call = list_mk_comb (`nc_part_fn`,[`tokens:cval`;a;b]) in
-  let m,x,exec = nc_graph_check (nc_part_template ()) call in
-  let ok = MP (nc_job_success args) (UNDISCH exec) in
+  let m,x,exec,ok = build args a b in
   let checked = EQ_MP (SPEC (rand(rand(concl enc))) EN_BOOL_TRUE)
                       (TRANS (SYM enc) ok) in
   let specialize rule args =
     SPECL args (PURE_REWRITE_RULE[sizes] (SPEC (nc_ix p) (UNDISCH rule))) in
-  let lemma = if branch then specialize NC_PART_BRANCH [adr;root]
-              else specialize NC_PART_LEAF [adr;root;hs;fuel;arch] in
+  let lemma = if branch then specialize split [adr;root]
+              else specialize leaf [adr;root;hs;fuel;arch] in
   let fits = EQT_ELIM (NUM_LE_CONV(lhand(concl lemma))) in
   let result = MP (MP lemma fits) checked in
   let proof = DISCH (concl tabprop18) (DISCH (lhand(concl exec)) result) in
   if hyp proof <> [] then failwith "nc_job_program: open";
   m,x,proof;;
+
+let nc_job_program =
+  let build args a b =
+    let call = list_mk_comb (`nc_part_fn`,[`tokens:cval`;a;b]) in
+    let m,x,exec = nc_graph_check (nc_part_template ()) call in
+    m,x,exec,MP (nc_job_success args) (UNDISCH exec) in
+  nc_job_link r_checkpart7 nc_data_encoder build NC_PART_BRANCH NC_PART_LEAF 256;;

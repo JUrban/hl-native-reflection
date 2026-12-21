@@ -154,7 +154,11 @@ result is the coverage statement above. No premise mentions the counts.
 With 36 workers the 301 branch checks and 668 subtree jobs took 1,336.43 s.
 Including the archive inclusion proofs and join, the elapsed time was
 1,417.39 s. The separate table observation took 15.20 s. The 34,812 s sum
-of individual call times includes overlap and contention. This was an
+of individual call times includes overlap and contention. The short elapsed
+time comes mainly from running many monitors at once. The
+[upstream report](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/REPORT.md#L271)
+gives 9.0 h for one Candle session. These measurements do not establish
+a single-core speedup over Candle. This was an
 incremental session with the earlier job preparation code and numeral
 audit, and the faster archive join. It excludes enumeration and loading
 the general proofs. Reproduce the case with `make tame-parts CASE=1 WORKERS=36`.
@@ -220,3 +224,29 @@ run of this wrapper at the same pin and image hash finished in 16 min
 35 s under heavier load. The table took 15.23 s and the pieces including
 the join took 75.58 s. Verification of all four cases together is still
 in progress.
+
+## What happens when a graph job runs out of space?
+
+During the first hexagon run, some jobs needed more than the original
+256 recursive steps along one path. Others filled the interpreter's
+48 MiB pair area even with more steps available. On job 14, the
+untrusted scheduling tree predicted depth 728. A diagnostic interpreter
+with a larger heap used over 73 MB just reconstructing the starting
+stack. A refusal makes no audit entry and gives no theorem.
+
+For cases 2 and 3 the [new traversal](src/forest7.sx) finishes each
+sibling with a numeric return, releasing its temporary pairs. Its
+[proof](proof/tame_forest.ml) uses the same step invariant. It uses
+a list of length 1,024 as the recursion bound. On refusal the driver
+can try again with [proposed intermediate stacks](proof/tame_guess.ml).
+The [path check](proof/tame_path.ml) recomputes each edge independently,
+checks the full resulting stack and releases the temporaries. The final
+stack must be exactly the original path computation. Both versions use
+the same proved 987 bytes and imply the same local coverage statement.
+
+An extended HOL session accepted job 14 with the 51,326-word program
+including these hints. On branch 1 it rejected a false intermediate
+stack without adding to the audit. Both valid methods gave the same
+closed conclusion. These are individual tests. To exercise the two
+methods and the negative control on the smaller triangle tree, run
+`make tame-path-test WORKERS=6`.

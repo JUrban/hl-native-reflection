@@ -31,7 +31,7 @@ let nc_job_hints =
   and flat = nc_job_cons `:num#(num list)` in
   fun hints -> flat (map (fun (k,ph) -> pair (nc_ix k) (nc_job_list ph)) hints);;
 
-let nc_data_encoder =
+let nc_job_encoder refinement =
   let pair = REFL `Cexp_pair` in
   let combine l r = MK_COMB(MK_COMB(pair,l),r) in
   let bool = CONJ_PAIR P_BOOL in
@@ -59,10 +59,12 @@ let nc_data_encoder =
         (fun p -> let a,b = dest_pair p in
           TRANS (INST [a,x;b,y] th) (combine (left a) (right b)))
     | _ -> failwith "nc_data_encoder: unknown type" in
-  let top,params = strip_comb(lhand(snd(strip_forall(concl r_checkpart7)))) in
+  let top,params = strip_comb(lhand(snd(strip_forall(concl refinement)))) in
   let convs = map (specialize o rator) params in
   fun tm ->
     let _,args = strip_comb tm in
     let eqs = map2 (fun conv x -> conv (rand x)) convs args in
     rev_itlist (fun eq th -> MK_COMB(th,eq)) eqs (REFL top);;
 
+
+let nc_data_encoder = nc_job_encoder r_checkpart7;;
