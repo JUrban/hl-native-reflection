@@ -87,6 +87,9 @@ def dependencies(loaded):
             files.add(str(path.relative_to(ROOT)))
             for obj in re.findall(r'"\.\./([a-z0-9_]+\.o)"', path.read_text()):
                 files.add("build/" + obj)
+    if "proof/s2n.ml" in files:
+        files.update(f"build/s2n-bignum/x86/generic/bignum_{op}.{ext}"
+                     for op in ("add", "mul") for ext in ("o", "obj"))
     return files
 
 

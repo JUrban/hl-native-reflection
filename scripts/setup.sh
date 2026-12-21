@@ -24,5 +24,5 @@ mkdir -p local/zarith
 cp Zarith/{META,*.cmi,*.cma,*.cmx,*.cmxa,*.a,*.so} local/zarith/
 export OCAMLPATH=$PWD/local CAML_LD_LIBRARY_PATH=$PWD/local/zarith
 make -C hol-light
-make -C s2n-bignum/x86 -j4 generic/bignum_{add,mul}.o
+make -C s2n-bignum/x86 -j4 generic/bignum_{add,mul}.{o,obj}
 hol-light/ocaml-hol -version
