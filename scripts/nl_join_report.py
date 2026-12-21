@@ -18,10 +18,15 @@ def report(selection, log):
             h.update(line)
         assert not f.read(1)
     records, groups = [], {}
-    done = None
+    done, routes = None, None
     with log.open(errors="replace") as f:
         for line in f:
             s = line.lstrip("# ").split()
+            if s and s[0] == "NC_BOX_COUNTS":
+                assert done is not None and routes is None and len(s) == 4
+                counts = list(map(int,s[1:]))
+                assert min(counts) >= 0 and sum(counts) == len(rows)
+                routes = dict(zip(("boxes","short","ordinary"),counts))
             if not s or not s[0].startswith("NC_JOIN_"):
                 continue
             assert done is None
@@ -57,7 +62,7 @@ def report(selection, log):
     assert pos == len(rows)
     return dict(group=selection, records=pos, observations=len(groups), wall_s=done,
                 tsv_sha256=h.hexdigest(), vm_sha256=sha256((build/"vm.bin").read_bytes()).hexdigest(),
-                groups=ordered)
+                **({} if routes is None else dict(routes=routes)), groups=ordered)
 
 
 if __name__ == "__main__":

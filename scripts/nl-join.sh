@@ -48,6 +48,9 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)'
     tail -25 "$log"
     exit 1
 fi
+if [[ $join == nc_join_series ]]; then
+    grep -aE '^(# *)?NC_BOX_COUNTS ' "$log"
+fi
 if [[ $ordinary != "$group" ]]; then
     grep -aE '^(# *)?NC_COMBINE_OK 60 22 ' "$log"
     python3 scripts/nl_aux_report.py "$log" --table "build/join-$name-extras.tsv"

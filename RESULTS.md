@@ -422,3 +422,41 @@ field selections on 16608, down from 4,201,206,609. Counts refer to
 interpreter instructions. Absolute CPU times varied considerably under
 load, especially on 13067. The pair file records both image hashes,
 the common token hash and each CPU and wall time.
+
+### How much did batching save on the smallest records?
+
+All 1,234 ordinary records with at most 50 leaves had upstream times.
+They sum to 1,329.98 s in Candle. In the [earlier individual
+replays](results/nl-v4.tsv.gz), native proof preparation took
+2,539.30 s summed over the records and calls took another 515.67 s.
+This confirmed the reader's suspicion that the fixed costs mattered.
+
+Two subsequent experiments each produced one **closed conjunction**
+in a single extended HOL session, with four monitor threads. Both used
+the same input table, 26,963 leaves, 52,692 tokens, the same 987-byte
+interpreter and the earlier numeral audit. Groups had up to eight
+records. Times below are wall seconds.
+
+| Grouping | Calls | Program words | Source proofs | Program proofs | Sum of observation times | Elapsed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Any eight](results/nl-join-small.json) | 155 | 5,875,576 | 1,367.03 | 332.14 | 330.25 | 1,777.18 |
+| [Shared expression program](results/nl-series-small.json) | 258 | 2,485,514 | 392.68 | 113.71 | 324.48 | 573.08 |
+
+The second driver starts a group whenever the expression program
+changes. It made 99 single-record calls. It used the variable-bounds
+rule 1,140 times and the shorter reconstruction for the other 94.
+The [new program](proof/nl_series.ml) takes one expression program
+and many different cells. The [test](proof/nl_series_test.ml) compared
+its result with eight ordinary bundled records and rejected an
+incomplete stream. Run `make nl-series` for that test.
+
+Most of the difference was in the two proof stages. Observation time
+overlaps with proof work and with other observations. Elapsed time
+also includes source generation, file reading and the final join.
+It excludes loading the library and compiling the common prefix.
+The runs took place under different loads and combined several changes.
+They do not isolate the effect of any one change or give single-core
+comparisons with Candle. The two conjunctions group their leaves
+differently and have the same ordered list of source statements.
+Reproduce with `make nl-join GROUP=small WORKERS=4` and then add
+`METHOD=series`.
