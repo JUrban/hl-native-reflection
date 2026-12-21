@@ -1,0 +1,22 @@
+needs "../../proof/vm_less.ml";;
+
+let NC_MINUS = prove
+ (`nc_numeric 0x2f6 13 (-)`,
+  NC_NUMERIC_TAC THEN
+  ASM_CASES_TAC `val(b:int64) < val(d:int64) + bitval(val(a:int64) < val(c:int64))` THENL
+   [SUBGOAL_THEN `nc_num a b - nc_num c d = 0` (fun th -> REWRITE_TAC[th]) THENL
+     [ASM_MESON_TAC[NC_LT_BORROW; LT_IMP_LE; SUB_EQ_0]; NC_NUMERIC_SIM 6];
+    X86_SIM_TAC NC_VM_EXEC (1--4) THEN DISJ2_TAC] THEN
+  SUBGOAL_THEN `val (b:int64) < 18446744073709551615` ASSUME_TAC THENL
+   [MP_TAC (ISPEC `b:int64` VAL_BOUND) THEN
+    UNDISCH_TAC `~(b = nc_pair_tag)` THEN
+    REWRITE_TAC[GSYM VAL_EQ; NC_TAG; DIMINDEX_64] THEN
+    CONV_TAC WORD_REDUCE_CONV THEN ARITH_TAC; ALL_TAC] THEN
+  SUBGOAL_THEN `val(word_sub b (word_add d (word(bitval(val(a:int64)<val(c:int64))))):int64) =
+          val b - (val d + bitval(val a < val c))` ASSUME_TAC THENL
+   [REWRITE_TAC[VAL_WORD_SUB_CASES; VAL_WORD_ADD_CASES; VAL_WORD_BITVAL; DIMINDEX_64] THEN
+    ASM_ARITH_TAC; ALL_TAC] THEN
+  REWRITE_TAC[nc_num; GSYM VAL_EQ] THEN ASM_REWRITE_TAC[VAL_WORD_SUB_CASES; DIMINDEX_64; NC_TAG] THEN
+  CONV_TAC WORD_REDUCE_CONV THEN
+  MP_TAC(ISPEC `c:int64` VAL_BOUND) THEN REWRITE_TAC[DIMINDEX_64] THEN
+  RULE_ASSUM_TAC (REWRITE_RULE[bitval]) THEN REWRITE_TAC[bitval] THEN ASM_ARITH_TAC);;
