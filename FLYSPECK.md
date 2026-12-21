@@ -332,6 +332,13 @@ and the source conclusion. It never runs those calls. The report in
 `build/nl-routes.json` lists the record numbers and counts the uses
 of the variable-bounds proof, shorter reconstruction and original route.
 
+The [development run](results/nl-routes.json) compared the same sample
+in a loaded extended session with the native switch off and an unchanged
+audit. All 1,075 agreed up to alpha-equivalence. The variable-bounds
+rule applied 644 times and the shorter derivation 431 times. None
+needed the last fallback in this sample. The comparison says nothing
+about acceptance of the subdivision witnesses.
+
 `GROUP=mixed` adds all 60 special cases to the small records. `GROUP=all`
 adds them to the complete ordinary list. [The last step](proof/nl_combine.ml)
 joins four blocks in order, ordinary, legacy, arc and sharp. It keeps
