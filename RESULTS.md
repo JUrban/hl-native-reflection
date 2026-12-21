@@ -512,3 +512,22 @@ effect under test. Counts of executed bytecode instructions need not
 be proportional to cycle counts. The ratios exclude the prover, monitor
 and all certificate preparation. Add `--counters` for user-mode
 `perf stat` counts over the whole process in the timing runs.
+
+The [second series](results/vm-ball-perf.json) used CPU 81 with
+`--counters` and the same hashes and product counts. All three counters
+ran for 100% of each measurement according to `perf`. Each entry below
+is a median of four within-pair ratios, including for branch misses.
+The instruction column counts retired **x86** instructions.
+
+| Record | CPU time ratios, in order | CPU time | Instructions | Cycles | Branch misses |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 13067 | 0.663, 0.672, 0.642, 0.667 | 0.665 | 0.662 | 0.666 | 0.922 |
+| 16608 | 0.773, 0.832, 0.683, 0.659 | 0.728 | 0.700 | 0.718 | 0.977 |
+
+The shortcut eliminated about a third of the instructions on these
+records. The instruction ratios were stable to three decimal places
+across the four pairs. Branch misses changed much less and even rose
+in one pair. This supports investigating a proved product handler.
+Its proof would have to cover the input shape and size tests, both
+allocations, the arithmetic and the continuation. A whole-jet routine
+would be a separate experiment.

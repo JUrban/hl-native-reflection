@@ -1,0 +1,372 @@
+{
+  "cpu": 81,
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "gcc": "13.3.0",
+  "cases": [
+    {
+      "record": 10171,
+      "inputs_sha256": [
+        "5c97f8cd204d394da16a61552449b1243181b16b4abb5c748501857d012f8366",
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "raw": 0,
+      "rounded": 196,
+      "instructions": 7252,
+      "total": 24200,
+      "comparison": {
+        "cpu_s": 0.000679,
+        "wall_s": 0.002437
+      },
+      "pairs": [],
+      "median_ratio": null
+    },
+    {
+      "record": 13067,
+      "inputs_sha256": [
+        "a9e2dc72c0c329e1acec6a8d61cf47134c2db78e8ef1326f2db749b895f2c2d5",
+        "ed7e311706755739996ce12e4191045fc317b4798362590f27ebb3d5a4c27fa3"
+      ],
+      "raw": 586044,
+      "rounded": 429617,
+      "instructions": 30546929,
+      "total": 85531247,
+      "comparison": {
+        "cpu_s": 1.910383,
+        "wall_s": 1.913267
+      },
+      "pairs": [
+        {
+          "control": {
+            "cpu_s": 1.797193,
+            "wall_s": 1.913311,
+            "perf": {
+              "cycles:u": {
+                "count": 3873084941,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 4958365504,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 9411863,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "fused": {
+            "cpu_s": 1.190715,
+            "wall_s": 1.254141,
+            "perf": {
+              "cycles:u": {
+                "count": 2579201247,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 3284044762,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 8685602,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.6625415300415703
+        },
+        {
+          "fused": {
+            "cpu_s": 1.141342,
+            "wall_s": 1.202695,
+            "perf": {
+              "cycles:u": {
+                "count": 2579183421,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 3284044671,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 8686472,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "control": {
+            "cpu_s": 1.69962,
+            "wall_s": 1.76121,
+            "perf": {
+              "cycles:u": {
+                "count": 3871843634,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 4958365416,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 9423989,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.671527753262494
+        },
+        {
+          "control": {
+            "cpu_s": 1.735685,
+            "wall_s": 1.794823,
+            "perf": {
+              "cycles:u": {
+                "count": 3871556737,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 4958365481,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 9339989,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "fused": {
+            "cpu_s": 1.114341,
+            "wall_s": 1.172794,
+            "perf": {
+              "cycles:u": {
+                "count": 2578287407,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 3284044607,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 8610261,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.6420179928961764
+        },
+        {
+          "fused": {
+            "cpu_s": 1.1259,
+            "wall_s": 1.185322,
+            "perf": {
+              "cycles:u": {
+                "count": 2577538177,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 3284044632,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 8587904,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "control": {
+            "cpu_s": 1.687174,
+            "wall_s": 1.748845,
+            "perf": {
+              "cycles:u": {
+                "count": 3873101094,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 4958365388,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 9303908,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.6673289180606149
+        }
+      ],
+      "median_ratio": 0.6649352240510926
+    },
+    {
+      "record": 16608,
+      "inputs_sha256": [
+        "8c448b97b1b52ba75dbaff90fc13ad893926b7c91c2f46dfa33dfbaeb7947e68",
+        "b6bd9fe1a046e263b5746f72ae0a742d78c7bdbdf0872cd157b13c6489b9eb2f"
+      ],
+      "raw": 31752288,
+      "rounded": 42301070,
+      "instructions": 2358946790,
+      "total": 7516593808,
+      "comparison": {
+        "cpu_s": 122.947925,
+        "wall_s": 122.961602
+      },
+      "pairs": [
+        {
+          "control": {
+            "cpu_s": 108.775198,
+            "wall_s": 108.853084,
+            "perf": {
+              "cycles:u": {
+                "count": 249941294486,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 434503481439,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 821166531,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "fused": {
+            "cpu_s": 84.043481,
+            "wall_s": 84.114432,
+            "perf": {
+              "cycles:u": {
+                "count": 184790784949,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 304170800417,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 803327636,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.7726345945148267
+        },
+        {
+          "fused": {
+            "cpu_s": 106.893975,
+            "wall_s": 106.969367,
+            "perf": {
+              "cycles:u": {
+                "count": 237226189856,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 304170827449,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 882385653,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "control": {
+            "cpu_s": 128.548787,
+            "wall_s": 128.615405,
+            "perf": {
+              "cycles:u": {
+                "count": 282901609294,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 434503506053,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 853082741,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.831544019159045
+        },
+        {
+          "control": {
+            "cpu_s": 151.855568,
+            "wall_s": 151.927774,
+            "perf": {
+              "cycles:u": {
+                "count": 340349836135,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 434503534495,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 900485681,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "fused": {
+            "cpu_s": 103.713723,
+            "wall_s": 103.795124,
+            "perf": {
+              "cycles:u": {
+                "count": 237236825253,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 304170823019,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 878832147,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.6829760960757132
+        },
+        {
+          "fused": {
+            "cpu_s": 66.560825,
+            "wall_s": 66.635392,
+            "perf": {
+              "cycles:u": {
+                "count": 148315226304,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 304170779187,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 764164216,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "control": {
+            "cpu_s": 100.942111,
+            "wall_s": 101.067964,
+            "perf": {
+              "cycles:u": {
+                "count": 220360660313,
+                "running_pct": 100.0
+              },
+              "instructions:u": {
+                "count": 434503474396,
+                "running_pct": 100.0
+              },
+              "branch-misses:u": {
+                "count": 792785543,
+                "running_pct": 100.0
+              }
+            }
+          },
+          "ratio": 0.6593960076781037
+        }
+      ],
+      "median_ratio": 0.72780534529527
+    }
+  ]
+}
