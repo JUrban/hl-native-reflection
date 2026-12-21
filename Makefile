@@ -71,6 +71,7 @@ corpus: fly
 
 # Requires the Candle checkout from make candle.
 nl-sources: fly
+	python3 scripts/formal.py
 	python3 scripts/port.py
 
 .PHONY: mini-scale
@@ -89,4 +90,16 @@ vm-test: build/monitor build/vm.bin
 	python3 scripts/test_vm.py
 
 jet-sample: build/monitor build/vm.bin
+	python3 scripts/test_vm.py --sample
+
+.PHONY: jet-proof
+jet-proof: corpus nl-sources vm-test
+	python3 scripts/jet_fixture.py
+	scripts/jet.sh
+	python3 scripts/test_vm.py --sample
+
+.PHONY: nl-proof
+nl-proof: corpus nl-sources vm-test
+	python3 scripts/jet_fixture.py
+	scripts/nl-proof.sh
 	python3 scripts/test_vm.py --sample

@@ -57,3 +57,47 @@ of products. [The first port](proof/nl_cval.ml) replays through `NL_BSUBN`
 with ordinary HOL Light inference. Register spellings such as `al` and `bp`
 are hidden during parsing so that local variable names have their intended
 meaning. No Candle proof object or evaluation rule is imported.
+
+The [full port](proof/nl_v4.ml) has reached `NL_CERT_SOUND_V4` in
+development. This is the ordinary HOL theorem for a nonempty stack
+containing one initial cell. A well-formed list of programs and successful
+execution of `nl_cert4` imply that at every point of the real box at least
+one of the represented functions is strictly negative. It quantifies over
+the subdivision witness. This lets a machine supply *any* successful
+witness. We still have to connect the programs and box to each original
+inequality, and prove that the machine can only succeed on such a witness.
+
+## How can we run the arithmetic?
+
+After `make setup candle` try `make jet-proof`. The shorter test loads
+the arithmetic equations only. `make nl-proof` also loads the real
+analysis behind them. Both run in stock HOL Light, extract a bytecode
+image from a theorem, then run that image in a separate monitor test.
+Logs go to `build/jet.log` and `build/nl-proof.log`.
+
+The [translator](proof/vm_compile.ml) proves a theorem about an abstract
+stack machine for each equation. It uses induction on the machine's
+remaining instruction count. A successful call must agree with the
+equation. Invalid offsets, arithmetic overflow and resource limits can
+all lead to rejection. The [linker](proof/vm_prefix.ml) proves a common
+prefix of 92 functions once and leaves the application as a parameter.
+The [sample](proof/nl_sample.ml) closes the program for the 26 operations
+of record 10171 in the expression dump, with a one-leaf witness. Its
+12,456 little-endian words have SHA-256
+`c699bf5772727d946c87ece9c7c874222fd2d8605f8234c09732ba0b541a4c93`.
+The conclusion says that success of the abstract machine on these words
+implies `nl_cert4` returns the number one. The numeric inputs here come
+from an external file. The theorem does not identify their source.
+
+The [987-byte interpreter](src/vm.S) passes the test and rejects an empty
+witness, a trailing leaf, a wrong disjunct and an unfinished split.
+`make vm-test` includes the final whole slot of the pair arena and one
+allocation too many. An earlier prototype allowed a half slot at the
+end of the arena. The corrected bound is 50,331,584 bytes.
+
+**Machine proof in progress.** HOL Light decodes the interpreter from
+[its pinned bytes](proof/vm_code.ml). The [storage lemmas](proof/vm_storage.ml)
+establish when rewinding the pair arena is safe. [NC_LONG](proof/vm_long.ml)
+proves the x86 quotient and remainder loop on two input limbs when the
+high limb is smaller than the divisor. A call theorem for the entire
+interpreter is still needed before the monitor result can be used in a proof.

@@ -35,6 +35,8 @@ make bench             # arithmetic comparison, override e.g. CPU=2
 make candle            # optional, build the comparison prover
 make mini              # native loop and Candle on 8,192 boxes
 make mini-stock        # the same maximum by a stock HOL Light conversion
+make jet-proof         # after make candle, translate the numerical test
+make nl-proof          # longer replay including real analysis
 ```
 
 Logs and generated files stay in `build/`. The HOL replays take several minutes.

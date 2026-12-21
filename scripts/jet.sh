@@ -1,0 +1,23 @@
+#!/bin/bash
+# Check the algebraic program image in stock HOL. No native rule is enabled.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+log=build/jet.log
+NC_BOOTSTRAP=0 NC_STOCK=1 scripts/hol.sh >"$log" 2>&1 <<'HOL'
+needs "x86/proofs/base.ml";;
+needs "../../proof/contract.ml";;
+needs "../../proof/vm_code.ml";;
+needs "../../proof/vm_storage.ml";;
+needs "../../proof/vm_long.ml";;
+needs "../../proof/nl_jet_test.ml";;
+needs "../../proof/nl_sample.ml";;
+check_axioms();;
+if hyp(nc_sample_proof ()) = [] then print_endline "NC_JET_READY";;
+HOL
+if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
+   ! grep -aEx '(# *)?NC_JET_READY' "$log"; then
+    tail -20 "$log"
+    exit 1
+fi
+grep '^NC_.*WORDS' "$log"
+sha256sum build/vm.bin build/sample.vm
