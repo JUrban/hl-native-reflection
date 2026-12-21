@@ -25,3 +25,11 @@ for path in sp.check_output(["git", "ls-files", "formal_ineqs"], cwd=src, text=T
     dest = build / "formal" / p
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(ml.encode("latin-1"))
+
+# Use the prover's own definitions and tactics. The optional verbose
+# wrappers in Flyspeck require an older OCaml quotation interface.
+strict = (src / "text_formalization/build/strictbuild.hl").read_text()
+strict = strict.replace('loadt (flyspeckpath "general/debug.hl");;', '')
+strict = strict[:strict.index("(* verbose error reporting *)")]
+(build / "nl").mkdir(exist_ok=True)
+(build / "nl/nc_strict.ml").write_text(strict)
