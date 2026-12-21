@@ -65,8 +65,8 @@ containing one initial cell. A well-formed list of programs and successful
 execution of `nl_cert4` imply that at every point of the real box at least
 one of the represented functions is strictly negative. It quantifies over
 the subdivision witness. This lets a machine supply *any* successful
-witness. The next proof obligations are the connection to each source
-inequality and the success condition on native code.
+witness. The source proof below instantiates this theorem, and the machine proof
+justifies using a successful execution.
 
 ## How can we run the arithmetic?
 
@@ -118,12 +118,49 @@ composes this implication with the bytecode proof. The V4 reifier produces
 The monitor accepted the stored one-leaf certificate and rejected the same
 four controls as above. The clean replay of the source proof is in progress.
 
-**Machine proof in progress.** HOL Light decodes the interpreter from
-[its pinned bytes](proof/vm_code.ml). The [storage lemmas](proof/vm_storage.ml)
+## What did HOL Light prove about the interpreter?
+
+Run `make vm-proof` to replay the [machine theorem](proof/vm_machine.ml)
+without the inference enabled. This took 5 min 39 s in a fresh stock HOL
+Light on the development host. The interpreter image has SHA-256
+`6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09`.
+With the ABI and disjointness conditions in [the contract](proof/contract.ml),
+the theorem is
+
+```
+!m n. m < 2 EXP 64 /\ n < 2 EXP 64
+  ==> nc_computes nc_vm_mc m n 0 67108864 T
+        (\program stream output. nc_accept program)
+```
+
+A zero status at the return address implies that **some** witness and
+fuel give an accepting abstract run on the supplied program. The code
+gets 64 MiB of stack and returns no output limbs. The witness comes from
+the second input, but the theorem deliberately leaves it existential.
+A corrupt stream can still succeed if it supplies a valid alternative
+witness. A run that exceeds a resource limit gives us no theorem.
+
+HOL Light decodes [the bytes](proof/vm_code.ml). The [storage lemmas](proof/vm_storage.ml)
 establish when rewinding the pair arena is safe. [NC_LONG](proof/vm_long.ml)
 proves the x86 quotient and remainder loop on two input limbs when the
-high limb is smaller than the divisor. Local proofs cover the [instruction
-fetch](proof/vm_fetch.ml), [operand reads](proof/vm_access.ml), [dispatch](proof/vm_route.ml),
+high limb is smaller than the divisor. The [loop proof](proof/vm_loop.ml)
+combines the local proofs for [instruction fetch](proof/vm_fetch.ml),
+[operand reads](proof/vm_access.ml), [dispatch](proof/vm_route.ml),
 [arithmetic](proof/vm_alu.ml) and [writes](proof/vm_effect.ml).
-A call theorem for the entire interpreter is still needed before the
-monitor result can discharge the premise above.
+The [input proof](proof/vm_input.ml) and the [call theorem](proof/vm_machine.ml)
+extend the guarantee through initialization and return.
+
+## Which inequalities have we actually proved?
+
+After setup and `make candle`, run `make nl-native`. This includes the
+machine and source proofs. Only then does [the test](proof/nl_native.ml)
+enable the experimental rule, which imports one observation per successful
+case. It checks the resulting HOL theorem against the target produced by
+Flyspeck's own case generator up to bound variable names, requires no
+hypotheses and checks the audit count. It does not import a statement by
+digest. The [trust boundary](TRUST.md) applies to each observation.
+
+In a development session we proved record 10171 and all eight cases of
+`prep-QZECFIC wt0` (13067–13074). See the [per-case results](results/nl-family.json).
+The next scale test is the rest of the corpus. These results establish
+nine individual inequalities, with no recombination of the source cases.

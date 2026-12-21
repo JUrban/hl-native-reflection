@@ -142,3 +142,25 @@ is included. The machine proof is unchanged. The small change in native
 time is consistent with the fixed cost of a new monitor per observation.
 This comparison omits the stock conversion and the final real inequality.
 It gives no estimate of the cost of the general Flyspeck interpreter.
+
+## A3 · Can a native call prove a real inequality?
+
+The first [nine results](results/nl-family.json) were measured in an
+incremental session on the same shared Xeon as A1. Each HOL process
+used one thread. The upstream times are the selected V4 `prove_seconds`
+from the [Candle project](FLYSPECK.md) on other hardware. The comparison
+identifies costs to work on. It cannot establish a relative speed on one host.
+
+| Records | Generate cases (s) | Prepare proofs (s) | Native inference and final MP (s) | Upstream Candle (s) |
+| --- | ---: | ---: | ---: | ---: |
+| 10171 | 0.024 | 5.85 | 0.49 | 0.10 |
+| 13067–13074 combined | 0.034 | 367.43 | 8.68 | 17.23 |
+
+Preparation includes the proof about the domain and expressions and a
+translation proof for the literal data of each task. The next column
+includes specializing the x86 theorem, encoding the tokens, checking the
+monitor and running the program, importing the result, and applying it
+to the source implication. The rows exclude startup, the common 92-function
+library proof, reading files, and printing or auditing the final theorem.
+Record 10171 had been run once before in that session. The family results
+include every case. See [the reproduction path](FLYSPECK.md#which-inequalities-have-we-actually-proved).

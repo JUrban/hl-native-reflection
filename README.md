@@ -13,7 +13,9 @@ There is no new trace rule in this phase.
 
 The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
 uses a proved 72-byte loop to bound a polynomial over a real interval.
-[The Flyspeck port](FLYSPECK.md) is in progress.
+[The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
+It has produced theorems for one individual record and an eight-case
+family from the stored subdivision certificates.
 
 ## How can I try it?
 
