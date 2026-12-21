@@ -38,6 +38,23 @@ constructor used for results can expand the log on request. The packed
 format avoids keeping one HOL constructor per bit for all past inputs.
 There is no per-theorem transitive dependency analysis.
 
+## How do concurrent calls fit this boundary?
+
+The [graph](proof/tame_workers.ml) and [nonlinear](proof/vm_parallel.ml)
+drivers run multiple monitors from one HOL Light process. The tested
+runtime is OCaml 4.14 with its runtime lock. Only the existing inference
+runs in a worker thread. While one thread waits on its own pipes, another
+can start a monitor. Keep the kernel and monitor configuration fixed
+throughout. The parent matches each response to the program and inputs
+of that job and combines the actual theorems, regardless of completion
+order. It checks the audit count after draining the workers. A refused
+call can be retried with another program, and only a successful proof
+can be used in the join.
+
+The [forked fleet](proof/nl_batch.ml) has a separate kernel
+and audit in every child. Its reports account for individual theorems.
+No driver turns a saved report, digest or log into a theorem.
+
 ## Why stop at a breakpoint?
 
 The frame in `ensures` only describes the final state. The code need only
