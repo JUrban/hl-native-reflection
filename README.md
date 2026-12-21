@@ -14,8 +14,11 @@ There is no new trace rule in this phase.
 The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
 uses a proved 72-byte loop to bound a polynomial over a real interval.
 [The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
-It has produced theorems for one individual record and an eight-case
-family from the stored subdivision certificates.
+It has proved individual inequalities and an eight-case family from stored
+certificates. The full corpus run is in progress. The same interpreter has
+also [classified tame plane graphs in the triangle case](TAME.md).
+The [linear program survey](LP.md) includes a first stock HOL theorem
+about infeasibility certificates.
 
 ## How can I try it?
 
@@ -40,6 +43,11 @@ make mini-stock        # the same maximum by a stock HOL Light conversion
 make jet-proof         # after make candle, translate the numerical test
 make nl-proof          # longer replay including real analysis
 make nl-source-proof   # link a program to the Flyspeck statement
+make vm-proof          # stock HOL proof about the 987 interpreter bytes
+make nl-native         # one record and a full eight-case source family
+make tame-stock        # the two program implications for the triangle case
+make tame-native       # discharge both and check the classification theorem
+make lp-survey lp-proof  # count the LP inputs and prove the general lemma
 ```
 
 Logs and generated files stay in `build/`. The HOL replays take several minutes.

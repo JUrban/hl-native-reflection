@@ -29,5 +29,58 @@ These are unverified enumerations. The second program also checks
 diagnostics about the pruning advice. Neither timing includes a proof
 of coverage or verification of the isomorphisms to the archive.
 The reported 67.7 s in Candle for this case includes kernel computation on
-another host. A4 still needs the transfer from machine 7 to the graph
-theorem in HOL Light and a verified native implementation.
+another host. A direct timing ratio would mix different processors,
+methods and proof boundaries.
+
+## What did HOL Light prove?
+
+The extended kernel has returned this theorem with no hypotheses.
+
+```
+|- !g. g IN planeGraphsP 0 /\ tame g
+       ==> ?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y
+```
+
+`tri_archive` is a [definition](proof/tame_zero.ml) containing nine
+explicit face lists from the pinned triangle data. The graph definitions
+are those of the Candle port. This result covers the triangle case only.
+It says nothing about completeness of the remaining three cases, minimality
+of the list or equivalence to another formalisation's graph definitions.
+
+The [port](scripts/tame.py) replays the upstream monotonicity arguments
+and the proof of `STEP7_INV`. The pruning table property `tabprop 18`
+is an explicit hypothesis throughout the steps that need it.
+[The traversal proof](proof/tame_walk.ml) applies that invariant to one
+graph at a time. Children are visited first, then siblings. A nonzero
+return certifies coverage and supplies a cursor for the isomorphism hints.
+Even a wrong cursor still has to pass the isomorphism test. Returning a
+number allows [the interpreter](src/vm.S) to release temporary pairs when
+a subtree finishes. A depth limit can cause refusal.
+
+The [table](proof/tame_tabcheck.ml) and [traversal](proof/tame_entry.ml)
+compile to separate programs for the same 987 interpreter bytes used by
+the nonlinear checker. Stock HOL can derive the implications from
+successful program runs. [Two observations](proof/tame_native.ml) then
+supply the missing premises. In particular, the first discharges
+`tabprop 18`. Neither the C enumerator nor the hint generator is trusted.
+
+After `make setup candle` run the following separately.
+
+```sh
+make tame-stock
+make tame-native CPU=87    # choose a CPU available to you
+```
+
+Both print the image hashes. The native run checks the bootstrap pin,
+the axiom list, the exact conclusion, absence of hypotheses and the
+number of successful observations. It uses the 900-second monitor.
+
+| Program | 64-bit words | SHA-256 of the little-endian program |
+| --- | ---: | --- |
+| Table | 948 | `f40c735940447f6fd35d714e02cf6cf034043a6b781869d1c4f0187b147f3236` |
+| Triangle | 22,528 | `0c5e3b8f7ffbc102bce64bad055ebebd49497737d4a28c818eb80c35a874c377` |
+
+The initial interactive replay spent 13.53 s on the table observation
+and 101.66 s on the traversal observation under load. These wall times
+include the monitor and the inference, and exclude loading HOL Light,
+the general proofs and construction of the two programs.
