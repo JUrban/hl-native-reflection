@@ -164,3 +164,27 @@ to the source implication. The rows exclude startup, the common 92-function
 library proof, reading files, and printing or auditing the final theorem.
 Record 10171 had been run once before in that session. The family results
 include every case. See [the reproduction path](FLYSPECK.md#which-inequalities-have-we-actually-proved).
+
+### Can we reuse the proof of the calling convention?
+
+A profile of case 13067 put 28.74 s in the instruction-by-instruction
+proof of loading the data, then 15.31 s in the proof of the packed
+numeral. The [replacement](proof/vm_literal.ml) proves a loading rule
+for a whole tree of constants with arbitrary start address and stack.
+A [fixed return address](proof/vm_task.ml) lets the prover use the same
+entry and return proof for every case. The new program is one word longer.
+The interpreter image and kernel are unchanged.
+
+| Method on the eight cases | Prepare (s) | Native inference and final MP (s) |
+| --- | ---: | ---: |
+| [Individual instructions](results/nl-family.json) | 367.43 | 8.68 |
+| [Literal trees](results/nl-fast.json) | 7.27 | 8.65 |
+| [Also align bound names](results/nl-aligned.json) | 7.26 | 5.41 |
+
+The last step gives the existential variables the names used in the
+interpreter theorem. HOL can then recognize the shared program numeral by
+pointer equality in its alpha-equivalence check. These are successive runs
+in one warm session. The source reifier caches some intermediate theorems.
+We checked the conclusions against the first run and against each generated
+target. The last two runs include a one-time template proof outside the
+timed rows (about 0.35 s of CPU time).

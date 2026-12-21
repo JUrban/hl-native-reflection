@@ -32,7 +32,7 @@ let NC_LITERAL_TASK = prove
         (CONS (f t u v) vs)) /\
     (!p q. nc_suffix p q c ==> p q = (5,3,0,0,0) /\ p (SUC q) = (1,0,0,0,pos))
     ==> nc_literal a b y /\ nc_literal b c x
-    ==> (?tok n. nc_run pr n 0 [tok]) ==> (?tok. f tok x y = Cexp_num 1)`,
+    ==> (?tokens fuel. nc_run pr fuel 0 [tokens]) ==> (?tok. f tok x y = Cexp_num 1)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[nc_literal] THEN
   DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "jump")
     (CONJUNCTS_THEN2 (LABEL_TAC "enter")
