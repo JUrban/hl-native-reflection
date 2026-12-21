@@ -43,3 +43,9 @@ trig = trig.replace(" ASM_SIMP_TAC[FINITE_RESTRICT] THEN\n"
 trig = trig.replace("ANTS_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[WF]] THEN",
                     "TRY (ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN REWRITE_TAC[WF] THEN")
 (build / "nl/nc_trig2.ml").write_text(trig)
+
+# Use the original case enumeration, stopping before the external
+# serialization interface. No deserialized theorem is required.
+cases = (src / "text_formalization/nonlinear/break_case_exec.hl").read_text()
+cases = cases[:cases.index("let prove_serialize_processed_idq")] + "end;;\n"
+(build / "nl/nc_break.ml").write_text(cases)

@@ -110,3 +110,31 @@ defs = [fragments(name, " ".join("nl_" + k for k in keys.split()))
 defs += [fragments("nl6", "NL_IF_EQ_NUM"), fragments("nl5d", "NL_ISQRT_LOOP_COMPUTE"),
          fragments("v4d", "NL_CERT_COMPUTE_V4")]
 (out / "nc_jet_defs.ml").write_text("\n\n".join(defs) + "\n")
+
+# Record reconstruction, including the HOL proofs generated from the real
+# functions, interval enclosures, vector domain and complete target.
+compat = source("fly", fleet, "nl-fleet-v4/plans/compat.ml")
+(out / "nc_compat.ml").write_text(compat.replace("Term.compare", "compare"))
+(out / "nc_hminus.ml").write_text(source("fly", fleet,
+    "tools/nl_stock_projection_hminus_setup.ml"))
+for name in "nlsrc nlreify nlrec1 nlrec2 nlrec3 nlrec4 v3e".split():
+    code = nl(name)
+    if name == "nlrec3":
+        code = (code[:code.index("let nl_cert_eqs_cache")] +
+                section(name, "let nl_cv_tokens", "let nl_pass_thm") +
+                code[code.index("let nl_final_thm"):])
+    code = re.sub(r"fun p -> ((?:Nl|I3)_(?:add|sub|mul)) p\b",
+                  r"fun (x,y) -> \1 (x,y)", code)
+    (out / f"{name}.ml").write_text(code)
+
+# Retain a possible certificate premise through normalization. Discharge
+# only the interval membership introduced by specialization.
+norm = section("nlnorm", "let nl_norm_fallbacks", "let nl_final_thm")
+# V4 pads all inputs to real^6. New HOL uses type numerals for dimensions.
+norm = norm.replace("(M_taylor.get_dim o fst o dest_forall o concl) th0", "6")
+norm = norm.replace("DISCH_ALL o Misc_functions.MY_PROVE_HYP",
+                    "DISCH (lhand (concl (SPEC v1 (REWRITE_RULE[SUBSET] domain_sub_th)))) "
+                    "o Misc_functions.MY_PROVE_HYP")
+pads = section("v3g", "let nl_pad_var", "let nl_job_dump")
+pads = pads.replace("hyp final <> []", "hyp final <> hyp pass")
+(out / "nc_normalize.ml").write_text(norm + "\n" + pads)
