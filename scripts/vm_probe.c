@@ -28,7 +28,7 @@ int main(int argc, char **argv) {
     if (argc != 3) return 2;
     size_t m = read_words(argv[1],prog,sizeof(prog));
     size_t n = read_words(argv[2],stream,sizeof(stream));
-#ifndef COUNT
+#if !defined(COUNT) && !defined(OFFLINE_BALL)
     FILE *f = fopen("build/vm.bin","rb");
     unsigned char image[987];
     if (!f || fread(image,1,sizeof(image),f) != sizeof(image) ||
@@ -39,7 +39,12 @@ int main(int argc, char **argv) {
     double t = cpu();
     uint64_t status = nc_vm(0,NULL,m,prog,n,stream);
     if (status) return 11;
-    fprintf(stderr,"accepted %zu words %zu tokens %.6f CPU seconds\n",m,n,cpu()-t);
+    double elapsed = cpu()-t;
+#ifdef OFFLINE_BALL
+    extern uint64_t raw_calls, rounded_calls;
+    fprintf(stderr,"products %" PRIu64 " %" PRIu64 "\n",raw_calls,rounded_calls);
+#endif
+    fprintf(stderr,"accepted %zu words %zu tokens %.6f CPU seconds\n",m,n,elapsed);
 #ifdef COUNT
     for (size_t i = 0; i < m; ++i)
         printf("%zu %" PRIu64 "\n", i, freq[i]);

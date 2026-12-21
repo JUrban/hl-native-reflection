@@ -460,3 +460,29 @@ comparisons with Candle. The two conjunctions group their leaves
 differently and have the same ordered list of source statements.
 Reproduce with `make nl-join GROUP=small WORKERS=4` and then add
 `METHOD=series`.
+
+### What would one native product operation save?
+
+The [offline experiment](scripts/vm_ball.py) recognizes the exact bytecode
+of `nl_bmulraw` and `nl_bmul` in the shared-field profile. One build runs
+that bytecode normally. At every return it independently computes
+[the product](scripts/vm_ball.c) using two-limb integers, compares the
+tagged result and both new pairs in the heap, and checks the calling
+convention. It also checks the number of each kind of product against
+the separate instruction counts. A control with the rounding allowance
+changed from two to one must fail on record 10171.
+
+A second [experimental build](scripts/vm_ball.S) goes directly to that
+C function on jumps to either entry. It retains the VM's boxed inputs,
+allocation and result representation. This measures a possible saving
+on the whole program including the cost of recognizing those two
+addresses. It requires the observed operand shapes and sizes. The
+timing control checks its interpreter against `build/vm.bin` byte for
+byte. Both modified builds are unverified, live outside HOL and the
+monitor, and cannot supply observations. No instruction in `src/vm.S`
+has changed.
+
+After `make nl-profile PROFILE=fields CPU=79`, use
+`python3 scripts/vm_ball.py --cpu 80` with a CPU available on your
+machine. Use trusted local exports only. The driver needs at least
+128 MiB of stack and runs four alternating pairs on each larger case.
