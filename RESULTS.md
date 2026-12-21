@@ -353,3 +353,22 @@ cover deriving the group implication in a loaded process under contention.
 They exclude the source proofs and execution. [The test](proof/nl_shared_test.ml)
 compares all program bits, token lists and closed implications and checks
 that no observations were added. It now runs at the end of `make nl-many`.
+
+### How many times does a jet field have to be read?
+
+An optional [compiler pass](proof/vm_share.ml) binds repeated accesses
+through pairs, starting with the longest paths. A later binding can
+supply the common prefix of several paths. The pass also shares large
+constants such as the fixed-point scale. It expands the proposed
+bindings with HOL's `let_CONV` and chains that equality with the
+original function equation. The ordinary block proofs and interpreter
+then apply to the shorter expression.
+
+The fixed part of [this version](proof/nl_fields.ml) occupies 6,444
+words including the entry slot, down from 10,739 with direct operands
+alone. In the first interactive test the extended kernel proved record
+10171 and all eight cases of `prep-QZECFIC wt0`. Run
+`make nl-profile PROFILE=fields CPU=79 PERF=--perf` for the separate
+ten-record profile including the largest certificate. The offline
+comparison after running both profiles is
+`python3 scripts/vm_pairs.py --baseline direct --variant fields --cpu 80`.

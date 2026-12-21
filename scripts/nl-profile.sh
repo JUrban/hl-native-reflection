@@ -6,6 +6,7 @@ prefix=$1
 case "$prefix" in
     profile) impl=wide; extra='' ;;
     direct) impl=direct; extra='needs "../../proof/nl_direct.ml";;' ;;
+    fields) impl=fields; extra='needs "../../proof/nl_fields.ml";;' ;;
     *) exit 2 ;;
 esac
 log=build/nl-$prefix.log

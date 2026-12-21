@@ -129,7 +129,7 @@ def report(prefix, log, perf):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--prefix", choices=["profile","direct"], default="profile")
+    parser.add_argument("--prefix", choices=["profile","direct","fields"], default="profile")
     parser.add_argument("--log", type=Path, default=build/"nl-profile.log")
     parser.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))
     parser.add_argument("--perf", action="store_true")

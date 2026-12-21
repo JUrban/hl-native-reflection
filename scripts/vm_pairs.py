@@ -13,11 +13,12 @@ import time
 from vm_profile import build, compile_probe
 
 
-def measure(cpu, i, pairs):
-    names = ["profile","direct"]
+def measure(cpu, i, pairs, variant, baseline):
+    names = [baseline,variant]
+    key = variant + "_over_" + baseline
     files = {k:[build/f"{k}-{i}.{ext}" for ext in ["vm","bin"]] for k in names}
     digests = {k:[sha256(p.read_bytes()).hexdigest() for p in paths] for k,paths in files.items()}
-    assert digests["profile"][1] == digests["direct"][1]
+    assert digests[baseline][1] == digests[variant][1]
     result = []
     for j in range(pairs):
         row = {}
@@ -32,17 +33,21 @@ def measure(cpu, i, pairs):
             row[name] = dict(words=int(match[1]),tokens=int(match[2]),
                              cpu_s=float(match[3]),wall_s=round(wall,6))
             print(i, j, name, out.stderr.strip(), file=sys.stderr, flush=True)
-        row["direct_over_profile"] = row["direct"]["cpu_s"]/row["profile"]["cpu_s"]
+        row[key] = row[variant]["cpu_s"]/row[baseline]["cpu_s"]
         result.append(row)
     return dict(cpu=cpu, record=i, inputs_sha256=digests, pairs=result,
-                median_ratio=statistics.median(r["direct_over_profile"] for r in result))
+                median_ratio=statistics.median(r[key] for r in result))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))
     parser.add_argument("--pairs", type=int, default=4)
+    parser.add_argument("--variant", choices=["direct","fields"], default="direct")
+    parser.add_argument("--baseline", choices=["profile","direct"], default="profile")
     args = parser.parse_args()
+    if args.baseline == args.variant:
+        parser.error("choose two different programs")
     if args.pairs <= 0 or args.pairs % 2:
         parser.error("choose a positive even pair count")
     limit, high = resource.getrlimit(resource.RLIMIT_STACK)
@@ -51,5 +56,5 @@ if __name__ == "__main__":
     os.sched_setaffinity(0,{args.cpu})
     compile_probe()
     result = dict(vm_sha256=sha256((build/"vm.bin").read_bytes()).hexdigest(),
-                  cases=[measure(args.cpu,i,args.pairs) for i in [13067,16608]])
+                  cases=[measure(args.cpu,i,args.pairs,args.variant,args.baseline) for i in [13067,16608]])
     print(json.dumps(result, indent=2))
