@@ -64,7 +64,24 @@ def digests(paths):
     return [sha256(p.read_bytes()).hexdigest() for p in paths]
 
 
-def measure(prefix, i, pairs):
+events = ["cycles:u", "instructions:u", "branch-misses:u"]
+
+
+def read_counters(path):
+    counts = {}
+    for line in path.read_text().splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        n, _, label, _, coverage, *_ = line.split(",")
+        if label not in events or label in counts:
+            raise ValueError(f"unexpected perf event {label}")
+        counts[label] = dict(count=int(n), running_pct=float(coverage))
+    if list(counts) != events:
+        raise ValueError("incomplete perf run")
+    return counts
+
+
+def measure(prefix, i, pairs, counters):
     paths = [build/f"{prefix}-{i}.{e}" for e in ("vm", "bin")]
     hashes = digests(paths)
     prog = paths[0].read_bytes()
@@ -78,8 +95,13 @@ def measure(prefix, i, pairs):
 
     def run(name):
         assert hashes == digests(paths)
+        cmd = [build/f"ball-{name}", *paths]
+        use_perf = counters and name != "compare"
+        if use_perf:
+            path = build/f"ball-{name}-{i}.stat"
+            cmd = ["perf", "stat", "-o", path, "-x,", "-e", ",".join(events), "--", *cmd]
         start = time.monotonic()
-        out = sp.run([build/f"ball-{name}", *paths], capture_output=True, text=True)
+        out = sp.run(cmd, capture_output=True, text=True)
         wall = time.monotonic() - start
         print(i, name, out.returncode, out.stderr.strip(), file=sys.stderr, flush=True)
         out.check_returncode()
@@ -88,7 +110,10 @@ def measure(prefix, i, pairs):
         match = re.fullmatch(msg + rf"accepted {m} words {n} tokens ([0-9.]+) CPU seconds\n",
                              out.stderr)
         assert not out.stdout and match
-        return dict(cpu_s=float(match[1]),wall_s=round(wall,6))
+        data = dict(cpu_s=float(match[1]),wall_s=round(wall,6))
+        if use_perf:
+            data["perf"] = read_counters(path)
+        return data
 
     comparison = run("compare")
     times = []
@@ -108,6 +133,7 @@ if __name__ == "__main__":
     p.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))
     p.add_argument("--pairs", type=int, default=4)
     p.add_argument("--prefix", choices=["fields","bounded"], default="fields")
+    p.add_argument("--counters", action="store_true", help="collect three user-mode perf counters")
     args = p.parse_args()
     if args.pairs <= 0 or args.pairs % 2:
         p.error("choose a positive even pair count")
@@ -119,4 +145,4 @@ if __name__ == "__main__":
     test_rejection(args.prefix)
     print(json.dumps(dict(cpu=args.cpu, vm_sha256=digests([build/"vm.bin"])[0],
                     gcc=sp.check_output(["gcc","-dumpfullversion"],text=True).strip(),
-                    cases=[measure(args.prefix,i,args.pairs) for i in sample]), indent=2))
+                    cases=[measure(args.prefix,i,args.pairs,args.counters) for i in sample]), indent=2))

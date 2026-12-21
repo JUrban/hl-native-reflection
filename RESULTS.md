@@ -486,3 +486,22 @@ After `make nl-profile PROFILE=fields CPU=79`, use
 `python3 scripts/vm_ball.py --cpu 80` with a CPU available on your
 machine. Use trusted local exports only. The driver needs at least
 128 MiB of stack and runs four alternating pairs on each larger case.
+
+The [first comparison](results/vm-ball.json) used CPU 80 of `ar-1`
+with graph and NL jobs running. All 75,069,215 products agreed across
+the three inputs, including 196 on the one-leaf test. The changed
+radius was detected. The larger cases used exactly the same programs
+and streams as the [field sharing study](results/vm-fields-pairs.json).
+
+| Record | Raw products | Rounded products | Share of bytecode | Product shortcut / control CPU time in order | Median |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 13067 | 586,044 | 429,617 | 35.7% | 0.369, 0.735, 0.709, 0.653 | 0.681 |
+| 16608 | 31,752,288 | 42,301,070 | 31.4% | 0.576, 0.738, 0.504, 0.560 | 0.568 |
+
+Keep the ratios within pairs. The identical interpreter and inputs on
+16608 took 136–149 CPU seconds for the control in these pairs and
+53–56 seconds in the earlier study. This variation is larger than the
+effect under test. Counts of executed bytecode instructions need not
+be proportional to cycle counts. The ratios exclude the prover, monitor
+and all certificate preparation. Add `--counters` for user-mode
+`perf stat` counts over the whole process in the timing runs.

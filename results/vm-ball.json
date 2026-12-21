@@ -1,0 +1,148 @@
+{
+  "cpu": 80,
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "gcc": "13.3.0",
+  "cases": [
+    {
+      "record": 10171,
+      "inputs_sha256": [
+        "5c97f8cd204d394da16a61552449b1243181b16b4abb5c748501857d012f8366",
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "raw": 0,
+      "rounded": 196,
+      "instructions": 7252,
+      "total": 24200,
+      "comparison": {
+        "cpu_s": 0.000656,
+        "wall_s": 0.00277
+      },
+      "pairs": [],
+      "median_ratio": null
+    },
+    {
+      "record": 13067,
+      "inputs_sha256": [
+        "a9e2dc72c0c329e1acec6a8d61cf47134c2db78e8ef1326f2db749b895f2c2d5",
+        "ed7e311706755739996ce12e4191045fc317b4798362590f27ebb3d5a4c27fa3"
+      ],
+      "raw": 586044,
+      "rounded": 429617,
+      "instructions": 30546929,
+      "total": 85531247,
+      "comparison": {
+        "cpu_s": 2.014394,
+        "wall_s": 2.017171
+      },
+      "pairs": [
+        {
+          "control": {
+            "cpu_s": 1.762438,
+            "wall_s": 1.765166
+          },
+          "fused": {
+            "cpu_s": 0.650188,
+            "wall_s": 0.652148
+          },
+          "ratio": 0.3689139703070406
+        },
+        {
+          "fused": {
+            "cpu_s": 0.647518,
+            "wall_s": 0.64971
+          },
+          "control": {
+            "cpu_s": 0.880953,
+            "wall_s": 0.883643
+          },
+          "ratio": 0.735019915931951
+        },
+        {
+          "control": {
+            "cpu_s": 0.847628,
+            "wall_s": 0.849516
+          },
+          "fused": {
+            "cpu_s": 0.601219,
+            "wall_s": 0.603143
+          },
+          "ratio": 0.7092958231677102
+        },
+        {
+          "fused": {
+            "cpu_s": 1.136392,
+            "wall_s": 1.139487
+          },
+          "control": {
+            "cpu_s": 1.740951,
+            "wall_s": 1.74346
+          },
+          "ratio": 0.6527420932582251
+        }
+      ],
+      "median_ratio": 0.6810189582129677
+    },
+    {
+      "record": 16608,
+      "inputs_sha256": [
+        "8c448b97b1b52ba75dbaff90fc13ad893926b7c91c2f46dfa33dfbaeb7947e68",
+        "b6bd9fe1a046e263b5746f72ae0a742d78c7bdbdf0872cd157b13c6489b9eb2f"
+      ],
+      "raw": 31752288,
+      "rounded": 42301070,
+      "instructions": 2358946790,
+      "total": 7516593808,
+      "comparison": {
+        "cpu_s": 145.386967,
+        "wall_s": 145.411216
+      },
+      "pairs": [
+        {
+          "control": {
+            "cpu_s": 140.44777,
+            "wall_s": 140.470245
+          },
+          "fused": {
+            "cpu_s": 80.859366,
+            "wall_s": 80.876957
+          },
+          "ratio": 0.5757255241574857
+        },
+        {
+          "fused": {
+            "cpu_s": 100.269196,
+            "wall_s": 100.285981
+          },
+          "control": {
+            "cpu_s": 135.789531,
+            "wall_s": 135.807245
+          },
+          "ratio": 0.7384162480095758
+        },
+        {
+          "control": {
+            "cpu_s": 148.697594,
+            "wall_s": 148.71612
+          },
+          "fused": {
+            "cpu_s": 74.919169,
+            "wall_s": 74.932094
+          },
+          "ratio": 0.5038357849959563
+        },
+        {
+          "fused": {
+            "cpu_s": 82.320647,
+            "wall_s": 82.333962
+          },
+          "control": {
+            "cpu_s": 146.946004,
+            "wall_s": 146.963959
+          },
+          "ratio": 0.560210177610546
+        }
+      ],
+      "median_ratio": 0.5679678508840158
+    }
+  ]
+}
