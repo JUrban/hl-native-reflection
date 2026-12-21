@@ -26,15 +26,15 @@ let nc_family = nc_examples nc_fast_link;;
 nc_parallel $workers "../$out";;
 needs "../../proof/nl_extra.ml";;
 let nc_special_proofs () =
-  let before = length(x86_runs()) in
+  let before = length(x86_log()) in
   let legacy = nc_aux_run "../legacy.tsv" in
-  if length(x86_runs()) <> before then failwith "legacy observations";
+  if length(x86_log()) <> before then failwith "legacy observations";
   set_x86_run true;
   let arc = nc_aux_run "../v4arc.tsv" in
   let sharp = nc_aux_run "../v4sharp.tsv" in
   set_x86_run false;
   check_axioms();
-  if map length [legacy;arc;sharp] <> [51;4;5] || length(x86_runs()) <> before + 22
+  if map length [legacy;arc;sharp] <> [51;4;5] || length(x86_log()) <> before + 22
   then failwith "special case count";
   print_endline "NC_EXTRAS_READY";
   legacy @ arc @ sharp;;

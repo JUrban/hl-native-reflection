@@ -16,7 +16,7 @@ let nc_aux_prove id name route paths =
   let streams = map nc_read_tokens paths in
   let src = nl_prepare_source name in
   if length src.nl_cases <> 1 then failwith ("nc_aux_prove: source " ^ name);
-  let before = length (x86_runs()) in
+  let before = length (x86_log()) in
   let prove () =
     match route with
     | "legacy" ->
@@ -29,7 +29,7 @@ let nc_aux_prove id name route paths =
     | _ -> failwith ("nc_aux_prove: route " ^ route) in
   let (result,count),elapsed = nc_timed prove in
   if hyp result <> [] || not(aconv (concl result) (hd src.nl_cases)) ||
-     length(x86_runs()) <> before + count then failwith ("nc_aux_prove: " ^ id);
+     length(x86_log()) <> before + count then failwith ("nc_aux_prove: " ^ id);
   Printf.printf "\nNC_AUX %s %s %d %.6f %s\n%!" id route count elapsed
     (Digest.to_hex(Digest.string(string_of_thm result)));
   result;;

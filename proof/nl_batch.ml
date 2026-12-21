@@ -11,7 +11,7 @@ let nc_child path =
   Unix.dup2 fd Unix.stdout;
   Unix.dup2 fd Unix.stderr;
   Stdlib.close_out out;
-  let before = length (x86_runs()) in
+  let before = length (x86_log()) in
   let errors = ref 0 in
   let prove src id index tokens acc =
     try nc_prove_case nc_wide_link src id index tokens :: acc with exn ->
@@ -22,7 +22,7 @@ let nc_child path =
   let results = nc_fold_jobs prove path in
   set_x86_run false;
   check_axioms();
-  if length (x86_runs()) <> before + length results
+  if length (x86_log()) <> before + length results
   then failwith "nc_child: inconsistent audit";
   Printf.printf "NC_CHECKED %d %d\n%!" (length results) !errors;
   if !errors = 0 then 0 else 1;;
