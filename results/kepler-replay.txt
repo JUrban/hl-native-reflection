@@ -1,0 +1,389 @@
+Selected output from a fresh second process on the same host.
+24 nonlinear workers. No DMTCP restore and no proof imports.
+This replay stops at graph setup. The audit has nonlinear entries only.
+NC_SECOND_THROUGH_GRAPH_SETUP gives axiom, observation and hypothesis counts.
+
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_JOIN_OK 23182 5713 7066.640258
+NC_COMBINE_OK 60 22 499.374388
+NC_NONLINEAR_OK 23242 812 541 3 5735
+NC_FLY_OK volume/vol1.hl 20.603396
+NC_FLY_OK hypermap/hypermap.hl 43.717356
+NC_FLY_OK fan/fan_defs.hl 1.364937
+NC_FLY_OK fan/fan.hl 22.729067
+NC_FLY_OK fan/GMLWKPK.hl 3.336103
+NC_FLY_OK fan/topology.hl 29.393662
+NC_FLY_OK fan/fan_misc.hl 0.620076
+NC_FLY_OK fan/planarity.hl 125.762680
+NC_FLY_OK fan/hypermap_and_fan.hl 10.839844
+NC_FLY_OK fan/Conforming.hl 129.470908
+NC_FLY_OK fan/polyhedron.hl 24.841163
+NC_FLY_OK packing/pack1.hl 14.609940
+NC_FLY_OK packing/pack2.hl 3.041542
+NC_FLY_OK packing/pack_defs.hl 2.431389
+NC_FLY_OK packing/pack_concl.hl 2.672535
+NC_FLY_OK packing/pack3.hl 9.483308
+NC_FLY_OK packing/Rogers.hl 36.286177
+NC_FLY_OK packing/TARJJUW.hl 5.005709
+NC_FLY_OK packing/marchal1.hl 2.977620
+NC_FLY_OK packing/UPFZBZM_support_lemmas.hl 2.018604
+NC_FLY_OK packing/EMNWUUS.hl 4.284532
+NC_FLY_OK packing/marchal2.hl 47.422804
+NC_FLY_OK packing/SLTSTLO.hl 41.978740
+NC_FLY_OK packing/LEPJBDJ.hl 5.566447
+NC_FLY_OK packing/URRPHBZ1.hl 4.230160
+NC_FLY_OK packing/URRPHBZ2.hl 5.850786
+NC_FLY_OK packing/HDTFNFZ.hl 0.451070
+NC_FLY_OK packing/URRPHBZ3.hl 0.162934
+NC_FLY_OK packing/RVFXZBU.hl 1.080093
+NC_FLY_OK local/WRGCVDR.hl 17.846670
+NC_FLY_OK local/LVDUCXU.hl 12.144348
+NC_FLY_OK local/LDURDPN.hl 0.815912
+NC_FLY_OK local/local_lemmas.hl 43.686537
+NC_FLY_OK tame/Inequalities.hl 11.190118
+NC_FLY_OK packing/YNHYJIT.hl 0.515976
+NC_FLY_OK packing/NJIUTIU.hl 4.907583
+NC_FLY_OK packing/TEZFFSK.hl 3.567209
+NC_FLY_OK packing/QZKSYKG.hl 13.693833
+NC_FLY_OK packing/DDZUPHJ.hl 2.852144
+NC_FLY_OK packing/AJRIPQN.hl 8.191848
+NC_FLY_OK packing/QZYZMJC.hl 5.291293
+NC_FLY_OK packing/marchal3.hl 84.783723
+NC_FLY_OK packing/GRUTOTI.hl 57.490016
+NC_FLY_OK packing/KIZHLTL.hl 6.554990
+NC_FLY_OK packing/bump.hl 8.694116
+NC_FLY_OK packing/sum_gamma.hl 11.103438
+NC_FLY_OK packing/UPFZBZM.hl 1.308776
+NC_FLY_OK packing/RDWKARC.hl 1.427263
+NC_FLY_OK local/local_lemmas1.hl 39.317320
+NC_FLY_OK local/NKEZBFC.hl 25.314956
+NC_FLY_OK tame/arc_properties.hl 9.250816
+NC_FLY_OK fan/CFYXFTY.hl 10.834508
+NC_FLY_OK packing/YSSKQOY.hl 5.370524
+NC_FLY_OK packing/counting_spheres.hl 66.692477
+NC_FLY_OK packing/REUHADY.hl 66.087878
+NC_FLY_OK packing/TSKAJXY1.hl 48.201271
+NC_FLY_OK packing/TSKAJXY2.hl 9.986221
+NC_FLY_OK packing/OXLZLEZ1.hl 4.527487
+NC_FLY_OK packing/OXLZLEZ2.hl 28.531294
+NC_FLY_OK packing/leaf_cell.hl 37.237393
+NC_FLY_OK packing/TSKAJXY3.hl 18.844242
+NC_FLY_OK packing/OXLZLEZ3.hl 139.194758
+NC_FLY_OK local/dih2k.hl 29.725116
+NC_FLY_OK local/WJSCPRO.hl 36.136698
+NC_FLY_OK local/TECOXBM.hl 26.005114
+NC_FLY_OK local/VPWSHTO.hl 41.895821
+NC_FLY_OK local/LFJCIXP.hl 0.582699
+NC_FLY_OK local/localization.hl 19.042224
+NC_FLY_OK local/polar_fan.hl 72.655421
+NC_FLY_OK local/HDPLYGY.hl 15.463971
+NC_FLY_OK local/GBYCPXS.hl 5.028210
+NC_FLY_OK local/MTUWLUN.hl 59.747041
+NC_FLY_OK local/PCRTTID.hl 6.242856
+NC_FLY_OK local/XIVPHKS.hl 6.202649
+NC_FLY_OK tame/tame_defs.hl 3.280579
+NC_FLY_OK tame/tame_concl.hl 0.826885
+NC_FLY_OK ../jHOLLight/caml/ssreflect.hl 0.728254
+NC_FLY_OK ../jHOLLight/caml/sections.hl 0.000771
+NC_FLY_OK ../jHOLLight/Examples/ssrfun-compiled.hl 0.028417
+NC_FLY_OK ../jHOLLight/Examples/ssrbool-compiled.hl 0.028364
+NC_FLY_OK ../jHOLLight/Examples/ssrnat-compiled.hl 0.028397
+NC_FLY_OK fan/hypermap_iso-compiled.hl 5.523758
+NC_FLY_OK tame/CKQOWSA_3.hl 7.043626
+NC_FLY_OK tame/CKQOWSA_4.hl 18.551696
+NC_FLY_OK tame/CKQOWSA.hl 2.218030
+NC_FLY_OK tame/tame_general.hl 4.070518
+NC_FLY_OK tame/JGTDEBU.hl 0.614848
+NC_FLY_OK tame/tame_opposite.hl 1.418204
+NC_FLY_OK tame/FATUGPD.hl 7.501035
+NC_FLY_OK tame/CRTTXAT.hl 2.870257
+NC_FLY_OK tame/HRXEFDM.hl 1.196147
+NC_FLY_OK ../jHOLLight/Examples/seq-compiled.hl 16.556719
+NC_FLY_OK tame/ssreflect/seq2-compiled.hl 10.592540
+NC_FLY_OK tame/ssreflect/sort-compiled.hl 5.408803
+NC_FLY_OK tame/ssreflect/FNJLBXS-compiled.hl 18.610726
+NC_FLY_OK ../formal_lp/hypermap/ssreflect/add_triangle-compiled.hl 16.826004
+NC_FLY_OK tame/ssreflect/tame_lemmas-compiled.hl 9.522825
+NC_FLY_OK tame/CDTETAT.hl 2.600318
+NC_FLY_OK local/appendix.hl 19.242995
+NC_FLY_OK local/terminal.hl 62.835294
+NC_FLY_OK local/pent_hex.hl 190.494834
+NC_FLY_OK local/lp_details.hl 168.358823
+NC_FLY_OK ../formal_lp/hypermap/arith_link.hl 0.067588
+NC_FLY_OK ../formal_lp/glpk/glpk_link.ml 0.128764
+NC_FLY_OK ../formal_graph/archive/archive_all.ml 1.231692
+NC_FLY_OK ../formal_lp/glpk/lpproc.ml 0.237921
+NC_FLY_OK ../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl 6.511156
+NC_FLY_OK ../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl 10.041650
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl 1.015271
+NC_FLY_OK ../formal_lp/ineqs/constants_approx.hl 6.560561
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl 20.575297
+NC_FLY_OK local/RNSYJXM-compiled.hl 2.894089
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl 24.838230
+NC_FLY_OK ../formal_lp/ineqs/delta_ineq.hl 4.719808
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_proofs2-compiled.hl 25.263713
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_quads-compiled.hl 6.439604
+NC_FLY_OK ../formal_lp/hypermap/computations/more_theory-compiled.hl 2.325812
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl 1.739416
+NC_FLY_OK ../formal_lp/hypermap/computations/list_conversions2.hl 1.444262
+NC_FLY_OK ../formal_lp/hypermap/computations/list_hypermap_computations.hl 1.233105
+NC_FLY_OK tame/good_list_archive.hl 1768.359009
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_gen_ineqs.hl 0.348742
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_approx_ineqs.hl 0.392859
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs.hl 1.229909
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_head_ineqs.hl 0.133437
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_body_ineqs_data.hl 0.065156
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_body_ineqs.hl 0.381837
+NC_FLY_OK ../formal_lp/hypermap/main/lp_certificate.hl 0.067243
+NC_FLY_OK ../formal_lp/hypermap/computations/informal_computations.hl 0.043923
+NC_FLY_OK ../formal_lp/more_arith/lin_f.hl 0.569348
+NC_FLY_OK ../formal_lp/more_arith/arith_int.hl 0.297568
+NC_FLY_OK ../formal_lp/more_arith/prove_lp.hl 0.452808
+NC_FLY_OK ../formal_lp/hypermap/main/prove_flyspeck_lp.hl 2.012891
+NC_FLY_OK ../formal_lp/hypermap/verify_all.hl 0.109337
+NC_LP_REUSE hard_2.dat 26480 16514
+NC_LP_SUM hard_2.dat 2.576975
+NC_LP_FILE hard_2.dat 1 17 2.732968 4.536288 7.414931 28.079584
+NC_LP_REUSE hard_10.dat 134507 39495
+NC_LP_SUM hard_10.dat 10.637121
+NC_LP_FILE hard_10.dat 1 58 6.120080 17.770106 24.139320 43.961397
+NC_LP_REUSE easy_1.dat 2287749 250485
+NC_LP_SUM easy_1.dat 145.206737
+NC_LP_FILE easy_1.dat 424 1000 143.775668 236.778471 390.819714 413.278330
+NC_LP_REUSE hard_8.dat 65745 7794
+NC_LP_SUM hard_8.dat 4.350745
+NC_LP_FILE hard_8.dat 1 25 4.724032 7.083387 12.028429 33.691286
+NC_LP_REUSE hard_4.dat 255660 58426
+NC_LP_SUM hard_4.dat 18.743532
+NC_LP_FILE hard_4.dat 1 119 18.275647 31.746501 50.819473 72.120323
+NC_LP_REUSE hard_3.dat 355695 19110
+NC_LP_SUM hard_3.dat 22.724503
+NC_LP_FILE hard_3.dat 1 133 22.283128 36.216944 59.511570 80.602829
+NC_LP_REUSE hard_14.dat 229307 27218
+NC_LP_SUM hard_14.dat 14.533130
+NC_LP_FILE hard_14.dat 1 105 11.638563 24.288508 36.453478 57.225195
+NC_LP_REUSE hard_12.dat 391376 87329
+NC_LP_SUM hard_12.dat 28.545422
+NC_LP_FILE hard_12.dat 1 182 15.450896 48.163527 64.143571 85.601129
+NC_LP_REUSE hard_13.dat 436795 94468
+NC_LP_SUM hard_13.dat 31.201190
+NC_LP_FILE hard_13.dat 1 197 24.324264 53.171980 78.600292 100.099190
+NC_LP_REUSE hard_6.dat 500672 75327
+NC_LP_SUM hard_6.dat 34.782578
+NC_LP_FILE hard_6.dat 1 206 31.343075 57.628882 90.129861 111.852015
+NC_LP_REUSE hard_11.dat 675763 103247
+NC_LP_SUM hard_11.dat 45.207524
+NC_LP_FILE hard_11.dat 1 291 26.274782 75.076153 102.087207 123.885653
+NC_LP_REUSE hard_9.dat 1812712 395262
+NC_LP_SUM hard_9.dat 132.502153
+NC_LP_FILE hard_9.dat 1 836 123.687735 225.578208 353.841535 375.930949
+NC_LP_REUSE hard_15.dat 4652155 931899
+NC_LP_SUM hard_15.dat 338.736638
+NC_LP_FILE hard_15.dat 1 2033 250.857021 576.554840 838.565703 865.190889
+NC_LP_REUSE hard_1.dat 7330235 844467
+NC_LP_SUM hard_1.dat 484.112990
+NC_LP_FILE hard_1.dat 1 2899 264.300883 787.230856 1058.466018 1085.975478
+NC_LP_REUSE hard_5.dat 8017348 1479066
+NC_LP_SUM hard_5.dat 574.369298
+NC_LP_FILE hard_5.dat 1 3257 467.611825 971.832029 1458.494653 1484.897580
+NC_LP_REUSE hard_7.tar.gz 21772137 4540900
+NC_LP_SUM hard_7.tar.gz 1646.205446
+NC_LP_FILE hard_7.tar.gz 1 9080 1403.929827 2821.160165 4279.113028 4314.127388
+NC_LP_REUSE easy_2.dat 2326916 177885
+NC_LP_SUM easy_2.dat 151.733104
+NC_LP_FILE easy_2.dat 452 1000 149.145522 247.993837 408.834911 437.423676
+NC_LP_REUSE easy_3.dat 2378484 157456
+NC_LP_SUM easy_3.dat 197.189014
+NC_LP_FILE easy_3.dat 357 1013 199.432842 323.562440 538.037947 599.255223
+NC_LP_REUSE easy_4.dat 2349307 71649
+NC_LP_SUM easy_4.dat 240.216074
+NC_LP_FILE easy_4.dat 868 1000 190.190807 391.753943 615.361068 653.489241
+NC_LP_REUSE easy_5.dat 2352071 60705
+NC_LP_SUM easy_5.dat 172.040456
+NC_LP_FILE easy_5.dat 882 1000 147.407502 278.507459 447.344382 476.337128
+NC_LP_REUSE easy_6.dat 2375280 68064
+NC_LP_SUM easy_6.dat 164.706299
+NC_LP_FILE easy_6.dat 850 1000 137.479145 268.161264 427.571880 462.350869
+NC_LP_REUSE easy_7.dat 2355012 68826
+NC_LP_SUM easy_7.dat 151.277172
+NC_LP_FILE easy_7.dat 812 1000 128.771520 244.888651 391.850226 423.621376
+NC_LP_REUSE easy_8.dat 2348842 50831
+NC_LP_SUM easy_8.dat 170.346474
+NC_LP_FILE easy_8.dat 952 1000 139.852211 273.939230 434.776072 477.678675
+NC_LP_REUSE easy_9.dat 2366223 48361
+NC_LP_SUM easy_9.dat 180.440271
+NC_LP_FILE easy_9.dat 928 1000 149.291263 290.122016 461.073467 498.695189
+NC_LP_REUSE easy_10.dat 2331262 62432
+NC_LP_SUM easy_10.dat 158.878329
+NC_LP_FILE easy_10.dat 887 1001 138.293986 255.300895 410.481800 438.961966
+NC_LP_REUSE easy_11.dat 2353939 53892
+NC_LP_SUM easy_11.dat 159.419271
+NC_LP_FILE easy_11.dat 874 1000 138.694296 255.339488 411.250561 437.631622
+NC_LP_REUSE easy_12.dat 2349858 44591
+NC_LP_SUM easy_12.dat 154.372148
+NC_LP_FILE easy_12.dat 956 1000 129.799398 246.688900 393.683709 420.744799
+NC_LP_REUSE easy_13.dat 2336974 54248
+NC_LP_SUM easy_13.dat 157.131724
+NC_LP_FILE easy_13.dat 896 1000 135.647087 251.740069 404.295145 433.121529
+NC_LP_REUSE easy_14.dat 2330254 58300
+NC_LP_SUM easy_14.dat 160.199503
+NC_LP_FILE easy_14.dat 836 1000 141.229300 256.775536 414.852267 442.315019
+NC_LP_REUSE easy_15.dat 2380888 52320
+NC_LP_SUM easy_15.dat 156.801069
+NC_LP_FILE easy_15.dat 894 1000 137.448921 250.754475 404.828434 431.744694
+NC_LP_REUSE easy_16.dat 2340335 53011
+NC_LP_SUM easy_16.dat 161.493276
+NC_LP_FILE easy_16.dat 900 1000 140.414252 258.864972 416.939072 445.606996
+NC_LP_REUSE easy_17.dat 2335558 61972
+NC_LP_SUM easy_17.dat 166.102528
+NC_LP_FILE easy_17.dat 840 1000 146.489856 266.666956 430.963322 458.382176
+NC_LP_REUSE easy_18.dat 2349771 46942
+NC_LP_SUM easy_18.dat 159.354219
+NC_LP_FILE easy_18.dat 938 1000 134.661304 254.968578 407.654141 435.595203
+NC_LP_REUSE easy_19.dat 2349981 67801
+NC_LP_SUM easy_19.dat 160.613496
+NC_LP_FILE easy_19.dat 818 1000 142.208486 257.989053 416.864160 444.143854
+NC_LP_REUSE easy_20.dat 2343144 53946
+NC_LP_SUM easy_20.dat 152.955483
+NC_LP_FILE easy_20.dat 912 1000 130.081010 245.046771 392.049437 418.624843
+NC_LP_REUSE easy_21.dat 2353001 51312
+NC_LP_SUM easy_21.dat 149.023676
+NC_LP_FILE easy_21.dat 896 1002 128.425914 238.562535 383.290214 408.900855
+NC_LP_REUSE easy_22.dat 2383630 37696
+NC_LP_SUM easy_22.dat 141.764559
+NC_LP_FILE easy_22.dat 972 1000 117.159737 226.267993 359.464346 386.073489
+NC_LP_REUSE easy_23.dat 2386840 34770
+NC_LP_SUM easy_23.dat 141.782889
+NC_LP_FILE easy_23.dat 968 1000 116.494596 226.275201 358.817136 387.269369
+NC_LP_REUSE easy_24.dat 1503776 22719
+NC_LP_SUM easy_24.dat 92.318442
+NC_LP_FILE easy_24.dat 588 624 76.646262 147.128263 233.996796 261.750616
+NC_LP_TOTAL 39 19715 43078
+NC_FLY_OK tame/linear_programming_results.hl 19678.760412
+NC_FLY_OK local/ZITHLQN.hl 27.930536
+NC_FLY_OK local/XWITCCN.hl 497.484425
+NC_FLY_OK local/AYQJTMD.hl 0.717199
+NC_FLY_OK local/JKQEWGV.hl 132.401280
+NC_FLY_OK local/UXCKFPE.hl 65.890070
+NC_FLY_OK local/SGTRNAF.hl 0.299499
+NC_FLY_OK local/QKNVMLB.hl 275.744578
+NC_FLY_OK local/YXIONXL.hl 29.086065
+NC_FLY_OK local/HXHYTIJ.hl 0.122454
+NC_FLY_OK local/UAGHHBM.hl 30.404714
+NC_FLY_OK local/LKGRQUI.hl 0.633606
+NC_FLY_OK local/deformation.hl 12.543273
+NC_FLY_OK local/ODXLSTC.hl 50.089760
+NC_FLY_OK local/lunar_deform.hl 32.546872
+NC_FLY_OK local/OCBICBY.hl 96.862078
+NC_FLY_OK local/YXIONXL2.hl 35.193278
+NC_FLY_OK local/EYYPQDW.hl 5.011454
+NC_FLY_OK local/IMJXPHR.hl 133.830292
+NC_FLY_OK local/ZLZTHIC.hl 52.447094
+NC_FLY_OK local/PQCSXWG.hl 2.842855
+NC_FLY_OK local/NUXCOEA.hl 96.438100
+NC_FLY_OK local/FEKTYIY.hl 1.006334
+NC_FLY_OK local/AURSIPD.hl 17.210865
+NC_FLY_OK local/PPBTYDQ.hl 2.625987
+NC_FLY_OK local/AXJRPNC.hl 33.408379
+NC_FLY_OK local/CUXVZOZ.hl 87.789711
+NC_FLY_OK local/RRCWNSJ.hl 9.242135
+NC_FLY_OK local/JCYFMRP.hl 4.389544
+NC_FLY_OK local/TFITSKC.hl 6.026174
+NC_FLY_OK local/CQAOQLR.hl 3.367473
+NC_FLY_OK local/JLXFDMJ.hl 10.730699
+NC_FLY_OK local/YRTAFYH.hl 2.690305
+NC_FLY_OK local/WKEIDFT.hl 5.954424
+NC_FLY_OK local/hexagons.hl 61.707806
+NC_FLY_OK local/IUNBUIG.hl 31.224879
+NC_FLY_OK local/OTMTOTJ.hl 47.734248
+NC_FLY_OK local/HIJQAHA.hl 160.667967
+NC_FLY_OK local/CNICGSF.hl 75.194057
+NC_FLY_OK local/BKOSSGE.hl 4.456708
+NC_FLY_OK local/JOTSWIX.hl 90.642140
+NC_FLY_OK local/ARDBZYE.hl 49.460428
+NC_FLY_OK local/AUEAHEH.hl 98.529781
+NC_FLY_OK local/VASYYAU.hl 77.683706
+NC_FLY_OK local/MIQMCSN.hl 147.635860
+NC_FLY_OK local/JEJTVGB.hl 1.392799
+NC_FLY_OK ../formal_lp/hypermap/ssreflect/list_hypermap-compiled.hl 0.001308
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_gen_theory-compiled.hl 0.000554
+NC_FLY_OK ../formal_lp/hypermap/ssreflect/list_hypermap_iso-compiled.hl 0.000945
+NC_FLY_OK ../formal_lp/hypermap/computations/more_theory-compiled.hl 0.000506
+NC_FLY_OK local/RNSYJXM-compiled.hl 0.000615
+NC_FLY_OK tame/tame_defs2.hl 4.267345
+NC_FLY_OK tame/tame_list.hl 85.872776
+NC_FLY_OK tame/import_tame_classification.hl 1.257296
+NC_FLY_OK tame/more_tame_concl.hl 3.588512
+NC_FLY_OK tame/OXAXUCS.hl 3.690761
+NC_FLY_OK tame/ASFUTBF.hl 8.504248
+NC_FLY_OK tame/ELLLNYZ.hl 3.729016
+NC_FLY_OK tame/WMLNYMD.hl 9.896110
+NC_FLY_OK tame/DPZGBYF.hl 2.728808
+NC_FLY_OK tame/AUQTZYZ.hl 14.337075
+NC_FLY_OK tame/AUQTZYZ_list.hl 2.286754
+NC_FLY_OK tame/RXOKSKC.hl 4.377501
+NC_FLY_OK tame/DANGEYJ.hl 5.021403
+NC_FLY_OK tame/JCAJYDU.hl 0.326888
+NC_FLY_OK tame/PWSSRAT.hl 3.119693
+NC_FLY_OK tame/OHCGKFU.hl 1.304580
+NC_FLY_OK tame/PPLHULJ.hl 1.328441
+NC_FLY_OK tame/NCVIBWU.hl 8.874800
+NC_FLY_OK tame/QCDVKEA.hl 0.798902
+NC_FLY_OK tame/PBFLHET.hl 6.504818
+NC_FLY_OK tame/PNXVWFS.hl 1.124109
+NC_FLY_OK tame/DIOWAAS.hl 1.609065
+NC_FLY_OK tame/RYIUUVK.hl 1.092231
+NC_FLY_OK tame/KBWPBHQ.hl 14.017916
+NC_FLY_OK tame/MEEIXJO.hl 8.958475
+NC_FLY_OK tame/OBDATYB.hl 1.205704
+NC_FLY_OK tame/LEBHIRJ.hl 3.387020
+NC_FLY_OK tame/HOJODCM.hl 10.019709
+NC_FLY_OK tame/AQ1.hl 9.765806
+NC_FLY_OK tame/AQ23.hl 3.276514
+NC_FLY_OK tame/AQ4.hl 13.313830
+NC_FLY_OK tame/AQ56.hl 2.523623
+NC_FLY_OK tame/AQ7.hl 1.668875
+NC_FLY_OK tame/AQ8.hl 21.461417
+NC_FLY_OK tame/AQ9.hl 6.998023
+NC_FLY_OK tame/AQ10.hl 1.086045
+NC_FLY_OK tame/AQ11.hl 1.072709
+NC_FLY_OK tame/AQ12.hl 21.263040
+NC_FLY_OK tame/AQ13.hl 9.749664
+NC_FLY_OK tame/reduction1.hl 36.971012
+NC_FLY_OK tame/reduction2.hl 14.052247
+NC_FLY_OK tame/more_lemma1.hl 17.153098
+NC_FLY_OK tame/reduction3.hl 84.121936
+NC_FLY_OK tame/more_lemma2.hl 14.094889
+NC_FLY_OK tame/reduction4.hl 60.111361
+NC_FLY_OK tame/betwn_corek_z_x.hl 5.348892
+NC_FLY_OK tame/betwn_core0_z_y.hl 11.451138
+NC_FLY_OK tame/reduction5.hl 0.460655
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_defs.hl 0.000768
+NC_FLY_OK ../formal_lp/ineqs/constants_approx.hl 0.000394
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_proofs-compiled.hl 0.001449
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_main_estimate-compiled.hl 0.001342
+NC_FLY_OK ../formal_lp/hypermap/ineqs/lp_ineqs_quads-compiled.hl 0.000593
+NC_FLY_OK tame/ssreflect/KCBLRQC-compiled.hl 16.097131
+NC_FLY_OK tame/ssreflect/MQMSMAB-compiled.hl 0.808285
+NC_FLY_OK packing/flyspeck_devol.hl 1.425823
+NC_FLY_OK general/kepler_spec.hl 2.749524
+NC_FLY_OK general/the_main_statement.hl 1.613552
+NC_FLY_OK general/audit_formal_proof.hl 1.898000
+NC_FLY_OK general/the_kepler_conjecture.hl 0.174989
+NC_FLY_THROUGH general/the_kepler_conjecture.hl 3 5735
+|- linear_programming_results
+|- import_tame_classification /\ the_nonlinear_inequalities
+   ==> the_kepler_conjecture
+|- the_kepler_conjecture <=>
+   (!V.
+        packing V
+        ==> (?c.
+                 !r.
+                     &1 <= r
+                     ==> &(CARD (V INTER ball (vec 0,r))) <=
+                         pi * r pow 3 / sqrt (&18) + c * r pow 2))
+NC_FLY_IMPLICATION_OK
+val NC_REMAINING : thm =
+  |- import_tame_classification ==> the_kepler_conjecture
+NC_VM_AUDIT 5735 0
+NC_SECOND_THROUGH_GRAPH_SETUP 3 5735 0

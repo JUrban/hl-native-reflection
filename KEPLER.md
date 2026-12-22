@@ -30,6 +30,15 @@ also means trusting the checkpoint and restore machinery for that run.
 Some large restores failed here. We started a second fresh replay for
 recovery and keep the proofs from different processes separate.
 
+A [fresh second process](results/kepler-replay.txt) on the same host
+repeated the nonlinear proof with 24 workers. It then completed all
+245 build entries after `nonlinear/merge_ineq.hl` through the final
+implication and loaded the graph proofs. This process reached
+`|- import_tame_classification ==> the_kepler_conjecture` with
+[5,735 nonlinear observations](results/kepler-replay-audit.json).
+It stopped before the graph computations. It used the working tree
+during development, with no checkpoint restore or proof imports.
+
 A separate test with the extracted definitions used a prior table
 observation. The standalone driver refused the nonempty log. The
 joint driver preserved the original entry and added exactly 12 successful

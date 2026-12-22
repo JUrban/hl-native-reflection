@@ -39,6 +39,11 @@ separate trials and the final assembly of the theorem. To recompute
 these figures from the [selected log lines](results/kepler-lp.txt), run
 `python3 scripts/kepler_lp.py results/kepler-lp.txt`.
 
+On the [second replay](results/kepler-replay.txt), the same command
+with `results/kepler-replay.txt` gives 19,556.2 seconds across the
+files. Every file had the same counts of leaves, hits and misses as
+in the first session. Host load varied over both runs.
+
 ## How big is the input?
 
 After `make setup`, run `make lp-survey`. The [survey](scripts/lp_inventory.py)
