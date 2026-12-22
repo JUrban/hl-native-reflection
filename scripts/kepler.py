@@ -182,6 +182,18 @@ assert s.count(old) == 1
 s = s.replace(old, "REWRITE_TAC[node_map_injective] THEN MATCH_ACCEPT_TAC EQ_SYM")
 write(name, s)
 
+name = "tame/ssreflect/seq2-compiled.hl"
+s = read(name)
+# The nonlinear verifier already defined the same sum with ITLIST.
+# Derive Seq2's equation for that constant, so the LP code can use it.
+old = r"let list_sum = new_definition `list_sum s f = foldr (\a b. f a + b) (&0) s`;;"
+assert s.count(old) == 1
+s = s.replace(old, r"""let list_sum = prove
+ (`!(f:A->real) s. list_sum s f = foldr (\a b. f a + b) (&0) s`,
+  GEN_TAC THEN REWRITE_TAC[List_float.list_sum] THEN
+  LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[ITLIST;Seq.foldr]);;""")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
