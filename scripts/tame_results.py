@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cross-check a completed parts log and collect per-call wall times."""
 import argparse
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -33,15 +34,15 @@ def schedule_data(p):
     return rows, hashes
 
 
-def read_log(p, log, workers, combined=False):
-    rows, hashes = schedule_data(p)
+def read_log(p, log, workers, combined=False, schedule=schedule_data):
+    rows, hashes = schedule(p)
     table, total = None, None
     pending = set(range(len(rows)))
     refused = set()
     method = None
     count = 0
     active, started = not combined, set()
-    with log.open(errors="replace") as f:
+    with (gzip.open(log, "rt") if log.suffix == ".gz" else log.open(errors="replace")) as f:
         for line in f:
             line = re.sub(r"^# *", "", line)
             if line.startswith("NC_TAME_CALL table "):

@@ -2,9 +2,9 @@
 
 In [one HOL Light session](results/kepler-theorem.txt) we have reached
 `|- import_tame_classification ==> the_kepler_conjecture`. The LPs
-and nonlinear inequalities have been discharged. The triangle and
-quadrilateral cases passed with Flyspeck's definitions. We still need
-the pentagon and hexagon cases and the final inference.
+and nonlinear inequalities have been discharged. The triangle,
+quadrilateral and pentagon cases passed with Flyspeck's definitions.
+We still need the hexagon case and the final inference.
 
 ## How is the joint run set up?
 
@@ -66,7 +66,7 @@ took 5 h 1 min with no additional native calls. The shorter
 | --- | --- | --- |
 | Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Discharged |
 | Archive | [Equality](proof/kepler_import.ml) between the LP and graph lists in the joint session | Prove equality with the concatenation of the four case archives in this session |
-| Graphs | [All four cases](TAME.md) for the port's definitions, [first two cases](results/kepler-theorem.txt) for Flyspeck's definitions | Finish the enumeration under Flyspeck's declarations |
+| Graphs | [All four cases](TAME.md) for the port's definitions, [first three cases](results/kepler-theorem.txt) for Flyspeck's definitions | Finish the enumeration under Flyspeck's declarations |
 | LP and main implication | Archive well-formedness, [all LP certificates](LP.md), full geometry through the final implication | Discharged LPs |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
