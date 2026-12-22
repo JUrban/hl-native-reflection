@@ -589,6 +589,14 @@ trials](results/replay-9f27c30.txt) cover the following tests.
 * Stock HOL derived `NC_VM_MACHINE` without hypotheses in 5 min 57 s
   including loading. The interpreter image matched. The subdivision
   test passed all five trials in each of native HOL, Candle and stock HOL.
+* `make nl-join GROUP=mixed METHOD=series WORKERS=4` produced one
+  conjunction without hypotheses for the 1,234 small nonlinear records
+  and all 60 special cases. All 1,294 printed conclusions matched the
+  individual replays in order. All 258 ordinary groups matched the
+  [earlier run](results/nl-series-small.json) apart from timings.
+  The special cases used another 22 observations. This clone predates
+  [explicit quantification](proof/nl_close.ml), which we checked in the
+  [full session](FLYSPECK.md#what-does-the-conjunction-say).
 * The triangle classification passed with 12 observations. The separate
   path test passed with 14, including the comparison of the two traversal
   methods and a refusal of incorrect advice. Stock HOL derived the

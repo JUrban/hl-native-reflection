@@ -107,3 +107,19 @@ cpu,route,trial,seconds
 72,derived,3,6.235454494
 72,derived,4,6.184622605
 72,derived,5,6.181839194
+
+make nl-join GROUP=mixed METHOD=series WORKERS=4
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_JOIN_OK 1234 258 502.072578
+NC_BOX_COUNTS 1140 94 0
+NC_EXTRA 51
+NC_EXTRA 4
+NC_EXTRA 5
+NC_COMBINE_OK 60 22 503.732130
+NC_JOINED_TOTAL 1294
+{
+  "group": "mixed",
+  "matched": 1294,
+  "record_digest_tsv_sha256": "45b2ab79f34c91cb150c147f163955ca2c982fdb431ba23bea10dc395a4c99d8"
+}
+725506ee090ca35bea947f455b7d272ce0d56435b1baea719c290434d1e9fef2  build/join-small.tsv
