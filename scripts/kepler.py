@@ -264,6 +264,25 @@ assert s[i:s.index(";;", i)].count(old) == s.count(old) == 2
 s = s.replace(old + "\n", "")
 write(name, s)
 
+name = "tame/tame_list.hl"
+s = read(name)
+# The preceding ASM_SIMP_TAC already proves the size condition.
+i = s.index("let next_eln_indexf")
+old = '  CONJ2_TAC;\n    BY(ASM_TAC THEN ARITH_TAC);\n'
+assert old in s[i:s.index(";;", i)]
+s = s[:i] + s[i:].replace(old, "", 1)
+# In both proofs marked_translate discharged the marked-loop premise.
+old = '  ANTS_TAC;\n    BY(ASM_MESON_TAC[marked_translate]);\n'
+for lemma in ("HQYMRTX1_list", "QRDYXYJ_list"):
+    i = s.index("let " + lemma)
+    assert old in s[i:s.index(";;", i)]
+    s = s[:i] + s[i:].replace(old, "", 1)
+i = s.index("let is_normal_loop_list")
+old = "  ASM_SIMP_TAC[dart_hypermap_of_list;IN_SET_OF_LIST];\n  DISCH_TAC;"
+assert old in s[i:s.index(";;", i)]
+s = s[:i] + s[i:].replace(old, "  ASM_SIMP_TAC[dart_hypermap_of_list;IN_SET_OF_LIST];", 1)
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
