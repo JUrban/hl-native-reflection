@@ -55,6 +55,24 @@ The [forked fleet](proof/nl_batch.ml) has a separate kernel
 and audit in every child. Its reports account for individual theorems.
 No driver turns a saved report, digest or log into a theorem.
 
+## What goes into the Kepler audit?
+
+The [exporter](proof/kepler_audit.ml) checks every successful call in
+the kernel's log against the same closed VM contract, including the code,
+relation, status, buffer lengths and empty output. It requires the earlier
+nonlinear log to remain the tail of the kernel's reverse-ordered history.
+It writes the actual input bytes in completion order. These data are for
+inspection. The proof uses the theorems returned by the kernel directly.
+
+The binary format starts with `NCA1`, then two unsigned 32-bit big-endian
+counts for the nonlinear and graph groups. Each entry contains two byte
+lengths in the same format, followed by the two input buffers. The
+[summary](scripts/kepler_audit.py) hashes each length-prefixed pair, sorts
+the raw 32-byte digests within each group, and hashes their concatenation.
+This keeps repeated inputs and ignores thread scheduling. For example, the
+[separate graph session](results/tame-vm-audit.json) had 15,990 distinct
+inputs. Its nonlinear count is zero.
+
 ## Why stop at a breakpoint?
 
 The frame in `ensures` only describes the final state. The code need only
