@@ -29,3 +29,12 @@ NC_REDUCTION_REPORT
    ==> linear_programming_results /\ the_nonlinear_inequalities
    ==> the_kepler_conjecture
 NC_REDUCTION_OK 3 0 0
+
+Fresh scripts/kepler-probe.sh reduction run, driver at 3314384.
+Same printed implication, ISOTEST_SOUND and X_FINDISO as above.
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_FLY_THROUGH ../formal_lp/hypermap/verify_all.hl 3 0
+NC_GEOM_BEGIN general/kepler_spec.hl
+NC_GEOM_BEGIN general/the_main_statement.hl
+NC_GEOM_BEGIN general/audit_formal_proof.hl
+NC_FLY_RESULT_OK

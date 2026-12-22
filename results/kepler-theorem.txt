@@ -33,3 +33,7 @@ val NC_G0 : thm =
   |- !g.
          g IN planeGraphsP 0 /\ tame g
          ==> (?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y)
+val NC_G1 : thm =
+  |- !g.
+         g IN planeGraphsP 1 /\ tame g
+         ==> (?y. MEM y quad_archive /\ iso_fgraph (fgraph g) y)
