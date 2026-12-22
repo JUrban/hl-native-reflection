@@ -43,8 +43,8 @@ let nc_tg_solve_with programs workers table p (def,enlarge,jobs,results) =
 let nc_tg_small _ = ["walk",nc_job_program];;
 let nc_tg_solve = nc_tg_solve_with nc_tg_small;;
 
-let nc_tg_replay_with programs workers cases =
-  if x86_log() <> [] then failwith "nc_tg_replay: prior observations";
+let nc_tg_replay_after prior programs workers cases =
+  if x86_log() != prior then failwith "nc_tg_replay: prior observations";
   check_axioms();
   Fun.protect ~finally:(fun () -> set_x86_run false) (fun () ->
     set_x86_run true;
@@ -70,8 +70,11 @@ let nc_tg_replay_with programs workers cases =
       | _ -> failwith "nc_tg_replay: cases" in
     check_axioms();
     let n = 1 + itlist (+) counts 0 in
-    if length(x86_log()) <> n || hyp result <> [] then failwith "nc_tg_replay: audit";
+    if snd(chop_list n (x86_log())) != prior || hyp result <> []
+    then failwith "nc_tg_replay: audit";
     Printf.printf "NC_GRAPH_REPLAY %d %d\n%!" (length cases) n;
     result);;
 
+(* Standalone replays require an empty audit on entry. *)
+let nc_tg_replay_with programs = nc_tg_replay_after [] programs;;
 let nc_tg_replay = nc_tg_replay_with nc_tg_small;;

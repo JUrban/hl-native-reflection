@@ -5,6 +5,29 @@ development. A separate stock test now proves the four-case reduction
 using definitions extracted from Flyspeck. We have **not** proved
 `|- the_kepler_conjecture`.
 
+## How is the joint run set up?
+
+After `make setup candle`, `make kepler WORKERS=24` starts the
+[development driver](proof/kepler.ml). This is an in-progress replay
+target. It builds the graph jobs, proves the nonlinear premise, continues
+through the full Flyspeck build including LPs, and requests a second
+round of graph computation under Flyspeck's definitions. Allow many
+hours. The log is `build/join-kepler.log`.
+
+The [final inference](proof/kepler_final.ml) checks the literal archive
+equality, folds the graph theorem into the named classification premise,
+and applies the main implication. It checks both the name and the full
+packing bound, with no hypotheses. The [audit](TRUST.md#what-goes-into-the-kepler-audit)
+must cover 5,735 nonlinear and 15,990 graph observations. The driver
+requires the original three axioms throughout. These are acceptance
+criteria for the run.
+
+A separate test with the extracted definitions used a prior table
+observation. The standalone driver refused the nonempty log. The
+joint driver preserved the original entry and added exactly 12 successful
+calls for the triangle case, including a new table proof. It returned
+the closed classification for `planeGraphsP 0` and `tri_archive`.
+
 ## What does Flyspeck require?
 
 The [last file](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_kepler_conjecture.hl#L70-L94)

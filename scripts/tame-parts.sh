@@ -23,6 +23,7 @@ for q in "${cases[@]}"; do
     fi
     sha256sum build/tame/p"$q".{tree,parts,archive}
 done
+if [[ ${3:-} == prepare ]]; then exit 0; fi
 NC_FLEET=1 NC_STOCK=0 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<HOL
 needs "x86/proofs/base.ml";;
 needs "../../proof/contract.ml";;

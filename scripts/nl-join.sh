@@ -25,7 +25,7 @@ fi
 conclusion=''
 case "${4:-cases}" in
     cases) ;;
-    reassemble)
+    reassemble|kepler)
         [[ $group == all ]]
         python3 scripts/nl_reassemble.py
         name=$name-reassembled
@@ -33,9 +33,15 @@ case "${4:-cases}" in
 let NC_THE_NONLINEAR_INEQUALITIES = time nc_reassemble (get_result ());;' ;;
     *) exit 2 ;;
 esac
+if [[ ${4:-} == kepler ]]; then
+    name=kepler
+    export NC_GRAPH_WORKERS=$workers OCAMLRUNPARAM=l=256M
+    conclusion+=$'\nneeds "../../proof/kepler.ml";;'
+fi
 log=build/join-$name.log
 n=$(python3 scripts/nl_join.py "$ordinary")
 NC_FLEET=1 NC_STOCK=0 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<HOL
+use_file_raise_failure := true;;
 needs "x86/proofs/base.ml";;
 needs "../../proof/contract.ml";;
 print_endline ("NC_PIN "^x86_pin());;
@@ -78,3 +84,7 @@ fi
 python3 scripts/nl_join_report.py "$ordinary" "$log" >"build/join-$name.json"
 python3 scripts/nl_inventory.py "$group" "$log" | tee "build/join-$name-inventory.json"
 sha256sum build/vm.bin "build/join-$ordinary.tsv" "build/join-$name.json"
+if [[ $name == kepler ]]; then
+    grep -axF 'NC_KEPLER_OK 3 5735 15990' "$log"
+    python3 scripts/kepler_audit.py --full build/kepler/full.audit | tee build/kepler/audit.json
+fi
