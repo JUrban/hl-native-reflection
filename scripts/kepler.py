@@ -254,6 +254,16 @@ s = s[:i] + s[i:].replace("DISCH_THEN SUBST1_TAC THEN ASM_MESON_TAC[]",
                            "DISCH_THEN ACCEPT_TAC")
 write(name, s)
 
+name = "local/HIJQAHA.hl"
+s = read(name)
+# Both NUXCOEAv2 applications in SCS_5M2_IMP_SCS_5T1 now simplify
+# the repeated non-lunar premise before the explicit contraction.
+old = r"THEN MATCH_MP_TAC(SET_RULE`(A==> (B/\A1==>C)==>D)==> (A==>(B/\ A1/\A==>C)==>D)`)"
+i = s.index("let SCS_5M2_IMP_SCS_5T1")
+assert s[i:s.index(";;", i)].count(old) == s.count(old) == 2
+s = s.replace(old + "\n", "")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
