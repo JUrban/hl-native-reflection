@@ -504,8 +504,10 @@ The last constant is defined by the six groups in
 [Flyspeck's main statement](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_main_statement.hl#L55-L59).
 The inference switch is off for reconstruction. The final theorem has
 no hypotheses, `check_axioms()` passes and the audit still has 5,735
-entries. This proof uses a focused selection of the Flyspeck sources.
-Integrating the theorem with the complete development remains open.
+entries at this point. The same process then continued through
+Flyspeck's LP and geometry proofs and the graph classification.
+The [final inference](proof/kepler_final.ml) used this theorem directly
+to prove [Kepler's conjecture](KEPLER.md).
 
 1. [Split the universal theorem](proof/nl_reassemble.ml) with `SPEC_ALL`
    and `CONJ_PAIR`. Check the names and indices from `corpus.tsv` against
