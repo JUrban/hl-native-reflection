@@ -207,3 +207,7 @@ nl-routes: corpus nl-sources
 kepler-archive: tame-archive
 	python3 scripts/formal.py
 	scripts/kepler-archive.sh
+
+.PHONY: nl-reassemble
+nl-reassemble: corpus nl-sources vm-test fleet-overlay
+	scripts/nl-join.sh "$(WORKERS)" all series reassemble

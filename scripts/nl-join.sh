@@ -22,6 +22,17 @@ if [[ $ordinary != "$group" ]]; then
     finish=nc_join_remaining
 fi
 [[ $workers =~ ^[1-9][0-9]*$ ]]
+conclusion=''
+case "${4:-cases}" in
+    cases) ;;
+    reassemble)
+        [[ $group == all ]]
+        python3 scripts/nl_reassemble.py
+        name=$name-reassembled
+        conclusion='needs "../../proof/nl_conclusion.ml";;
+let NC_THE_NONLINEAR_INEQUALITIES = time nc_reassemble (get_result ());;' ;;
+    *) exit 2 ;;
+esac
 log=build/join-$name.log
 n=$(python3 scripts/nl_join.py "$ordinary")
 NC_FLEET=1 NC_STOCK=0 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<HOL
@@ -44,6 +55,7 @@ let get_result =
   let ordinary = $join $workers 8 "../join-$ordinary.tsv" $n in
   let t = nc_close_joined (($finish) ordinary) in fun () -> t;;
 time nc_print_joined (SPEC_ALL (get_result ()));;
+$conclusion
 HOL
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
    ! grep -axF "# NC_PIN $(cat kernel/bootstrap.sha256)" "$log" ||
@@ -51,6 +63,10 @@ if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)'
    ! grep -aE "^(# *)?NC_JOIN_OK $n " "$log"; then
     tail -25 "$log"
     exit 1
+fi
+if [[ -n $conclusion ]]; then
+    grep -aE '^(# *)?NC_REJECTED_WRONG_LEAF$' "$log"
+    grep -aE '^(# *)?NC_NONLINEAR_OK 23242 812 541 3 [0-9]+$' "$log"
 fi
 if [[ $join == nc_join_series ]]; then
     grep -aE '^(# *)?NC_BOX_COUNTS ' "$log"

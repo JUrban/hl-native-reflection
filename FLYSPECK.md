@@ -448,9 +448,8 @@ The full theorem quantifies the six real variables `x1` through `x6`.
 One can specialize the theorem at any six real arguments and then
 extract any one of the recorded inequalities. Different inequalities
 may be used with different arguments. This statement concerns the
-specific cases produced by the source generator. Further HOL proofs
-would be needed to assemble the unsplit inequalities used elsewhere
-in Flyspeck.
+specific cases produced by the source generator. A [further proof](#how-do-the-cases-imply-the-nonlinear-premise-of-kepler)
+assembles the unsplit inequalities used elsewhere in Flyspeck.
 
 After the timed join, [a HOL routine](proof/nl_inventory.ml) splits
 the specialized conjunction with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)
@@ -490,3 +489,53 @@ python3 scripts/nl_join_report.py v4 build/unified-events.log | cmp <(gzip -cd r
 python3 scripts/nl_aux_report.py build/unified-events.log --table build/audited-extras.tsv
 cmp results/nl-series-extras.tsv build/audited-extras.tsv
 ```
+
+## How do the cases imply the nonlinear premise of Kepler?
+
+The session that proved the 23,242 cases has now also derived
+
+```
+|- prepared_nonlinear
+|- nonlinear
+|- the_nonlinear_inequalities
+```
+
+The last constant is defined by the six groups in
+[Flyspeck's main statement](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_main_statement.hl#L55-L59).
+The inference switch is off for reconstruction. The final theorem has
+no hypotheses, `check_axioms()` passes and the audit still has 5,735
+entries. This proof uses a focused selection of the Flyspeck sources.
+Integrating the theorem with the complete development remains open.
+
+1. [Split the universal theorem](proof/nl_reassemble.ml) with `SPEC_ALL`
+   and `CONJ_PAIR`. Check the names and indices from `corpus.tsv` against
+   all 23,242 entries of `Break_case_exec.all_parameters`. Reorder the
+   actual theorems by source and index. No saved result is imported.
+2. Run Flyspeck's [preparation and subdivision proofs](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/nonlinear/break_case_exec.hl)
+   for each of the 812 sources. At each requested leaf check the
+   conclusion up to alpha-equivalence and check for no hypotheses.
+   Supply the theorem to `PROVE_HYP`. This approach follows the
+   [Candle one-session reconstruction](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/nl-fleet-v4/onesess/ks_step3.ml).
+   A control replacing case zero of `prep-8631418063` by `TRUTH` failed
+   at the conclusion check.
+3. [Extract the proofs](scripts/nl_reassemble.py) from the pinned
+   [mk_all_ineq.hl](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/nonlinear/mk_all_ineq.hl),
+   skipping the serialization interface. Four prepared theorems prove
+   `delta_ineq_v6`, needed by some of the other proofs. Discharge it
+   and combine the prepared theorems in `Prep.prep_ineqs` order.
+   Flyspeck's tactics derive 541 inequalities from this conjunction,
+   omitting deprecated quadrilateral inequalities as upstream does.
+   [The final proof](proof/nl_conclusion.ml) applies the implication
+   from `nonlinear` to the six groups.
+
+The [filtered transcript](results/nl-reassembled.txt) shows both passes.
+Loading the 541 implications took 248.44 CPU seconds. With those lemmas
+loaded, repeating the source reconstruction with per-source leaf counts
+and deriving the final result took 211.19 CPU seconds. The input check
+also rejected the joined theorem with an added hypothesis.
+
+After `make setup candle`, use `make nl-reassemble WORKERS=12`. This
+extends the full join and writes `build/join-series-all-reassembled.log`.
+Allow hours for a fresh run. The development proof ran interactively
+in the existing session. The new one-command replay has yet to be
+timed from scratch.

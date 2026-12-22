@@ -13,15 +13,17 @@ There is no new trace rule in this phase.
 
 ## What has been proved?
 
-* **One theorem for all 23,242 nonlinear records.** A single extended
-  HOL Light process proved the [conjunction of the Flyspeck cases](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
-  using 5,735 observations of a proved 987-byte interpreter. We checked
-  every conjunct against the [individual replays](FLYSPECK.md#did-every-record-pass-in-a-fresh-run).
-  The result has no hypotheses or free variables.
+* **The nonlinear premise of Kepler.** One extended HOL Light process
+  proved [all 23,242 cases](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
+  using 5,735 observations of a proved 987-byte interpreter. Flyspeck's
+  reconstruction proofs then gave [`|- the_nonlinear_inequalities`](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler)
+  without further native calls. This was a focused load of the relevant sources.
 * **One classification for all four tame graph cases.** Using the
   Candle port's predicates, [every tame plane graph](TAME.md) has an
   isomorphic representative in Flyspeck's 19,715-graph archive.
-  The same interpreter supplied 15,990 observations in one session.
+  The same interpreter supplied 15,990 observations in a separate session.
+  [Stock HOL Light proved](TAME.md#does-the-lp-verifier-use-the-same-graph-list)
+  that the LP verifier and graph proofs use equal graph lists.
 * **A small example to start with.** The [subdivision proof](RESULTS.md#a2--how-expensive-is-subdivision)
   uses a 72-byte loop to bound a polynomial over a real interval.
   You can compare the same calculation with stock HOL Light and Candle.
@@ -64,6 +66,8 @@ make nl-series         # check eight cells with a shared expression program
 make nl-many           # paired tests of eight records per call
 make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
 make nl-join GROUP=all METHOD=series WORKERS=12 # one theorem for all 23,242
+make nl-reassemble WORKERS=12 # continue to the nonlinear premise
+make kepler-archive    # compare the two archive terms in stock HOL
 make tame-bench        # both C controls for triangles
 make tame-identify     # compare the four lists with the full Flyspeck archive
 make tame-stock        # the two program implications for the triangle case
