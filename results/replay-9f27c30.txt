@@ -1,0 +1,109 @@
+9f27c307e34312be5522674bed650d26ae53359f
+f3cbfd73672f24dd1ec6dcf571b113f277b2c84ab58a51be9f337465e7860f97  build/a1-images.txt
+2f7316a94189c0ce6c2fddc139a203e1e16133e0fa69f7d230342f99ac67b1c5  build/mini.bin
+6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09  build/vm.bin
+6092e131e25b43539794a6f80e0cd2b668a412ac9f297b8928aefeb2383890e0  build/lp.tsv
+00f96f478a02b2860fd3a75903c318c09ed6e8a483f8869dd0ab95a3346027e8  build/tame/complete.archive
+6508b8c7174d4193fb5e00ebd041b41d7aefa36d307718c9ea77a11f90437373  results/cosim.txt
+
+stock
+NC_REPLAY_OK
+
+bootstrap
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_REPLAY_OK
+
+native
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_REFUSED disabled
+NC_REFUSED wrong head
+NC_REFUSED wrong head
+NC_REFUSED hypotheses
+NC_REFUSED expected a nonempty literal byte list
+NC_REFUSED numeral exceeds capacity
+NC_REFUSED open relation
+NC_REFUSED expected numeral
+NC_REFUSED expected numeral
+NC_REFUSED leading zero
+NC_REFUSED numeral exceeds capacity
+NC_REFUSED numeral exceeds capacity
+NC_REFUSED missing result
+NC_REFUSED disabled
+NC_RUN_OK
+NC_REPLAY_OK
+
+altered
+NC_ALTERED_REJECTED
+
+vm-proof
+NC_VM_READY
+
+mini-native
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_MINI_DONE
+
+mini-candle
+NC_CANDLE_MATCH
+NC_CANDLE_MATCH
+NC_CANDLE_MATCH
+NC_CANDLE_MATCH
+NC_CANDLE_MATCH
+NC_MINI_DONE
+
+mini-derived
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_HOL_MATCH
+NC_MINI_DONE
+
+tame/parts-0
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_TAME_CALL table 948 11.197345
+NC_PART_COUNT 11 0
+NC_PARTS_OK 0 11 30.152010
+NC_GRAPH_REPLAY 1 12
+
+tame/path-test
+NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+NC_TAME_CALL table 948 11.292418
+NC_PATH_TEST_OK
+NC_PART_COUNT 11 0
+NC_PATH_REPLAY 14
+
+tame/identify
+NC_ARCHIVE_OK
+
+lp-proof
+NC_LP_READY
+
+cosim
+FORMS_CHECKED 114
+     68 branch
+      1 call
+      6 memory
+     37 register
+      2 stack
+
+mini trials
+cpu,route,trial,seconds
+72,native,1,0.005938344
+72,native,2,0.004708007
+72,native,3,0.004659843
+72,native,4,0.004687682
+72,native,5,0.00211548
+72,candle,1,0.003173824
+72,candle,2,0.00306933
+72,candle,3,0.003053578
+72,candle,4,0.00303833
+72,candle,5,0.044591279
+72,derived,1,6.199497328
+72,derived,2,6.230761467
+72,derived,3,6.235454494
+72,derived,4,6.184622605
+72,derived,5,6.181839194

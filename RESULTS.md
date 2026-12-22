@@ -549,3 +549,29 @@ in one pair. This supports investigating a proved product handler.
 Its proof would have to cover the input shape and size tests, both
 allocations, the arithmetic and the continuation. A whole-jet routine
 would be a separate experiment.
+
+## Which checks passed in a fresh clone?
+
+A fresh local clone at [9f27c30](https://github.com/JUrban/hl-native-reflection/commit/9f27c307e34312be5522674bed650d26ae53359f)
+on `ar-1` used cached copies of the pinned repositories and compiler
+archive. We rebuilt the dependencies and started new HOL processes
+without checkpoints. The [selected log lines, hashes and subdivision
+trials](results/replay-9f27c30.txt) cover the following tests.
+
+* The six A1 program proofs, independent bootstrap pin, native tests
+  and altered-definition rejection passed. All 114 processor tests
+  passed and the decoded instruction sequences matched the stored file.
+* Stock HOL derived `NC_VM_MACHINE` without hypotheses in 5 min 57 s
+  including loading. The interpreter image matched. The subdivision
+  test passed all five trials in each of native HOL, Candle and stock HOL.
+* The triangle classification passed with 12 observations. The separate
+  path test passed with 14, including the comparison of the two traversal
+  methods and a refusal of incorrect advice. Stock HOL derived the
+  archive equality and the implication from four case theorems.
+  The [full classification](TAME.md) was proved in the earlier
+  incremental session.
+* The LP survey reproduced its stored table and stock HOL checked the
+  general arithmetic lemma. No LP certificates were verified.
+
+The tests shared the host with other replays. The timings are checks
+on the scale of the work, with no attempt to isolate the processor.
