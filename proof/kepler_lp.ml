@@ -21,12 +21,15 @@ let nc_lp_file,nc_lp_verify =
     Verify_all.init_ineqs();
     let open Flyspeck_lp in
     nc_leaves := 0; nc_step_s := 0.; nc_row_s := 0.;
+    let h0,m0 = nc_lp_stats() in
     let start = Unix.gettimeofday() in
     let out,wall = Verify_all.verify_file []
       (Some Good_list_archive.good_list_archive_table) path
       (length nc_lp_order - Hashtbl.length results) in
     let stop = Unix.gettimeofday() in
     check_axioms();
+    let h1,m1 = nc_lp_stats() in
+    Printf.printf "NC_LP_REUSE %s %d %d\n%!" file (h1-h0) (m1-m0);
     Printf.printf "NC_LP_FILE %s %d %d %.6f %.6f %.6f %.6f\n%!"
       file (length out) !nc_leaves !nc_row_s (!nc_step_s -. !nc_row_s)
       wall (stop -. start);
@@ -34,6 +37,7 @@ let nc_lp_file,nc_lp_verify =
     out,wall in
   let verify () =
     let results = List.map check nc_lp_order in
+    nc_lp_cache 0;
     let ids = List.map fst (List.flatten (List.map fst results)) in
     if length ids <> 19715 ||
        List.sort compare ids <> List.sort compare Good_list_archive.archive_const_ids ||

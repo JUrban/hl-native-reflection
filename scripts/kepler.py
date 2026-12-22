@@ -125,6 +125,41 @@ assert s.count(old) == 1
 s = s.replace(old, "ASM_SIMP_TAC[FINITE_EDGE];")
 write(name, s)
 
+# Let the LP arithmetic try to reuse closed HOL multiplication theorems.
+# Keep the original conversion available both for misses and with no cache.
+name = "../formal_lp/more_arith/prove_lp.hl"
+s = read(name)
+assert s.count("module Prove_lp = struct") == 1 and s.count("open Arith_int;;") == 1
+s = s.replace("module Prove_lp = struct",
+              'needs "../../proof/kepler_products.ml";;\nmodule Prove_lp = struct')
+s = s.replace("open Arith_int;;",
+              "open Arith_int;;\nlet my_real_int_mul_conv = nc_lp_product;;")
+write(name, s)
+
+# The nonlinear verifier has already loaded these jHOLLight modules.
+# Check that both trees contain the same bodies before sharing them.
+def ssr_body(s):
+    s = re.sub(r'(?m)^needs "[^"]+";;|^open Ssreflect;;', "", s)
+    return s.split()
+
+
+for lib in ("ssrfun", "ssrbool", "ssrnat"):
+    example = f"Examples/{lib}-compiled.hl"
+    name = "../jHOLLight/" + example
+    arithmetic = f"lib/{lib}.hl"
+    assert ssr_body(read(name)) == ssr_body(read("../formal_ineqs/" + arithmetic))
+    # The build list and the nested dependencies use different paths.
+    for path in (name, example):
+        write(path, f'needs "{arithmetic}";;\n')
+
+# lpproc requests the archive by its absolute path. Use the same
+# compiled literal as the build list and good_list_archive.
+name = "../formal_lp/glpk/lpproc.ml"
+s = read(name)
+old = 'needs (Filename.concat project_root_dir "formal_graph/archive/archive_all.ml");;'
+assert s.count(old) == 1
+write(name, s.replace(old, 'needs "../formal_graph/archive/archive_all.ml";;'))
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )

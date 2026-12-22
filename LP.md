@@ -80,3 +80,33 @@ including reading the input and compacting the heap. The second timing
 includes the arithmetic, sorting and construction of the contradiction.
 It gives an upper bound on what replacing that arithmetic could save.
 These are planned measurements until the joint session reaches the LPs.
+
+## Can we reuse the arithmetic proofs?
+
+The [bounded cache](proof/kepler_products.ml) keeps closed multiplication
+theorems. A hash of the two operands selects one slot. Before reuse, the
+entire requested product must equal the left side of the theorem.
+On a miss the checker runs Flyspeck's original conversion. A collision
+only evicts a theorem. The cache starts disabled.
+
+`make lp-products` tests this in stock HOL Light. For each of five
+multipliers it times the unmodified conversion, then two passes with a
+fresh 524,288-slot cache over 20,000 distinct inputs. The first pass has
+only misses. The second pass has about 96% hits, with a few misses from
+collisions. A separate two-slot test compares full theorems on signed
+inputs including zero. These are [synthetic timings](results/lp-products.txt)
+in microseconds per product on the shared Xeon. They exclude term
+construction and the rest of the LP proof.
+
+| Multiplier | Original | First pass | Second pass |
+| --- | ---: | ---: | ---: |
+| 1 | 20.17 | 23.65 | 3.67 |
+| 1,000 | 43.93 | 48.53 | 4.75 |
+| 12,345 | 109.56 | 115.61 | 7.48 |
+| 100,000 | 94.98 | 100.32 | 7.34 |
+| 100,000,000 | 107.91 | 113.98 | 7.60 |
+
+The [full-file trial](proof/kepler_lp_trial.ml) runs the original, two
+cold-cache passes and the original again. It checks the resulting
+conclusions and hypotheses against the first pass. The main LP replay
+still has to check every certificate.

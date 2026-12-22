@@ -152,13 +152,16 @@ tame-stock: tame-sources build/vm.bin
 tame-native: tame-sources build/vm.bin fleet-overlay
 	taskset -c $(CPU) scripts/tame-proof.sh native
 
-.PHONY: lp-survey lp-proof
+.PHONY: lp-survey lp-proof lp-products
 lp-survey: fly
 	python3 scripts/lp_inventory.py > build/lp.tsv
 	diff -u results/lp.tsv build/lp.tsv
 
 lp-proof:
 	scripts/lp-proof.sh
+
+lp-products: nl-sources
+	scripts/lp-products.sh
 
 .PHONY: tame-parts
 CASE ?= 0
