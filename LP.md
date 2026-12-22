@@ -124,3 +124,11 @@ file, cache bits (0 disables it), pairing flag, leaves, hits, misses,
 then seconds for row generation, the two sums, all terminal work
 excluding row generation (including the sums), and the complete verifier.
 The main LP replay still has to check every certificate.
+
+All six passes use the [same graph constructor](proof/kepler_lists.ml).
+It looks up the typed HOL list constructors once and builds the vertices
+directly in the base-200 notation of `good_list_archive`. The trial first
+checks each input term against both the original conversion of the
+certificate and the argument of the corresponding `good_list` theorem.
+`make kepler-archive` compares all 19,715 graph terms against the original
+archive construction in a separate stock HOL session.

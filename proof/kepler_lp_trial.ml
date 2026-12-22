@@ -8,6 +8,14 @@ let nc_lp_trial bits name =
   let cases = Lp_certificate.read_lp_certificates
     (Filename.concat !Verify_all.cert_dir name) in
   let open Flyspeck_lp in
+  let check_term c =
+    let open List_hypermap_computations in
+    let id,g = convert_to_list c.Lp_certificate.hypermap_string in
+    let good = Hashtbl.find Good_list_archive.good_list_archive_table id in
+    let direct = nc_lp_graph_term g in
+    if direct <> to_num (create_hol_list g) || direct <> rand (concl good)
+    then failwith "LP certificate graph" in
+  do_list check_term cases;
   let check c =
     let id = fst (List_hypermap_computations.convert_to_list
                     c.Lp_certificate.hypermap_string) in

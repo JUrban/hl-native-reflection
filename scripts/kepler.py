@@ -124,6 +124,13 @@ for old, new in [("List.fold_left add_step' dummy s1", "nc_sum_rows true s1"),
                  ("List.fold_right add_step' ineqs2 dummy", "nc_sum_rows false ineqs2")]:
     assert s.index(old) < s.index(";;", s.index("let prove_flyspeck_lp_step1"))
     s = s.replace(old, new, 1)
+# The verifier consumes only the resulting graph term. Construct the
+# very same base-200 vertices directly as good_list_archive does.
+i = s.index("let verify_lp_certificate certificate good_th")
+a = s.index("let hyp_list0_tm = (to_num o create_hol_list) hyp_list in", i)
+s = ('needs "../../proof/kepler_lists.ml";;\n' +
+     s[:a] + s[a:].replace("(to_num o create_hol_list) hyp_list",
+                           "nc_lp_graph_term hyp_list", 1))
 write(name, s)
 
 # Feed all checked results into the unchanged proof of ALL and its corollary.
