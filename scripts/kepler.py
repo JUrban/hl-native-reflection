@@ -173,6 +173,15 @@ s = (s[:a] + "REWRITE_TAC[REAL_POW_DIV; NORM_CROSS] THEN\n"
      s[c:].replace("POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC", "POP_ASSUM MP_TAC", 1))
 write(name, s)
 
+name = "tame/tame_opposite.hl"
+s = read(name)
+# Using the implication EQ_SYM as a conditional simp rule makes
+# simplification recurse on the reversed equality. Apply it just once.
+old = "SIMP_TAC[node_map_injective; EQ_SYM]"
+assert s.count(old) == 1
+s = s.replace(old, "REWRITE_TAC[node_map_injective] THEN MATCH_ACCEPT_TAC EQ_SYM")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
