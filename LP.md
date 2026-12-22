@@ -57,13 +57,12 @@ of the unknowns cancel.
    the strict sign of the combined bound. Use the lemma with the proved
    row inequalities, then discharge the branch hypotheses in HOL.
 
-A first integration test would be the 17 leaves of `hard_2.dat`, then
-`hard_10.dat` to exercise the other terminal case. Measure row generation
-separately before choosing a machine representation. This repository
-currently supplies the survey and interface theorem. Row reification,
-native execution and the Flyspeck LP proofs remain future work.
+We timed the 17 leaves of `hard_2.dat`, then the 58 of `hard_10.dat`
+to exercise both terminal cases. The [results below](#what-did-the-two-trials-show)
+led us to use ordinary HOL proofs for the LPs. Reifying the rows and
+verifying a native arithmetic program would be separate work.
 
-## How will we time the first full replay?
+## How do we time the full replay?
 
 The [joint driver](proof/kepler_lp.ml) runs Flyspeck's own
 `Verify_all.verify_file` for every file. It starts with `hard_2.dat`,
@@ -72,14 +71,17 @@ HOL session, checks the complete set of 19,715 identifiers without
 duplicates and passes the results to Flyspeck's proof of `ALL` over the
 actual archive. No result file is imported.
 
-The [source adapter](scripts/kepler.py) adds two timers. Each
+The [source adapter](scripts/kepler.py) adds timers. Each
 `NC_LP_FILE` line reports the file, number of roots, number of leaves,
 seconds obtaining row theorems with `get_ineqs`, seconds in the rest of
 `prove_flyspeck_lp_step1`, verifier wall seconds, and elapsed seconds
 including reading the input and compacting the heap. The second timing
 includes the arithmetic, sorting and construction of the contradiction.
 It gives an upper bound on what replacing that arithmetic could save.
-These are planned measurements until the joint session reaches the LPs.
+`NC_LP_SUM` measures time in the two row sums within that interval.
+Run `python3 scripts/kepler_lp.py build/join-kepler.log` to compare each
+file's root and leaf counts with the survey and check the totals. Use
+`--partial` while the verifier is running to see completed files.
 
 ## Can we reuse the arithmetic proofs?
 
@@ -132,3 +134,26 @@ checks each input term against both the original conversion of the
 certificate and the argument of the corresponding `good_list` theorem.
 `make kepler-archive` compares all 19,715 graph terms against the original
 archive construction in a separate stock HOL session.
+
+## What did the two trials show?
+
+The [joint session log excerpt](results/kepler-lp-trial.txt) has two
+passes per variant. All six passes on each file produced the same
+conclusions and hypotheses up to alpha-equivalence. These are means in
+seconds on the shared Xeon while a separate nonlinear replay was running.
+They exclude loading the certificates and the initial preparation of
+the 301 inequalities.
+
+| File | A | B | C | C obtaining rows | C remaining terminal work |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `hard_2.dat` | 9.57 | 9.08 | 7.62 | 2.81 | 4.67 |
+| `hard_10.dat` | 34.49 | 31.43 | 25.13 | 6.42 | 18.44 |
+
+We chose C for the full run, keeping one product cache across files.
+Pairwise addition saved more than product reuse on both samples. If the
+remaining terminal work cost as much per leaf across all 43,078 leaves
+as in these samples, it would take 3.3 or 3.8 hours. Even that includes
+sorting and theorem construction. A native arithmetic routine would
+still need a proof connecting the rows to its inputs. The samples give
+little reason to expect a ten-hour saving from that change. They cover
+only two roots and cannot predict the cost of processing every graph.
