@@ -1,0 +1,1143 @@
+\documentclass[a4paper,UKenglish,cleveref]{lipics-v2021}
+\usepackage{booktabs,microtype,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{data.tex}
+\definecolor{ink}{HTML}{17436B}
+\definecolor{sea}{HTML}{126654}
+\definecolor{rust}{HTML}{984414}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\setlength{\emergencystretch}{1em}
+\newcommand{\repo}{https://github.com/JUrban/hl-native-reflection}
+\newcommand{\ev}[2]{\href{\repo/blob/\revision/#1}{#2}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pf}[2]{\ev{proof/#1.ml}{\code{#2}}}
+\newcommand{\fly}[2]{\href{https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/#1}{#2}}
+\newcommand{\port}[2]{\href{https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/#1}{#2}}
+\newcommand{\run}{\code{X86_RUN}}
+\newcommand{\acc}{\mathsf{Accept}}
+\newcommand{\Run}{\mathsf{Run}}
+\newcommand{\Call}{\mathsf{Computes}}
+\newcommand{\Cov}{\mathsf{Covered}}
+\newcommand{\RIP}{\mathsf{RIP}}
+\newcommand{\RSP}{\mathsf{RSP}}
+\newcommand{\bn}{\mathsf{num}}
+\newcommand{\prg}{\mathit{prg}}
+\newcommand{\sptr}{\mathit{sp}}
+\newcommand{\ret}{\mathit{ret}}
+\newcommand{\tabsetup}{\small\renewcommand{\arraystretch}{1.1}}
+\tikzset{box/.style={draw=ink,fill=ink!4,rounded corners=1.5pt,line width=.6pt,
+  font=\sffamily\small,align=center,inner sep=4pt},
+  fact/.style={box,draw=sea,fill=sea!5},
+  obs/.style={box,draw=rust,fill=rust!6},
+  arr/.style={-{Stealth[length=2mm]},line width=.7pt,draw=ink},
+  note/.style={font=\footnotesize\sffamily,align=center,inner sep=2pt}}
+\bibliographystyle{plainurl}
+
+\title{Native Reflection in HOL Light and a Single-Session Proof of the Kepler Conjecture}
+\titlerunning{Native Reflection in HOL Light and the Kepler Conjecture}
+\author{Josef Urban}{AI4REASON, Czechia \and University of Gothenburg and Chalmers University of Technology, Gothenburg, Sweden}{}{}{}
+\authorrunning{J. Urban}
+\Copyright{Josef Urban}
+\ccsdesc[500]{Theory of computation~Logic and verification}
+\ccsdesc[300]{Software and its engineering~Formal software verification}
+\keywords{HOL Light, proof by reflection, machine-code verification, Flyspeck, sphere packing}
+\supplement{Proof scripts, native monitor, interpreter, measurements and session records}
+\supplementdetails[subcategory={Source code and data}]{Software}{https://github.com/JUrban/hl-native-reflection}
+\hideLIPIcs
+\nolinenumbers
+% The repository draft has no proceedings volume or publication licence.
+\AtBeginDocument{\hypersetup{pdfsubject={Research draft on native reflection and Flyspeck}}}
+\lstset{upquote=true,showstringspaces=false}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How can a proof assistant use the result of a long computation on a real processor?
+We extend HOL Light with a trusted inference that requires a theorem about
+the exact machine code to be run. The theorem covers all inputs. The inference
+observes one execution and returns an instance of the proved relation.
+We prove in ordinary HOL Light why the first stop at a breakpoint suffices
+for this inference, conditional on the observation corresponding to a path
+in the x86 model. We then verify a \vmbytes-byte interpreter and build
+a proof-producing compiler for it. This lets two very different parts of
+Flyspeck share the same machine proof. In one extended HOL Light session
+we proved the nonlinear inequalities, classified the tame plane graphs
+against the archive used by the linear programs, and combined both results
+with Flyspeck's geometry and linear programming proofs. The session returned
+the Kepler conjecture with no hypotheses. It combined 23,242 nonlinear
+cases and four graph searches, recording \allcalls{} successful native
+observations. The linear programs used ordinary inference throughout.
+We report the costs of proof construction and execution separately.
+\end{abstract}
+
+\section{What was left to combine?}\label{sec:intro}
+
+The Kepler conjecture says that no packing of congruent balls in three
+dimensions is denser than the familiar stack of oranges. Hales and
+collaborators completed its formal proof in the Flyspeck project~\cite{fly}.
+Their account describes a striking division of labour. A HOL Light session
+proved the geometry and checked the linear programs. Other HOL Light
+sessions proved nonlinear inequalities. An Isabelle/HOL development
+classified the tame plane graphs~\cite{afp,tame}. The main HOL Light proof
+therefore ended with an implication. In the notation of the
+\fly{text_formalization/general/the_kepler_conjecture.hl}{final source file},
+it is
+{\small\setlength{\mathindent}{0pt}\[
+  \vdash
+  \underbrace{\mathtt{import\_tame\_classification}}_{G}
+  \land
+  \underbrace{\mathtt{the\_nonlinear\_inequalities}}_{N}
+  \Rightarrow
+  \underbrace{\mathtt{the\_kepler\_conjecture}}_{K}.
+\]}
+What would it take to apply modus ponens to this very theorem?
+The incoming proofs must establish $G$ and $N$ for the constants
+of the loaded development. A theorem printed by another process, even
+with the same spelling, cannot be passed to HOL Light's modus ponens.
+One must also bridge several changes of representation. The inequalities
+presented to the numerical verifier have already been split into cases.
+The four graph searches work with separate lists. The linear programs
+use a single list, and their correctness depends on which list it is.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[obs,text width=8.95cm] (vm) at (-1.92,0)
+  {\textbf{One verified x86 interpreter, observed by a trusted rule}\\
+    5,735 calls for inequalities \qquad 15,990 calls for graphs};
+\node[box,text width=4.05cm,minimum height=1.33cm] (nl) at (-4.32,-1.85)
+  {\textbf{23,242 cases}\\812 prepared statements\\541 original inequalities};
+\node[box,text width=4.05cm,minimum height=1.33cm] (gr) at (.48,-1.85)
+  {\textbf{Four graph searches}\\Coverage up to isomorphism\\Equality of archive lists};
+\node[box,text width=2.95cm,minimum height=1.33cm] (lp) at (4.72,-1.85)
+  {\textbf{Linear programs}\\43,078 leaves\\Ordinary inference};
+\node[box,text width=2.95cm] (geo) at (4.72,0)
+  {\textbf{Flyspeck}\\Geometry};
+\node[fact,text width=2.7cm] (n) at (-4.32,-3.49) {$\vdash N$};
+\node[fact,text width=2.7cm] (g) at (.48,-3.49) {$\vdash G$};
+\node[fact,text width=2.95cm] (main) at (4.72,-3.49) {$\vdash G \land N \Rightarrow K$};
+\node[fact,text width=3.92cm] (conj) at (-1.92,-4.73) {$\vdash G \land N$};
+\node[fact,text width=2.95cm] (k) at (4.72,-4.73) {\textbf{Kepler}\quad $\vdash K$};
+\draw[arr] (vm.south -| nl) -- (nl);
+\draw[arr] (vm.south -| gr) -- (gr);
+\draw[arr] (nl) -- (n); \draw[arr] (gr) -- (g);
+\draw[arr] (lp) -- (main);
+\draw[arr] (geo.east) -- ++(.28,0) |- (main.east);
+\draw[arr] (n) -- (conj); \draw[arr] (g) -- (conj);
+\draw[arr] (conj) -- node[above,note]{modus ponens} (k);
+\draw[arr] (main) -- (k);
+\end{tikzpicture}
+\caption{The proof constructed in one process. The graph and linear
+program proofs meet at an archive of 19,715 graphs. Each arrow into the
+final inference carries a theorem value. The orange box marks the use of
+the additional rule.}
+\label{fig:overview}
+\end{figure}
+
+We obtained $\vdash K$ in one extended HOL Light session
+(\cref{fig:overview}).\footnote{Blue links point to sources and run records.
+Our evidence revision is \href{\repo/tree/\revision}{\texttt{\pin}}.
+The \ev{results/kepler-theorem.txt}{closing transcript} includes the
+expanded statement and the axiom check.}
+
+The central technical question is how much of a computation one must
+reconstruct inside the logic. HOL Light follows the LCF approach
+\cite{lcf,hol}. A theorem is a value of an abstract type. A conversion
+can evaluate an expression by constructing a proof of equality using
+the kernel's primitive rules. For large computations it can be much
+cheaper to prove a general theorem about an evaluator and then use the
+evaluator. This is the idea behind proof by reflection.
+
+Here we take the evaluator down to its machine code. A program proof
+establishes a relation between its inputs and its answer for every
+permitted call. One new kernel primitive, \run, uses this theorem
+and a particular execution. The implementation that connects a physical
+observation to the mathematical model is trusted. The program can be
+a specialised loop or an interpreter whose input includes another
+program. The latter choice let us reuse the extensive logical work
+on both checkers from Flyspeck in Candle~\cite{port}.
+
+The paper makes three contributions. First, we give the precise observation
+rule and a proof that resolves a mismatch between the program logic's
+eventual postcondition and the first actual return (\cref{sec:rule}).
+Second, we show how to isolate the cost of a call and amortise a single
+machine proof over many compiled checks (\cref{sec:cost,sec:vm}).
+Third, we show how to turn parallel checks into theorems about the
+original Flyspeck definitions and close the implication above
+(\cref{sec:nl,sec:graph,sec:lp,sec:join}). The observational assumption
+is essential. The final theorem has no hypotheses and the standard axiom
+list is unchanged, but reproducing this derivation requires the extension.
+
+\section{When may a machine execution yield a theorem?}\label{sec:rule}
+
+Consider a routine that takes a nonzero integer and returns the index
+of any set bit. Its specification can admit several correct answers.
+Recomputing a canonical answer would be unnecessary. We therefore
+specify a relation $R:\mathbb N\to\mathbb N\to\mathbb N\to\mathsf{bool}$.
+For example, the \ev{proof/search.ml}{search} relation requires a valid
+index and a set bit. A different routine might check a witness and
+return only a status code. These are instances of the same interface.
+
+\subsection{The theorem required at the call site}
+
+Let $c$ be a literal list of bytes, $m,n,p$ counts of 64-bit limbs,
+$k$ a stack allowance in bytes and $b$ a Boolean selecting status
+checking. For a state $s$, write $[x]_m^s$ for the natural number
+in $8m$ little-endian bytes at $x$. The HOL predicate
+$\Call(c,m,n,p,k,b,R)$ abbreviates \pf{contract}{nc_computes}.
+It requires $m,n,p<2^{64}$. For \emph{every} choice of
+addresses, return address $\ret$, and input numbers $a,d$, it requires
+the following s2n-bignum~\cite{s2n} judgement whenever the memory layout
+is legal.
+\[
+  \mathsf{ensures}\ \mathsf{x86}\ \mathit{Pre}\ \mathit{Post}\ \mathit{Frame}
+\]
+The five disjoint regions are the code, the two inputs, the output,
+and the stack from $\sptr-k$ through the eight-byte return slot at $\sptr$.
+The precondition requires $c$ at the entry PC, the initial instruction
+and stack pointers, $\ret$ in the return slot, and System~V arguments
+$(p,z,m,x,n,y)$. It also asserts $[x]_m^s=a$ and $[y]_n^s=d$.
+No zero initialisation of the working stack is required. With
+$B_b(u)\equiv (b\Rightarrow\mathsf{RAX}(u)=0)$, the postcondition is
+\[
+ \RIP(u)=\ret \ \land\ \RSP(u)=\sptr+8\ \land\
+ \bigl(B_b(u)\Rightarrow R\ a\ d\ [z]_p^u\bigr).
+\]
+The frame permits the stack pointer, the ABI's volatile registers
+and flags, the output and the designated stack region to change.
+For $b=\mathsf{false}$ the output relation is obligatory regardless
+of the return register. For $b=\mathsf{true}$ a nonzero status gives
+the machine an explicit refusal path.
+
+The \ev{kernel/run.ml.inc}{new kernel operation} has the following
+form, where overbars denote HOL numerals and the right premise is an
+external observation.
+\[
+ \frac{\vdash\Call(c,m,n,p,k,b,R)
+   \qquad \mathsf{observe}_{c,m,n,p,k,b}(a,d)=r}
+      {\vdash R\ \overline a\ \overline d\ \overline r}
+ \quad \textsc{X86\_Run}
+\]
+The caller supplies a theorem and two terms. The kernel checks the head
+constant and arity, the empty hypothesis list, literal parameters,
+closure of $R$ in term and type variables, and canonical numerals fitting
+the buffers. The kernel itself constructs the output numeral.
+Zero-length buffers represent zero. Refusal, a fault or a timeout
+produces no theorem. In particular a refusal is no evidence for
+$\neg R$.
+
+\subsection{Why does the first stop suffice?}
+
+An \emph{eventual} postcondition need only hold at some point in a run.
+If the program can reach the return address, leave it and come back,
+its first visit might have the wrong answer. Observing just the first
+visit then needs a proof. We arrange that the return address points to
+the byte \texttt{0xCC}, the one-byte \texttt{INT3} instruction on the CPU.
+The x86 decoder used by the model has no case for that opcode. This
+difference gives us a convenient boundary between the model and the
+monitor.
+
+Write $s\leadsto_D u$ for a finite sequence of model steps from $s$
+to $u$ with no state \emph{before} $u$ satisfying $D$. The empty
+sequence is allowed. The s2n-bignum predicate $\mathsf{eventually}(P,s)$
+has two introduction cases. Either $P(s)$ holds, or $s$ has a
+successor and every successor eventually satisfies $P$.
+
+\begin{lemma}[First stop, \pf{observe}{NC_FIRST_STOP}]\label{lem:first}
+If $s\leadsto_D u$, $\mathsf{eventually}(P,s)$,
+$\forall v.\ P(v)\Rightarrow D(v)$, and $u$ has no successor,
+then $P(u)$.
+\end{lemma}
+\begin{proof}
+Induct on the path. For the empty path, the successor case is
+impossible. For a first step $s\to t$, we have $\neg D(s)$, hence
+$\neg P(s)$. The successor case gives $\mathsf{eventually}(P,t)$.
+Apply the induction hypothesis to the remaining path.
+\end{proof}
+
+\begin{theorem}[Observation, \pf{bridge}{NC_OBSERVE_RUN}]\label{th:obs}
+Assume the program theorem, a legal layout, a valid entry state $s$
+with the byte encodings of inputs $a<2^{64m}$ and $d<2^{64n}$,
+and $s\leadsto_D u$ for $D(v)\equiv\RIP(v)=\ret$.
+If the byte at $\RIP(u)$ is \texttt{0xCC} and $B_b(u)$ holds, then
+$R\ a\ d\ r$, where $r$ decodes the $8p$ output bytes at $z$ in $u$.
+\end{theorem}
+\begin{proof}
+The decoder returns failure for every byte list beginning with
+\texttt{0xCC}. Thus $u$ has no successor
+(\pf{observe}{NC_TRAP_STUCK}). Apply \cref{lem:first} with
+$P(v)=\mathit{Post}(v)\land\mathit{Frame}(s,v)$. The judgement
+supplies eventuality and the postcondition implies $D$. Apply
+$B_b(u)$ and the little-endian input and output lemmas.
+\end{proof}
+
+The proof works for a nondeterministic step relation. Replacing
+\emph{every successor} by \emph{some successor} would invalidate the induction.
+The endpoint need not even be assumed to have $\RIP=\ret$ in the
+formal theorem. Stuckness forces the postcondition there. The monitor
+checks the return address as well.
+
+\subsection{What remains trusted?}\label{sec:trust}
+
+The \ev{src/monitor.c}{Linux monitor} prepares private mappings with
+guard pages, protects the code and inputs against writes and puts the
+breakpoint on a separate executable page. It sets registers in a traced
+child after the child has installed a system call filter. Linux reports
+the breakpoint with the instruction pointer one byte past the trap.
+The parent checks the stop, that pointer, the stack pointer and any
+required status, then reads the agreed output. We interpret the observation
+at the instant \emph{before} the breakpoint instruction. No execution
+of the breakpoint in the formal model is needed.
+
+This argument has a precise gap between theorem and implementation.
+The parent supplies no HOL derivation of the path in \cref{th:obs}.
+We trust that the actual entry, execution up to the trap and decoded
+answer have such a model witness. This includes the extension's packing
+and decoding, the monitor and its build, the loader, Linux, and the
+processor's agreement with the model on the instructions used. The
+\ev{results/forms.md}{instruction inventory} and
+\ev{results/cosim.txt}{processor comparisons} test selected cases.
+They do not prove this agreement. The final-state frame also permits
+no inference about every intermediate memory access. Our experiments
+require reviewed code and a trusted ML environment.
+
+There is a second, logical problem. A maliciously weakened definition
+with the name \code{nc_computes} could make a theorem of the required
+shape trivial. The \ev{kernel/pin.ml.inc}{bootstrap} hashes the
+declarations up to and including that definition, covering type arities,
+constants, equations, the predicates and names of basic type definitions,
+and axioms in kernel order. Its expected digest is reconstructed with
+the primitive absent. Conservative definitions can follow this point.
+Each call checks that the axiom list still agrees with the snapshot.
+The switch defaults to off.
+
+The implementation trusts HOL Light and OCaml, the digest comparison
+and \code{/usr/bin/sha256sum}. Hashing the monitor before launching it
+by pathname assumes a stable file between the two actions. The reply
+must echo the request and have exactly the requested output length.
+A compromised monitor could echo correctly and invent a plausible answer.
+An \ev{scripts/test_transport.py}{isolated transport test} illustrates this
+failure with an independent oracle. The \ev{TRUST.md}{trust assumptions}
+are consequently stronger than those of a stock HOL Light conversion.
+
+\section{How much work belongs in one call?}\label{sec:cost}
+
+A monitor process per inference is expensive. We measured the whole
+conversion to find a useful scale. First we specialised s2n-bignum's
+\ev{proof/arithmetic.ml}{addition and multiplication theorems} to the
+interface above. For addition, choosing $p>\max(m,n)$ makes truncation
+irrelevant, since $a+d<2^{64p}$. After specialising the program theorem,
+an observation and beta reduction give an ordinary equation. For example,
+the sum of the one-limb numbers $2^{64}-1$ and $1$ uses two output limbs.
+We also verified copying, summing bytes, finding a set bit and subtractive
+Euclid. These examples exercise both modes of the status flag.
+
+\begin{table}[t]
+\caption{\ev{results/a1.csv}{Median time in milliseconds} to prove one
+equation on two dense inputs. The derived columns use HOL Light's
+\code{NUM_ADD_CONV} and \code{NUM_MULT_CONV}. Timeout means the
+first attempt reached the 30\,s limit.}\label{tab:arith}
+\centering\tabsetup
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Addition} & \multicolumn{2}{c}{Multiplication}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Bits per input & Derived & Native & Derived & Native\\
+\midrule\arithrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The \ev{scripts/bench.ml}{arithmetic experiment} used three successful
+trials per cell on one pinned logical CPU of a shared Xeon Platinum 8173M.
+Each trial started in a fresh fork, with a 12\,GiB address space limit.
+We alternated order and checked the conclusion against a separate Zarith
+calculation after timing. The clock includes specialisation, packing,
+monitor verification and launch, and building the result term. It excludes
+making the input terms, starting HOL and proving the program theorem.
+\Cref{tab:arith} shows why a native rule for every small arithmetic step
+would make a poor proof strategy. Even at 1,024 bits, addition is still
+cheaper by ordinary inference. Multiplication has already crossed over.
+
+\subsection{A reflected proof over a real interval}
+
+A better unit of computation is the entire finite part of an argument.
+For a small example, take $0\le x\le1$ and prove
+$x(1-x)<2501/10000$. Completing the square would be simpler. We use
+subdivision so that three evaluators can prove exactly the same numerical
+lemma. Split the unit interval into $k$ pieces and put $S=2k$.
+On piece $i$, the scaled factors $Sx$ and $S(1-x)$ lie within one of
+$m_i=2i+1$ and $S-m_i$, respectively. Both factors are nonnegative, so
+\[
+  S^2 x(1-x)\le(m_i+1)(S-m_i+1)
+     =m_i(S-m_i)+S+1.
+\]
+Let $M(k)$ be the maximum of these upper bounds for $0\le i<k$.
+The \pf{mini}{NC_MR_SOUND} proof covers the endpoints as well as the
+interiors. A \ev{proof/mini_machine.ml}{verified 72-byte loop} computes
+the maximum, refusing inputs outside $1\le k\le 2^{30}$. For $k=8192$
+it yields $M(k)=67\,125\,248$. The remaining integer comparison
+$10\,000 M(k)<2501 S^2$ and the real inference use ordinary HOL.
+
+\begin{table}[tb]
+\caption{Median milliseconds to prove the numerical maximum, over five
+trials. The grid sizes link to the raw times. The final inference about
+real numbers is outside the measurement.}\label{tab:grid}
+\centering\tabsetup
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+Pieces & Stock HOL Light & HOL Light with \run & Candle\\
+\midrule\boxrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The \ev{scripts/mini.py}{grid experiment} used separate warm sessions
+on the same shared host, one pinned CPU per grid size. An external
+clock read markers from the output pipes. Candle~\cite{candle,compute}
+used its own \ev{candle/mini.ml}{reflected computation} and our
+\ev{scripts/candle.sh}{local build}. Startup, generic proofs and setup
+are excluded. The smaller grid favours Candle. Increasing the grid by
+a factor of 32 adds little to the time of the native call
+(\cref{tab:grid}). Pipe latency and scheduling matter at this scale.
+The loop is specialised to one polynomial. Flyspeck needs an evaluator
+for a much wider language.
+
+\section{How can two checkers share one machine proof?}\label{sec:vm}
+
+We separate three programs. The first is a fixed x86-64 interpreter.
+The second is a bytecode program compiled from equations in HOL.
+The third, in the nonlinear application, is the expression to be bounded,
+represented as data for a checker written in those equations.
+Confusing the second with the third would lose the connection to the
+original mathematical expression.
+
+\subsection{Prove exactly what a caller needs}
+
+A value is either a natural number or an ordered pair of values,
+as in Candle's computation language~\cite{compute}. An instruction
+is one 64-bit limb with four byte fields and a 32-bit immediate.
+It selects an operation, two offsets into the old value stack, and a
+pop count. Instructions include projections and pairing, natural
+arithmetic, tests and control transfers. We define
+$\Run(P,f,i,S)$ by primitive recursion on the available instruction
+count $f$, with bytecode numeral $P$, instruction index $i$ and stack
+$S$. At zero fuel it is false. At positive fuel a halt tests whether
+the selected value is the number one. Other instructions continue
+with one less unit of fuel. In HOL,
+\[
+  \acc(P)\ \equiv\ \exists t\,f.\ \Run(P,f,0,[t]).
+\]
+Here $t$ is an arbitrary value. The \pf{vm_start}{nc_accept} definition
+uses \pf{vm_image}{nc_fetch} to decode the limbs of $P$.
+
+\begin{theorem}[Interpreter, \pf{vm_machine}{NC_VM_MACHINE}]\label{th:vm}
+For the \ev{proof/vm_code.ml}{literal \vmbytes{} bytes} $I$ and all
+$m,n<2^{64}$,
+\[
+ \vdash \Call(I,m,n,0,2^{26},\mathsf{true},
+          \lambda P\,w\,r.\ \acc(P)).
+\]
+\end{theorem}
+
+The second input $w$ supplies the physical token stream. The relation
+forgets $w$ and the empty output $r$. This deliberate weakening is useful.
+Suppose the goal is $Q$ and we can prove that \emph{any} successful
+witness for the fixed program $P$ suffices for $Q$. An observation
+yields precisely the existence we need. A corrupted witness can cause
+refusal or supply another valid proof. In contrast, the statement,
+bounds, hypotheses of the checker and required archive must be tied to
+$P$ by proof. Moving one of them into the unconstrained witness would
+require proving the implication for every possible replacement.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[fact,text width=5.8cm] (i) at (-3.35,0)
+ {\textbf{Once in stock HOL Light}\\Machine theorem for interpreter $I$};
+\node[box,text width=5.8cm] (s) at (3.35,0)
+ {\textbf{For the particular goal $Q$}\\Checker soundness for all witnesses $t$};
+\node[obs,text width=5.8cm] (o) at (-3.35,-1.7)
+ {\textbf{Trusted observation}\\Run $I$ on $P,w$ and check zero status};
+\node[box,text width=5.8cm] (c) at (3.35,-1.7)
+ {\textbf{Proof-producing compilation}\\Justify the instructions of $P$ in HOL};
+\node[fact,text width=5.8cm] (a) at (-3.35,-3.18) {$\vdash\acc(P)$};
+\node[fact,text width=5.8cm] (b) at (3.35,-3.18) {$\vdash\acc(P)\Rightarrow Q$};
+\node[fact,text width=2.2cm] (q) at (0,-4.32) {$\vdash Q$};
+\draw[arr] (i)--(o); \draw[arr] (s)--(c);
+\draw[arr] (o)--(a); \draw[arr] (c)--(b);
+\draw[arr] (a)--(q); \draw[arr] (b)--(q);
+\end{tikzpicture}
+\caption{One use of reflection. The numeral $P$ must match in the two
+premises of modus ponens. The right branch never needs to know which
+witness the left branch used.}\label{fig:rule}
+\end{figure}
+
+\subsection{Inside the machine proof}
+
+The \ev{src/vm.S}{interpreter} saves registers and divides its 64\,MiB
+stack allowance between a value stack and a pair arena. A number uses
+two limbs. An all-ones high limb is reserved as a tag marking the low limb
+as a pair offset. A pair occupies 32 bytes, holding two such values.
+The \pf{vm_heap}{nc_repr} predicate relates concrete limbs to an
+abstract value below an arena frontier $h$. For a pair at offset $q$
+it requires $q+32\le h$ and represents each child below $q$.
+This strict decrease excludes cycles and permits sharing.
+
+Each value stack slot saves the arena frontier at which it was pushed.
+Suppose a function returns a number and leaves an older stack suffix
+in place. Every value reachable from that suffix is represented below
+the mark saved in its top slot. The number itself has no children.
+The \pf{vm_storage}{NC_REWIND} lemma therefore permits reclaiming the
+more recent allocations. A returned pair might point into that area.
+The distinction determines how we later organise a long graph traversal.
+
+The \pf{vm_loop}{NC_VM_LOOP} proof inducts on remaining fuel. At each
+iteration the concrete state represents an abstract stack and program
+counter, and an accepting abstract continuation suffices for the
+desired result. The proof follows instruction fetch, selection,
+dispatch and the effect on storage. An unsupported operand, overflow,
+invalid offset or exhausted resource can lead to rejection. For a
+continuing step the local theorems recover the next abstract state.
+The \ev{proof/vm_long.ml}{division proof}, for example, verifies a
+shift and subtract loop on two limbs under a one-limb quotient bound.
+The \ev{proof/vm_input.ml}{input proof} constructs an initial value
+from the second buffer. The prologue, loop and epilogue together give
+\cref{th:vm}. It covers arbitrary input data, including malformed
+bytecode. A \ev{FLYSPECK.md}{fresh stock HOL Light run} proved it in
+5\,min 39\,s on the development host.
+
+\subsection{From equations to an implication about a numeral}
+
+The \ev{proof/vm_compile.ml}{compiler} is an ML program producing a
+theorem for each compilation. Its central device is a backwards
+implication about successful runs. Suppressing $P$, a block summary is
+\[
+  (i,S)\ \sqsupseteq_b\ (j,T)
+   \quad\equiv\quad
+  \forall f\le b.\ \Run(P,f,i,S)\Rightarrow\Run(P,f,j,T).
+\]
+In a typical expression block, $T$ holds the mathematical value of the
+expression above the retained stack. The bound is the same on both
+sides because acceptance is monotone in fuel. A proof that a continuation
+succeeds with $f-1$ steps also proves success with $f$. Summaries
+compose by transitivity. For a recursive equation the compiler proves
+the function summary by induction on $b$. The entry instruction consumes
+fuel, so recursive calls in the body can use the induction hypothesis.
+The function's HOL equation identifies the value at return.
+
+For example, the \ev{proof/vm_direct.ml}{operand selector} can emit
+a single addition reading two variables in place. The proof must show
+that the selected offsets denote those variables on the old stack and
+that the pop leaves exactly the required suffix. A bad offset prevents
+the intended block proof. Summaries initially assume equalities for
+individual instruction fetches. The \ev{proof/vm_pack.ml}{linker}
+discharges these by decomposing the program numeral into a low limb
+and a shared symbolic suffix. This avoids dividing the whole large
+numeral afresh at every instruction. The jump to the entry point
+and the final halt give, for a checker $C$,
+\[
+ \vdash \forall f\,t.\ \Run(P,f,0,[t])\Rightarrow C(t)=\bn(1).
+\]
+Combining this with a proof that $C(t)=\bn(1)$ implies $Q$ gives the
+right premise of \cref{fig:rule}. No compiler correctness assumption
+is needed. The cost is a fresh proof for each distinct application,
+which makes sharing these proofs important.
+
+\section{How do 23,242 checks prove the nonlinear premise?}\label{sec:nl}
+
+For a box $B\subseteq\mathbb R^6$, a typical obligation has the form
+\[
+  \forall x\in B.\quad
+       f_1(x)<0\ \lor\ \cdots\ \lor\ f_j(x)<0.
+\]
+There need be no single $f_i$ that works throughout $B$. A certificate
+is a tree. An internal node splits the current box along a coordinate.
+A leaf chooses a disjunct and asks the checker to prove strict negativity
+on the whole sub-box. The untrusted search can try many subdivisions
+and many disjuncts. The proof must also establish coverage, since
+checking an arbitrary list of good boxes would say nothing about a
+missing one.
+
+\subsection{Soundness of the numerical test}
+
+We use the \port{nl-fleet-v4/reports/REPORT.md}{version 4 checker and certificates}
+of Flyspeck in Candle~\cite{port}, building on interval and Taylor
+methods in Flyspeck~\cite{nl}. We replay the checker definitions and
+soundness proofs in HOL Light. An interval is represented by a signed
+midpoint and a radius. For example, $((p,n),r)$ with scale $s=2^{40}$
+encloses $[(p-n-r)/s,(p-n+r)/s]$. Products must account both for the
+radii and for rounding when rescaling. If the two midpoint numerators
+are $a,b$ and the radii are $u,v$, a sufficient error numerator at
+scale $s^2$ is $|a|v+|b|u+uv$. Rounding the product midpoint
+introduces a further error. Underestimating either error could turn a
+failed strict comparison into a false proof.
+
+The checker propagates enclosures of the expression and its derivatives,
+including second derivative bounds for the Taylor remainder. Their
+invariant is conditional on a success flag. A leaf must establish that
+flag and the strict comparison. The
+\port{nl-fleet-v4/src/v4d.ml}{certificate theorem}
+\code{NL_CERT_SOUND_V4} lifts this test to the tree. The functional
+checker consumes tokens from a stream, maintaining a stack of pending
+cells. A split replaces one cell by two, a checked leaf removes one.
+An empty stack with tokens remaining and a nonempty stack with no
+tokens remaining both fail. The induction establishes that acceptance
+implies the disjunction on every cell originally on the stack, provided
+the expression programs are well formed.
+
+For each ordinary case the \ev{proof/nl_statement.ml}{source proof}
+establishes well-formedness, identifies the functions computed by
+the expression programs and shows that the rounded cell covers the
+source domain. It checks the resulting formula up to renaming bound
+variables. For example, in case zero of \code{prep-8631418063} the
+function is the negative of Flyspeck's $\mathtt{delta\_x4}$.
+A \ev{results/nl-family-clean.json}{one-leaf certificate} suffices.
+The \ev{proof/nl_link.ml}{link proof} turns interpreter acceptance into
+the required sign on the source box. An empty stream, a trailing leaf,
+a wrong disjunct and an unfinished split were all refused in this test.
+
+Real inputs exposed a limitation of the bytecode arithmetic. In
+\code{prep-7796879304} a denominator in a fixed-point reciprocal can
+exceed a limb. We proved an \ev{proof/vm_divrem.ml}{alternative equation}
+that doubles the divisor until it exceeds the numerator, then reconstructs
+quotient and remainder on the way back. The \ev{proof/nl_wide.ml}{resulting
+bytecode} runs on the same interpreter. This is a practical advantage
+of proving successful execution in only one direction. We could recover
+more instances without reopening the machine proof.
+
+\subsection{Batching calls and sharing proofs}
+
+The \ev{results/nl-inventory.json}{ordinary corpus} has 23,182 records
+and \leafcount{} leaves. There are two separate costs to reduce.
+Packing a program numeral and launching a monitor cost time at each
+call. Proving that an expression denotes the requested real function
+costs time even if its numerical check is trivial. The
+\ev{proof/nl_series.ml}{series checker} takes a common expression program
+$E$ and a list of jobs $(n_i,B_i)$, where $n_i$ specifies how many tokens
+to take for that cell. Its splitting lemma has the following form, with
+$\mathsf{OK}$ denoting return of the number one.
+\[
+\begin{aligned}
+ &\exists t.\ \mathsf{OK}(\mathsf{series}(t,E,(n,B)::L))\\
+ &\quad\Longrightarrow
+  (\exists u.\ \mathsf{OK}(\mathsf{cert}(u,B,E)))\ \land\
+  (\exists v.\ \mathsf{OK}(\mathsf{series}(v,E,L))).
+\end{aligned}
+\]
+Taking and dropping $n$ tokens supplies the two witnesses. Repeated
+application proves the individual existentials, so no uniqueness of a
+parse or of a subdivision is needed. A second saving comes from proving
+the expression theorem once with the twelve endpoints of a six-dimensional
+box left as \ev{proof/nl_bounds.ml}{parameters}. Each use still proves
+inclusion for that particular box.
+
+\begin{table}[tb]
+\caption{Two ways to prove the same 1,234 small cases, with up to four
+concurrent monitors. Times are seconds. Source, program and call times
+are sums over groups and can overlap. Elapsed is wall time.}
+\label{tab:small}
+\centering\tabsetup
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Grouping & Calls & Words & Source (s) & Program (s) & Calls (s) & Elapsed (s)\\
+\midrule\smallrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Cref{tab:small} isolates the practical choice on records with at most
+50 leaves. Both drivers bundled up to eight records per call in one
+session, using the earlier audit representation. The second started a
+new group whenever the expression changed and also shared the source
+proof. It made more calls, yet cut elapsed time by about two thirds.
+The reduction was mostly in proof preparation. These are development
+runs on a shared machine and the two changes were made together.
+
+In the \ev{results/nl-series-v4.json.gz}{joint run} we used up to twelve
+concurrent monitors. The ordinary cases took 5,713 observations.
+The \ev{results/nl-series-extras.tsv}{remaining 60 cases} needed different
+arguments. Five sharp inequalities can attain equality at a corner.
+We checked derivative signs, proved corner values in HOL and checked
+additional sub-boxes. Four cases used inverse trigonometric rewrites
+with separate side conditions. These two groups used eleven observations
+each. Solovyev's source verifier handled the remaining 51 cases with
+the switch off. The two measured phases through the initial conjunction
+took \ev{results/nl-series-all.log.gz}{\nltime{} seconds}, excluding library
+loading, compilation of the common ordinary program and subsequent
+reconstruction.
+
+\subsection{Recovering Flyspeck's own theorem}
+
+The conjunction is universally quantified over six real variables.
+It can be specialised more than once, so different conjuncts can be
+used at different points. The \ev{proof/nl_reassemble.ml}{reconstruction}
+specialises and splits the theorem, reorders the actual proofs by
+source and index, and invokes Flyspeck's case proofs for 812 prepared
+statements. At each requested leaf we check the conclusion and absence
+of hypotheses, then discharge the leaf by \code{PROVE_HYP}. Substituting
+$\vdash\top$ for the first leaf of the example above was
+\ev{results/nl-reassembled.txt}{rejected}. The approach follows the
+\port{nl-fleet-v4/onesess/ks_step3.ml}{Candle reconstruction}.
+
+Four prepared results first supply an auxiliary inequality required by
+other proofs. Flyspeck's
+\fly{text_formalization/nonlinear/mk_all_ineq.hl}{original implications}
+then recover 541 inequalities from the prepared conjunction. Its
+\ev{proof/nl_conclusion.ml}{merge proofs} give the six groups defining
+$N$. No observation is needed in this reconstruction. At this point
+the process has $\vdash N$ and a history of 5,735 observations.
+
+\section{How can parallel searches prove exhaustive coverage?}\label{sec:graph}
+
+The combinatorial problem is to rule out a missing tame plane graph.
+For a list $A$ of face lists, write $G_A(g)$ for
+$\exists y\in A.\ \mathsf{iso\_fgraph}(\mathsf{fgraph}(g),y)$.
+With the generator parameter $p$ fixed, write $g\to_p h$ when
+$h$ is a child in Flyspeck's \code{next_plane} construction. The
+key predicate in the \port{tame-candle/REPORT.md}{Candle development} is
+\[
+ \Cov_A(g)\ \equiv\
+ \forall h.\ g\to_p^* h\ \land\ \mathsf{finalGraph}(h)\
+       \land\ \mathsf{tame}(h)\ \Longrightarrow\ G_A(h).
+\]
+It is monotone under enlarging $A$. It requires neither that every
+archive entry be tame nor that representatives be unique.
+
+\subsection{From one step to a subtree}
+
+The cases $p=0,1,2,3$ have largest face of size three through six.
+Larger seeds already contain a final face too large for tameness.
+The upstream monotonicity arguments justify pruning. For example,
+a final face persists in descendants and the number of vertices cannot
+decrease. A local bound that excludes every final tame descendant
+therefore establishes coverage vacuously. Some pruning steps depend
+on a table of canonical face subdivisions. We keep its property
+\pf{tame_tabcheck}{tabprop 18} as a premise and discharge it once
+by a separate program.
+
+At a final graph a proposed archive index and vertex map can come from
+an untrusted search. Under Flyspeck's own definitions we proved
+\[
+ \vdash\ \forall f_1\,f_2\,\phi.\quad
+ \mathsf{x\_isotest}(f_1,f_2,\phi)\Rightarrow
+ \mathsf{iso\_fgraph}(f_1,f_2).
+\]
+The \ev{results/kepler-theorem.txt}{lookup lemma} also proves membership
+in the archive. For a branching step, the ported \code{STEP7_INV}
+implies that if the step succeeds and all the resulting work is covered,
+the original node is covered. Our \ev{proof/tame_walk.ml}{recursive
+traversal} applies this implication first to the children, then to the
+remaining siblings. It returns a number carrying a cursor into the
+isomorphism hints. An incorrect cursor still has to pass the test.
+Returning a number lets the interpreter reclaim temporary pairs.
+
+\subsection{Checking cuts chosen outside the logic}
+
+A C enumerator gives the \ev{scripts/tame_plan.py}{planner} a stream
+of child counts. The planner proposes paths, groups of adjacent subtrees,
+local archives and hints. Trusting its count at even one node could
+lose a child. We use a suffix convention that makes an underestimated
+count harmless. Let $C(i,n)$ mean coverage of a group starting at
+index $i$ in the actual list of children, with positive width $n$.
+Define $C(i,0)$ to mean coverage of \emph{all} children from $i$ on.
+The \pf{tame_join}{NC_PART_JOIN} rule is
+\[
+ \frac{n\ne 0 \qquad C(i,n)\qquad C(i+n,0)}{C(i,0)} .
+\]
+It follows from splitting a list into its first $n$ elements and
+the suffix after dropping $n$. The final job always takes a suffix.
+For example, given six children but a prediction of four, a split at
+two leaves children two through five to be checked by the suffix job.
+A predicted end is never a proof of end of list.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.38cm,y=1cm]
+\foreach \i in {0,...,5}{
+  \node[box,minimum width=1.14cm,minimum height=.56cm] (c\i) at (\i,0) {$g_{\i}$};
+}
+\draw[draw=ink,line width=.9pt] (-.42,.48) --(-.42,.63)-- (3.42,.63)--(3.42,.48);
+\node[note,above] at (1.5,.65) {Planner predicted four children};
+\draw[draw=sea,line width=.9pt] (-.42,-.45)--(-.42,-.6)--(1.42,-.6)--(1.42,-.45);
+\draw[draw=sea,line width=.9pt] (1.58,-.45)--(1.58,-.6)--(5.42,-.6)--(5.42,-.45);
+\node[note,below] at (.5,-.63) {Prove $C(0,2)$};
+\node[note,below] at (3.5,-.63) {Prove $C(2,0)$ on the actual suffix};
+\end{tikzpicture}
+\caption{An illustrative split. The proof of $C(0,0)$ includes both
+unpredicted children. A wrong prediction can make the last job too
+expensive, in which case there is no coverage theorem.}\label{fig:split}
+\end{figure}
+
+Each job computes its starting state from the seed and the proposed path.
+A separate one-step check at each split uses an empty archive. This
+prevents an unaccounted isomorphism claim there. We prove that each local
+archive is included in the common archive, use monotonicity, combine
+the groups from right to left (\cref{fig:split}) and lift coverage back
+to the parent. The \ev{proof/tame_rejoin.ml}{join} uses only theorems
+returned to the parent process. A missing branch cannot be supplied by
+a job identifier or by a successful process exit.
+
+\subsection{What if reconstructing a path exhausts the arena?}
+
+For the larger cases the \ev{proof/tame_forest.ml}{traversal} releases
+storage between siblings. Even reaching the root of a job can be costly.
+A deep path retains intermediate lists while reconstructing the desired
+stack. A second strategy accepts a proposed sequence of intermediate
+stacks. It checks the initial stack against the seed, recomputes each
+edge and compares the entire result with the next proposed stack. The
+comparison returns a number, so its temporary pairs can be discarded
+before the next edge. An induction on the path
+(\pf{tame_path}{NC_REACH_CORRECT}) recovers the original starting stack.
+A \ev{TAME.md}{negative test} with a false intermediate stack failed
+without changing the history.
+
+\begin{table}[tb]
+\caption{\ev{results/kepler-session.json}{Graph checks in the Kepler
+session}. The job count includes each successful proof once. Each refusal was
+retried successfully. Elapsed seconds include building jobs and joining
+the case. The last column sums overlapping successful call times.}
+\label{tab:graph}
+\centering\tabsetup
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Largest face & Jobs & Refusals & Elapsed (s) & Sum of calls (s)\\
+\midrule\graphrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the joint session, 92 hexagon jobs needed the second method
+(\cref{tab:graph}). Every refusal yielded no theorem. We used up to
+68 concurrent monitors. The table check took a further 10.95\,s
+and one observation, bringing the graph total to 15,990. The timers
+exclude preparation of the archive indices, library loading and the
+last combination of the four cases. The calls overlap and compete
+for resources. The last column measures neither CPU time nor a
+sequential baseline.
+
+\section{Why leave the linear programs in ordinary HOL?}\label{sec:lp}
+
+Linear programming looks like another good candidate for reflection.
+A solver can supply weights for a contradiction. From inequalities
+$a_i\cdot x\le b_i$ and nonnegative weights $\lambda_i$, it is enough
+in the simplest case to check
+\[
+  \sum_i\lambda_i a_i=0,\qquad \sum_i\lambda_i b_i<0 .
+\]
+This account leaves out much of Flyspeck's work. Its
+\fly{formal_lp/hypermap/main/prove_flyspeck_lp.hl}{verifier}
+starts from a hypermap and a tree of case splits. It derives rows
+in the context of a particular branch, proves the contradictions and
+establishes that the splits cover the possibilities. A fast dot product
+would still require a proof connecting its input to these row theorems.
+
+We kept this verifier and changed how it constructs proofs.
+The \ev{results/lp.tsv}{input inventory} contains \weights{} weights
+in 43,078 leaves. Many coefficient products recur. A
+\ev{proof/kepler_products.ml}{cache} of $2^{20}$ slots retains closed
+multiplication theorems. A hit requires equality with the full
+left-hand term, including types and the operator. A collision can evict
+a useful proof. On a miss we use the original conversion. The joint
+run recorded 102,225,682 hits and 10,430,736 misses. There can be
+many products per weight.
+
+Adding a sequence of sparse rows with a left fold can repeatedly traverse
+a long partial sum. We sort each group by leading variable, pair neighbours,
+and repeat until one theorem remains. Flyspeck's existing \code{add_step'}
+proves each addition. On two \ev{results/kepler-lp-trial.txt}{trial files}
+we checked agreement of conclusions and hypotheses across six passes
+in the order A, B, C, C, B, A. Here A used the original arithmetic,
+B added the cache and C also used pairing. On \code{hard_10.dat} the
+mean verifier times were 34.49, 31.43 and 25.13 seconds respectively.
+Pairing had the larger effect on both trial files.
+
+\begin{table}[tb]
+\caption{Wall seconds summed across the 39 linear programming files.
+The verifier derives the rows and then does the remaining terminal work,
+including the sums. File time includes the verifier. Run names link to
+the transcripts.}
+\label{tab:lp}
+\centering\tabsetup
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Run & Rows & Sums & Terminal work & Verifier & Files\\
+\midrule\lprows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Cref{tab:lp} compares the joint session, a second process using the
+same optimisations, and a fresh control with original arithmetic.
+All use the same direct graph term constructor. File time includes
+reading the certificates and garbage collection, and excludes archive
+construction, inequality initialisation and final theorem assembly.
+The first three files in the joint process had been completed before
+the call that verified the rest. The runs shared the Xeon with other
+work and load varied. The file totals are observations under these
+conditions. Even eliminating the entire timed summation in the joint
+run would save under two hours. That left little incentive to bring
+another numerical language into the first combined proof.
+
+The \ev{proof/kepler_lp.ml}{driver} checks that the 39 files cover all
+19,715 archive identifiers exactly once. The logical result comes
+from Flyspeck's proof of the list predicate \code{ALL}. It supplies
+$\vdash\mathtt{linear\_programming\_results}$, a closed proposition
+whose internal implications still have geometric antecedents.
+The native switch was off throughout this stage. In the joint session
+the observation count remained 5,735, and in the control it remained
+zero.
+
+\section{How does one process reach the packing bound?}\label{sec:join}
+
+\subsection{One kernel and one set of definitions}
+
+We initially checked the nonlinear records in forked processes.
+This was useful for testing coverage, but each child had a private
+theorem store. For the joint proof, one parent prepares all applications
+and combines the returned theorems. The \ev{proof/vm_parallel.ml}{workers}
+are OCaml threads in that same process. Only the calls to \run{} are
+delegated. OCaml 4.14 releases its runtime lock while waiting for I/O,
+so external monitors can run in parallel. Each response belongs to its
+own request. The main thread restores logical order and checks the
+change in the audit count. No operation converts a worker log into
+a theorem.
+
+After obtaining $N$ we continued the same session through Flyspeck's
+linear programs and geometry and then ran the graph cases. Combining
+libraries required more than concatenating their load lists. The
+\ev{scripts/kepler.py}{source adapter} and
+\ev{KEPLER.md}{change inventory} distinguish three kinds of work.
+
+\begin{itemize}
+\item Some parser settings had to be local. For example, the x86
+library's \code{top} interfered with a local variable in the analysis
+library, and the temporal predicate \code{eventually} and the one
+for convergence of nets needed distinct names. Some tactic scripts
+also needed repairs for the selected HOL Light revision.
+\item Both the nonlinear development and the linear program library
+defined \code{list_sum}. One used \code{ITLIST}, the other \code{foldr}.
+We used list induction to prove the second defining equation for
+the existing constant. The same issue arose with graph library functions.
+We derived equations for \code{sumn}, \code{flatten} and \code{cat}
+and used the existing indexing and mapping lemmas.
+\item An earlier \ev{results/tame-theorem.txt}{standalone classification}
+used the Candle port's copies of the graph definitions. The joint
+run \ev{proof/kepler_graph.ml}{loaded the actual Flyspeck modules}
+and replayed the enumeration and isomorphism proofs using their
+constants. Proving statements about lookalike definitions would leave
+the desired implication open.
+\end{itemize}
+
+The most important identification was the archive. Proving that every
+listed graph meets the structural requirements of the linear program
+verifier says nothing about whether a tame graph is missing. Conversely,
+exhaustiveness of a list says little about a calculation on a different
+list. We needed both facts about the same object. The graph proof
+concatenates its four local archives. Flyspeck's linear program
+development uses a different numeral syntax for the vertices.
+We \ev{proof/kepler_archive.ml}{prove each distinct numeral equality}
+and lift these equalities through the nested list constructors by
+congruence, preserving order. This gives
+\[
+ \vdash\ \mathtt{tame\_archive\_lists}=\mathtt{nc\_flyspeck\_archive}.
+\]
+Rewriting membership in the set of a list to list membership now
+converts the classification to precisely $G$.
+
+\subsection{The closing inferences}
+
+Flyspeck's \fly{text_formalization/general/the_kepler_conjecture.hl}{last
+proof} already uses the linear programming theorem to eliminate that
+premise. We check the resulting implication against the expected
+term. The \ev{proof/kepler_final.ml}{last steps} are short enough to
+give here, with shorter ML variable names.
+\begin{lstlisting}[columns=fullflexible,keepspaces=true,basicstyle=\ttfamily\small,xleftmargin=1em]
+let kepler = MP main (CONJ graphs nonlinear);;
+let bound = EQ_MP The_main_statement.the_kepler_conjecture_def kepler;;
+\end{lstlisting}
+We also compare the expanded result up to alpha-equivalence with a
+separately written \ev{proof/kepler_import.ml}{formula}. The
+\ev{proof/kepler_close.ml}{closing script} checks for empty hypotheses
+and no free term variables on the three component theorems, the named
+theorem and its expansion. The loaded
+\fly{text_formalization/general/the_main_statement.hl}{definition of $K$}
+is Flyspeck's original one.
+
+\begin{theorem}[Kepler, in HOL Light extended with \run]\label{th:kepler}
+For every packing $V\subseteq\mathbb R^3$ of centres of unit balls,
+there is a real constant $c$ such that for every real $r\ge1$,
+\[
+   \left|V\cap\mathsf{ball}(0,r)\right|
+     \ \le\ \frac{\pi r^3}{\sqrt{18}}+c r^2 .
+\]
+\end{theorem}
+
+The centre separation is at least two. The constant may depend on the
+packing, but the same constant works for every radius. Dividing by $r^3$
+makes the boundary term tend to zero. This quantifier order matters
+when identifying the theorem. The equality check of its expansion is
+relative to the loaded meanings of \code{packing}, \code{ball} and the
+other constants.
+
+\subsection{What does the audit establish?}
+
+The kernel keeps the program theorem and exact input and output bytes
+of every successful observation. Retaining full numeral trees for the
+whole history would cost roughly one constructor per significant bit.
+The \ev{proof/kepler_audit.ml}{exporter} checks that every logged theorem
+is the expected instance of the same closed interpreter contract, with
+the correct input lengths, empty output and status checking enabled.
+It requires the nonlinear history to be the original prefix of the
+complete history. The kernel stores the log newest first, so this is a
+check of the identity of a list tail.
+
+\begin{table}[tb]
+\caption{The \ev{results/kepler-audit.json}{session audit}. The third column
+counts distinct pairs of input buffers. Graph programs include their local
+data in the program itself. Every call had an empty output buffer.}
+\label{tab:audit}
+\centering\tabsetup
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Phase & Successes & Distinct & Program bytes & Token bytes\\
+\midrule\auditrows
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For each group in \cref{tab:audit} we hash the two lengths and buffers
+per call, sort the fixed-length digests and hash their concatenation.
+This ignores scheduling order and preserves repetitions. The log is
+process-wide. It gives no minimal dependency set for \cref{th:kepler}.
+The standard \code{check_axioms()} test passed with infinity, choice
+and extensionality. This checks only the axiom list. The use of \run{}
+is visible separately in the audit.
+
+The successful proof was incremental. We kept the process alive,
+repaired failed scripts and continued with the theorem values already
+obtained. Repeating the closing steps reproduced the same audit byte
+for byte. A \ev{results/kepler-replay.txt}{second fresh process} on
+the same host used 24 nonlinear workers. It reproduced $N$ and the
+\ev{results/kepler-replay-audit.json}{same multiset of nonlinear inputs},
+verified the linear programs, loaded the geometry and graph setup and
+reached $\vdash G\Rightarrow K$. It stopped before the graph computations.
+A separate \ev{results/kepler-reduction.txt}{fresh reduction test}
+with no observations left all four graph cases and both arithmetic
+premises explicit. Neither test is a complete unattended replay.
+Development pauses and proof repairs make the lifetime of the first
+process unsuitable as a timing for the whole proof.
+
+\section{How does this compare with other ways to compute?}\label{sec:related}
+
+\paragraph*{Verified evaluation.}
+Candle is a CakeML implementation of HOL Light with a machine-checked
+soundness argument~\cite{candle}. Abrahamsson and Myreen verified a
+kernel operation for fast evaluation by proving that its conclusions
+follow by the inference rules of HOL~\cite{compute}. The extended
+account also describes adoption in HOL4~\cite{holitp}. This is the closest
+point of comparison. The Candle evaluator is part of the verified prover.
+Our extension can instead use any program satisfying a specific machine
+contract, including the specialised loop of \cref{sec:cost}. We verify
+each such program and trust the observation step. These approaches
+assign different obligations to the prover implementation, even when
+the functional checker equations agree.
+
+\paragraph*{Native evaluation.}
+Boespflug, D\'en\`es and Gr\'egoire use compilation to accelerate reduction
+in Coq~\cite{native}. Lean's \code{decide +native} uses its compiler and
+records an axiom for the result~\cite{lean}. In our setting the machine
+proof fixes the exact interpreter bytes and each translation comes with
+a proof relating the bytecode to the proposition. This removes the
+application compiler from the trusted path. The observation rule itself
+is a kernel extension, and the compiler used to build the trusted monitor
+still matters. A user inspecting only the list of axioms could miss this
+difference.
+
+\paragraph*{Flyspeck.}
+The original proof~\cite{fly,source} supplies the geometry, linear programs,
+statement and reconstruction infrastructure. The Isabelle developments
+of Bauer and Nipkow~\cite{afp,tame} give the historical classification.
+Flyspeck in Candle~\cite{port} supplies the reflected numerical algorithms
+and certificates, the monotonicity and pruning proofs, and the graph step
+invariant. Our work ports these arguments, changes how their computations
+are justified, and proves the connections needed by the running HOL Light
+development. That distinction matters for comparisons of cost. The
+upstream per-record timings, the parallel conjunction of \cref{sec:nl}
+and the whole proof of $K$ cover different work. We have no matched
+end-to-end comparison of two Kepler proofs.
+
+\paragraph*{Limits and next steps.}
+There is no completeness guarantee for this execution strategy. The
+\ev{src/vm.S}{interpreter} has bounded arithmetic, stack, arena and
+instruction fuel, and the monitor has an independent timeout. A
+well-founded computation can fail any of these tests. The graph retries
+show one way of exchanging input size for storage. A useful next test
+would be to check the same program numerals with a second evaluator.
+To replace the trusted observations altogether one would need a source
+of proofs of $\acc(P)$, for example by verified evaluation of the
+abstract machine. The implication on the right of \cref{fig:rule}
+would remain usable. A digest of a successful run cannot serve this
+purpose.
+
+\section{Verification and availability}\label{sec:replay}
+
+The \href{\repo/tree/\revision}{evidence revision \texttt{\pin}}
+includes the theorem scripts, monitor, raw timing tables, selected
+transcripts and compressed event logs. The \ev{scripts/setup.sh}{setup}
+and \ev{scripts/fly.sh}{source scripts} pin HOL Light, s2n-bignum,
+Flyspeck and the Candle port. With Git and Python 3.11 or later, the
+following commands check the graph events against the job inventories
+and reconstruct the linear programming totals.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true]
+git clone https://github.com/JUrban/hl-native-reflection.git
+cd hl-native-reflection
+git checkout --detach a8c9a11830eb25464c40df550053aa70f3d0e90e
+python3 scripts/kepler_session.py results/kepler-events.log.gz \
+  | diff -u results/kepler-session.json -
+python3 scripts/kepler_lp.py results/kepler-lp.txt
+\end{lstlisting}
+The paper directory on the main branch also provides \code{make -C paper check}
+to regenerate its tables and check consistency with the stored evidence.
+These operations inspect records of a run. Reconstructing the theorems
+requires HOL Light.
+
+Use a trusted Linux x86-64 host with 4\,KiB pages, the integer features
+listed in the monitor, permission to trace a child, and the
+\ev{README.md}{documented build dependencies}. We used OCaml 4.14.1.
+From the evidence checkout, a short route to the main machine proof
+and the primitive's tests is
+\begin{lstlisting}[basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true]
+make setup
+make prove verify-pin check test-altered
+make candle
+make vm-proof
+\end{lstlisting}
+The first proof target and the VM proof run in stock HOL Light.
+The tests include a refused substitution of a weaker contract with
+the same name. The combined driver is intended to replay all stages
+in a fresh process. Allow many hours and substantial memory and disk
+space. The parallelism below is a configurable example.
+\begin{lstlisting}[basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true]
+make kepler WORKERS=24
+grep -E "^NC_(CLOSED|FINAL_OK|KEPLER_OK)" build/join-kepler.log
+diff -u results/kepler-audit.json build/kepler/audit.json
+\end{lstlisting}
+The joint session ended with \code{NC_FINAL_OK 3 21725} and
+\code{NC_KEPLER_OK 3 5735 15990}. Different successful retries can
+change the audit digest. The raw input audit is produced locally.
+As of the evidence revision, a clean unattended run through all four
+graph computations and the final inference remains to be demonstrated.
+
+\paragraph*{Acknowledgements and development.}
+We thank the Flyspeck, HOL Light, s2n-bignum, CakeML and Candle
+contributors. Josef Urban directed the project. Claude helped draft
+the \ev{native-compute-worker-note.md}{initial proposal} and reviewed
+progress. The AI coding agent Astra implemented the extension, developed
+and adapted the proof scripts, ran the experiments and drafted this
+paper, including the figures and the scripts that produce the tables.
+
+\bibliography{paper}
+\end{document}

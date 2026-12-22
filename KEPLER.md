@@ -1,5 +1,9 @@
 # How did one HOL Light session prove Kepler's conjecture?
 
+The [paper](paper/paper.pdf) explains the rule and the proof. Sections 5–8
+trace the nonlinear, graph and linear programming results through the final
+inference. See [the accompanying scripts](paper/) to check the tables.
+
 On 22 December 2026 the extended kernel returned
 [`|- the_kepler_conjecture`](results/kepler-theorem.txt). The same
 process unfolded Flyspeck's definition and proved

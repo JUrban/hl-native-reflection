@@ -230,3 +230,7 @@ kepler: corpus tame-sources vm-test fleet-overlay
 STOP ?= hypermap
 kepler-probe: nl-sources fleet-overlay
 	scripts/kepler-probe.sh "$(STOP)"
+
+.PHONY: paper
+paper:
+	$(MAKE) -C paper pdf

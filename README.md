@@ -6,6 +6,10 @@ with no hypotheses. The proof combines Flyspeck's geometry, nonlinear
 inequalities, linear programs and tame graph classification in one session.
 See [the proof, assumptions and replay instructions](KEPLER.md).
 
+**Paper** · [Native Reflection in HOL Light and a Single-Session Proof of the Kepler Conjecture](paper/paper.pdf)
+([source and reproducible tables](paper/)). The draft follows one native
+inference from the x86 contract to its use in Flyspeck.
+
 How can a proof use a large computation without replaying every arithmetic
 step? A HOL Light theorem specifies an x86 program for **all** its inputs.
 The experimental `X86_RUN` inference uses that theorem and one observed
