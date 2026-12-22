@@ -1,9 +1,9 @@
 # How close is a single HOL Light proof of Kepler?
 
-We have proved the nonlinear premise in a focused extended HOL Light
-session. The remaining work is to check the main development with the LP
-verifier, connect the graph predicates, and combine the actual theorems
-in one session. We have **not** proved `|- the_kepler_conjecture`.
+The session that proved the nonlinear premise is replaying the main
+development. A separate stock test now proves the four-case reduction
+using definitions extracted from Flyspeck. We have **not** proved
+`|- the_kepler_conjecture`.
 
 ## What does Flyspeck require?
 
@@ -25,9 +25,9 @@ we know where the verifier spends its time. The shorter
 
 | Piece | Evidence | What remains |
 | --- | --- | --- |
-| Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Load the same declarations and prove the premise in the joint theory |
+| Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Use the theorem directly in the final inference |
 | Archive | [Stock HOL equality](TAME.md#does-the-lp-verifier-use-the-same-graph-list) for both constructions of the 19,715 entries | Apply the conversion to the full build's archive definition |
-| Graphs | [All four cases](TAME.md), using 15,990 observations in a separate session | Prove classification for Flyspeck's actual predicates |
+| Graphs | [All four cases](TAME.md) for the port's definitions, plus a separate [interface test](#what-still-needs-a-graph-proof) against Flyspeck's equations | Run the enumeration again under the actual declarations in the joint session |
 | LP and main implication | Upstream source, [input survey](LP.md) | Run and check the resulting theorems here |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
@@ -83,14 +83,27 @@ scripts/checkpoint.py --from kepler-merge --save kepler-hypermap proof/kepler_ne
 ## What still needs a graph proof?
 
 The graph session used the [Candle port's definitions](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/proof/defs.ml).
-For a joint run, load the Flyspeck declarations first. Supply the
-enumeration proofs with the equations they use, proved from those
-declarations. In particular check `Seq.map_MAP`, `Tame_list.filter_FILTER`,
-`Tame_defs2.C_EL`, and the recursion equations for `sumn`. Also compare
-the definitions of rotations and `iso_fgraph` used in the isomorphism
-test. A matching name alone cannot identify two predicates.
+The
+[interface](proof/kepler_defs.ml) instead opens Flyspeck's three
+modules. It derives the recursion equations for `sumn` and `flatten`
+from `Seq.foldr`, proves `cat = APPEND`, and uses the original
+`C_EL`, `not_equal` and `map_MAP` equations to put three definitions
+in the form expected by the enumeration proofs. The rotations and
+`iso_fgraph` also come from Flyspeck. The isomorphism test still has
+to prove its soundness with these definitions.
 
-Then repeat the four-case proof with the resulting interface and use
-the archive equality and `IN_SET_OF_LIST` to obtain the membership
-statement. No saved digest, output log or theorem from another HOL
-process can supply either premise.
+`make kepler-graph-bridge` passed in a fresh stock HOL Light process.
+This [focused test](scripts/kepler_defs.py) extracts the relevant
+definitions from the pinned files, replaces the guarded
+`new_definition'` with HOL Light's `new_definition`, and proves
+`map = MAP` directly. It runs the enumeration lemmas through
+[the four-case implication](proof/tame_all.ml) and checks the final
+statement after rewriting the combined archive to the literal
+19,715-graph list. The conclusion still has **four antecedents**.
+This test makes no native observations.
+
+In the full run we must load the actual modules in their usual order,
+verify the four cases there, then use the archive equality and
+`IN_SET_OF_LIST` to obtain Flyspeck's membership statement.
+No saved digest, output log or theorem from another HOL process
+can supply either premise.

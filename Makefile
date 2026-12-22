@@ -172,6 +172,11 @@ tame-archive: fly
 tame-identify: tame-archive tame-sources
 	scripts/tame-identify.sh
 
+.PHONY: kepler-graph-bridge
+kepler-graph-bridge: tame-archive tame-sources
+	python3 scripts/kepler_defs.py
+	scripts/tame-identify.sh flyspeck
+
 .PHONY: nl-profile
 PROFILE ?= profile
 PERF ?=

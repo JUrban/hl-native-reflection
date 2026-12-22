@@ -7,12 +7,22 @@ for p in 0 1 2 3; do
 done
 cat build/tame/p{0,1,2,3}.archive | cmp - build/tame/complete.archive
 log=build/tame/identify.log
-NC_STOCK=1 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<'HOL'
+loader='needs "../../proof/tame_all.ml";;
+needs "../../proof/tame_original.ml";;'
+if [[ ${1:-} == flyspeck ]]; then
+    log=build/tame/identify-flyspeck.log
+    loader='needs "../kepler/graph-setup.ml";;
+needs "../../proof/kepler_graph.ml";;'
+fi
+{
+cat <<'HOL'
+use_file_raise_failure := true;;
 needs "x86/proofs/base.ml";;
 needs "../../proof/contract.ml";;
 needs "../../proof/vm_template.ml";;
-needs "../../proof/tame_all.ml";;
-needs "../../proof/tame_original.ml";;
+HOL
+printf '%s\n' "$loader"
+cat <<'HOL'
 let nc_archives =
   let read p = nc_tg_archive (el p ["";"quad_archive";"pent_archive";"hex_archive"])
     ("../tame/p" ^ string_of_int p ^ ".archive") in
@@ -26,6 +36,7 @@ let goal = `!g. g IN PlaneGraphs /\ tame g
 if hyp NC_TARGET = [] && aconv (funpow 4 rand (concl NC_TARGET)) goal
 then (check_axioms(); print_endline "NC_ARCHIVE_OK");;
 HOL
+} | NC_STOCK=1 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
    ! grep -axE '(# *)?NC_ARCHIVE_OK' "$log"; then
     tail -25 "$log"
