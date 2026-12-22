@@ -62,3 +62,21 @@ A first integration test would be the 17 leaves of `hard_2.dat`, then
 separately before choosing a machine representation. This repository
 currently supplies the survey and interface theorem. Row reification,
 native execution and the Flyspeck LP proofs remain future work.
+
+## How will we time the first full replay?
+
+The [joint driver](proof/kepler_lp.ml) runs Flyspeck's own
+`Verify_all.verify_file` for every file. It starts with `hard_2.dat`,
+`hard_10.dat` and `easy_1.dat`. It keeps each result in the current
+HOL session, checks the complete set of 19,715 identifiers without
+duplicates and passes the results to Flyspeck's proof of `ALL` over the
+actual archive. No result file is imported.
+
+The [source adapter](scripts/kepler.py) adds two timers. Each
+`NC_LP_FILE` line reports the file, number of roots, number of leaves,
+seconds obtaining row theorems with `get_ineqs`, seconds in the rest of
+`prove_flyspeck_lp_step1`, verifier wall seconds, and elapsed seconds
+including reading the input and compacting the heap. The second timing
+includes the arithmetic, sorting and construction of the contradiction.
+It gives an upper bound on what replacing that arithmetic could save.
+These are planned measurements until the joint session reaches the LPs.

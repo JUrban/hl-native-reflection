@@ -19,6 +19,7 @@ case "$stop" in
                           mk_const("the_kepler_conjecture",[])));;' ;;
     *) echo 'Use STOP=hypermap, before-lp, lp or implication.' >&2; exit 2 ;;
 esac
+if [[ $stop != hypermap ]]; then scripts/tame-archive.sh; fi
 export NC_KEPLER_STOP=$file
 log=build/kepler-$stop.log
 OCAMLRUNPARAM=l=256M NC_FLEET=1 NC_STOCK=0 NC_BOOTSTRAP=0 scripts/hol.sh >"$log" 2>&1 <<HOL

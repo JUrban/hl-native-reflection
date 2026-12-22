@@ -6,7 +6,9 @@ needs "../../proof/nl_merge.ml";;
 (* Direct and nested requests for adapted files use the same source. *)
 needs "../kepler/ports.ml";;
 let nc_fly_load name =
-  let path = "../kepler/" ^ name in
+  let local = if String.starts_with ~prefix:"../" name
+              then String.sub name 3 (String.length name - 3) else name in
+  let path = "../kepler/" ^ local in
   if not (needb path) then failwith ("kepler: " ^ name);
   State_manager.neutralize_state ();;
 let flyspeck_needs s =

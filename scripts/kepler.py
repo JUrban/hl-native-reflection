@@ -12,14 +12,15 @@ ports = []
 
 
 def read(name):
+    rel = name[3:] if name.startswith("../") else "text_formalization/" + name
     return sp.check_output(
-        ["git", "show", f"{pin}:text_formalization/{name}"], cwd=src
+        ["git", "show", f"{pin}:{rel}"], cwd=src
     ).decode("latin-1").replace("\r\n", "\n")
 
 
 def write(name, text):
     ports.append(name)
-    p = out / name
+    p = out / name.removeprefix("../")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(text.encode("latin-1"))
 
@@ -45,6 +46,61 @@ s = s[:i] + s[i:a].replace("prove_by_refinement", "prove") + r"""
     ASM_CASES_TAC `(ll:A->A->bool) x v` THENL
      [EXISTS_TAC `x:A`; EXISTS_TAC `v:A`] THEN ASM_MESON_TAC[]])""" + s[b:]
 write(name, s)
+
+# The final equality can be oriented in either direction by EQ_SYM_EQ.
+name = "local/local_lemmas.hl"
+s = read(name)
+i = s.index("let LOOP_SET_DETER_FIRTS_ELMS")
+a = s.index("ASM_SIMP_TAC[GSYM SUBSET_CARD_EQ]", i)
+assert a < s.index(";;", i)
+s = s[:a] + s[a:].replace("ASM_SIMP_TAC[GSYM SUBSET_CARD_EQ]",
+                          "ASM_MESON_TAC[CARD_SUBSET_EQ]", 1)
+# ASM_SIMP_TAC now solves the azimuth goal. The next two tactics
+# would be applied to the other conjunct.
+i = s.index("let KCHMAMG")
+a = s.index("UNDISCH_TAC `!x n.\n", i)
+b = s.index("SUBGOAL_THEN` &0 < sin", a)
+assert s[a:b].endswith("MESON_TAC[];\n")
+s = s[:a] + s[b:]
+write(name, s)
+
+# Have ocamlc handle the 19,715-entry literal with a larger stack, as in
+# the standalone archive comparison. There are no proofs in this object.
+write("../formal_graph/archive/archive_all.ml",
+      '#directory "../tame";;\n#load "archive_data.cmo";;\n'
+      'module Archive_all = Archive_data.Archive_all;;\n')
+
+
+# Collect disjoint wall times for the two operations called at almost
+# every LP leaf. The total step includes get_ineqs, so subtract that at
+# reporting time. Do not change any intermediate theorem.
+name = "../formal_lp/hypermap/main/prove_flyspeck_lp.hl"
+s = read(name)
+i = s.index("let get_ineqs (hyp_list_tm")
+s = s[:i] + """
+let nc_row_s = ref 0. and nc_step_s = ref 0. and nc_leaves = ref 0;;
+let nc_lp_time r f =
+  let start = Unix.gettimeofday() in
+  let result = f() in
+  r := !r +. (Unix.gettimeofday() -. start);
+  result;;
+
+""" + s[i:]
+a = s.index("let precision_constant", s.index("let prove_flyspeck_lp_step1"))
+b = s.index(";;", a)
+s = (s[:a] + "incr nc_leaves; nc_lp_time nc_step_s (fun () ->\n  "
+     "let get_ineqs data flag prec name ids =\n"
+     "    nc_lp_time nc_row_s (fun () -> get_ineqs data flag prec name ids) in\n  "
+     + s[a:b] + ")" + s[b:])
+write(name, s)
+
+# Feed all checked results into the unchanged proof of ALL and its corollary.
+name = "tame/linear_programming_results.hl"
+s = read(name)
+call = "Verify_all.verify_all test_archive_ids (Some good_list_archive_table)"
+assert s.count(call) == 1
+write(name, 'needs "../../proof/kepler_lp.ml";;\n' +
+      s.replace(call, "nc_lp_verify ()"))
 
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"

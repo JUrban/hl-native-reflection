@@ -1,0 +1,43 @@
+(* The same verifier and the same final ALL proof as Flyspeck. Keep
+   successful files in this HOL process so a later failure can be debugged
+   without repeating them. No proof serialization or worker imports. *)
+
+let nc_lp_order =
+  let hard i = if i = 7 then "hard_7.tar.gz" else Printf.sprintf "hard_%d.dat" i in
+  let easy i = Printf.sprintf "easy_%d.dat" i in
+  map hard [2;10] @ [easy 1] @
+  map hard [8;4;3;14;12;13;6;11;9;15;1;5;7] @ map easy (2--24);;
+
+let nc_lp_file,nc_lp_verify =
+  let results = Hashtbl.create 40 in
+  let check file =
+    if not (List.mem file nc_lp_order) then failwith "unknown LP file";
+    if Good_list_archive.test_archive_ids <> [] ||
+       length Good_list_archive.archive_const_ids <> 19715
+    then failwith "partial archive";
+    try Hashtbl.find results file with Not_found ->
+    let dir = !Verify_all.cert_dir in
+    let path = Filename.concat dir file in
+    Verify_all.init_ineqs();
+    let open Flyspeck_lp in
+    nc_leaves := 0; nc_step_s := 0.; nc_row_s := 0.;
+    let start = Unix.gettimeofday() in
+    let out,wall = Verify_all.verify_file []
+      (Some Good_list_archive.good_list_archive_table) path
+      (length nc_lp_order - Hashtbl.length results) in
+    let stop = Unix.gettimeofday() in
+    check_axioms();
+    Printf.printf "NC_LP_FILE %s %d %d %.6f %.6f %.6f %.6f\n%!"
+      file (length out) !nc_leaves !nc_row_s (!nc_step_s -. !nc_row_s)
+      wall (stop -. start);
+    Hashtbl.add results file (out,wall);
+    out,wall in
+  let verify () =
+    let results = List.map check nc_lp_order in
+    let ids = List.map fst (List.flatten (List.map fst results)) in
+    if length ids <> 19715 ||
+       List.sort compare ids <> List.sort compare Good_list_archive.archive_const_ids ||
+       length (setify ids) <> length ids
+    then failwith "LP certificate identifiers";
+    results in
+  (fun name -> ignore(check name)),verify;;
