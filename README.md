@@ -11,24 +11,25 @@ Only the extended kernel can import an observation. See the [design](PLAN.md),
 is independent of [verified-holtrace](https://github.com/JUrban/verified-holtrace).
 There is no new trace rule in this phase.
 
-The [subdivision example](RESULTS.md#a2--how-expensive-is-subdivision)
-uses a proved 72-byte loop to bound a polynomial over a real interval.
-[The Flyspeck port](FLYSPECK.md) now uses a proved 987-byte interpreter.
-All **23,242 nonlinear records** passed as individual HOL theorems
-in development and in a [fresh 28-worker replay](FLYSPECK.md#did-every-record-pass-in-a-fresh-run)
-taking 3 h 39 min. Of these, 51 use only the source verifier. The [full
-accounting](FLYSPECK.md#how-many-records-passed) separates the routes and
-compares per-record times with Candle. A separate [batching experiment](RESULTS.md#can-one-observation-check-eight-small-records)
-proves a conjunction of eight inequalities with one observation.
-[One HOL session](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
-has combined all 1,234 small V4 records and all 60 special cases into
-a single closed theorem.
-The same interpreter helped prove [one classification theorem for
-all four tame graph cases](TAME.md). Every tame plane graph, using the
-Candle port's predicates, has an isomorphic representative in Flyspeck's
-19,715-graph archive.
-The [linear program survey](LP.md) includes a first stock HOL theorem
-about infeasibility certificates.
+## What has been proved?
+
+* **One theorem for all 23,242 nonlinear records.** A single extended
+  HOL Light process proved the [conjunction of the Flyspeck cases](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
+  using 5,735 observations of a proved 987-byte interpreter. We checked
+  every conjunct against the [individual replays](FLYSPECK.md#did-every-record-pass-in-a-fresh-run).
+  The result has no hypotheses or free variables.
+* **One classification for all four tame graph cases.** Using the
+  Candle port's predicates, [every tame plane graph](TAME.md) has an
+  isomorphic representative in Flyspeck's 19,715-graph archive.
+  The same interpreter supplied 15,990 observations in one session.
+* **A small example to start with.** The [subdivision proof](RESULTS.md#a2--how-expensive-is-subdivision)
+  uses a 72-byte loop to bound a polynomial over a real interval.
+  You can compare the same calculation with stock HOL Light and Candle.
+
+These results cover parts of Flyspeck. The [linear program survey](LP.md)
+includes a stock HOL lemma for infeasibility certificates. Checking those
+certificates and connecting all the results to the full Kepler proof
+remain open.
 
 ## How can I try it?
 
@@ -62,6 +63,7 @@ make nl-routes         # compare source implications across all V4 families
 make nl-series         # check eight cells with a shared expression program
 make nl-many           # paired tests of eight records per call
 make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
+make nl-join GROUP=all METHOD=series WORKERS=12 # one theorem for all 23,242
 make tame-bench        # both C controls for triangles
 make tame-identify     # compare the four lists with the full Flyspeck archive
 make tame-stock        # the two program implications for the triangle case
@@ -72,6 +74,15 @@ make tame-parts CASE=all WORKERS=36 # all four cases in one session (hours)
 make lp-survey lp-proof  # count the LP inputs and prove the general lemma
 ```
 
+To check the stored record and graph inventories in a clone with just
+Python, run
+
+```sh
+python3 scripts/nl_inventory.py all results/nl-series-all.log.gz | diff -u results/nl-series-all.json -
+python3 scripts/tame_session.py | diff -u results/tame-session.json -
+```
+
+These compare reports. Only a HOL replay constructs the theorems.
 Logs and generated files stay in `build/`. The basic HOL replays take
 several minutes. The Flyspeck targets can take hours. The [nonlinear](FLYSPECK.md)
 and [graph](TAME.md) notes give the scope of each run.

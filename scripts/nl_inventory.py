@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare the final HOL theorem in order with the individual replay diagnostics."""
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -26,7 +27,8 @@ def check(group, log):
     rows = expected(group)
     pos, done = 0, False
     h = hashlib.sha256()
-    with log.open(errors="replace") as f:
+    opener = gzip.open if log.suffix == ".gz" else open
+    with opener(log,"rt",errors="replace") as f:
         for line in f:
             s = line.lstrip("# ").split()
             if not s or not s[0].startswith("NC_JOINED_"):

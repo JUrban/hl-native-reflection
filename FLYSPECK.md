@@ -324,7 +324,31 @@ diff -u <(cut -f1-4,6- results/nl-extras.tsv) <(cut -f1-4,6- results/nl-replay-e
 
 ## Can one session combine nonlinear theorems?
 
-There are two distinct ways to group the work.
+Yes. **All 23,242 source inequalities occur in one universally quantified
+theorem.** A fresh extended HOL Light session started with an empty audit.
+It used up to twelve monitors at a time. Every proof used in the join
+was built in that session. Run the following after setup and `make candle`.
+
+```sh
+make nl-join GROUP=all METHOD=series WORKERS=12
+```
+
+| Block | Cases | Successful observations | Elapsed seconds |
+| --- | ---: | ---: | ---: |
+| [Ordinary](results/nl-series-v4.json.gz) | 23,182 | 5,713 | 7,742.83 |
+| [Legacy, arc and sharp, then final join](results/nl-series-extras.tsv) | 60 | 22 | 508.52 |
+| Total | 23,242 | 5,735 | 8,251.35 |
+
+The two phases took **2 h 17 min 31 s** on the shared Xeon. This excludes
+loading the libraries, compiling the common ordinary program, the
+subsequent explicit quantification and the diagnostic split. From starting
+the prover through the initial join took about 4 h 18 min. The special
+cases include compiling the gradient program. The 51 legacy inequalities
+used the source verifier with the native switch off. The arc and sharp
+cases used eleven observations each. The 28-worker replay of individual
+proofs was a different experiment.
+
+The two ways to group the work are complementary.
 
 * [One interpreter call](proof/nl_many.ml) can check several certificates.
   The result implies a conjunction of source statements. In
@@ -416,13 +440,53 @@ mixed conjunction had six free real variables, `x1` through `x6`. The
 free variable over the entire conjunction. It checks that no hypotheses,
 free term variables or type variables remain, that the audit length is
 unchanged and that specialization with `SPEC_ALL` recovers the source
-conjunction. This step succeeded on both small conjunctions and the
-mixed result. It refused a test theorem with an added hypothesis.
+conjunction. This step succeeded on both small conjunctions, the mixed
+result, the ordinary conjunction and the full result. It refused a test
+theorem with an added hypothesis.
+
+The full theorem quantifies the six real variables `x1` through `x6`.
+One can specialize the theorem at any six real arguments and then
+extract any one of the recorded inequalities. Different inequalities
+may be used with different arguments. This statement concerns the
+specific cases produced by the source generator. Further HOL proofs
+would be needed to assemble the unsplit inequalities used elsewhere
+in Flyspeck.
 
 After the timed join, [a HOL routine](proof/nl_inventory.ml) splits
 the specialized conjunction with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)
 compares the printed theorem digests in order with the two individual
-replay tables. All 1,294 matched for the mixed theorem and all 1,234
-for the shared-program proof. This is a regression test tied to the
-printer. HOL checks the actual terms during the proof. Neither the
+replay tables. All 23,242 matched for the full theorem, all 1,294
+for the mixed theorem and all 1,234 for the small shared-program proof.
+This is a regression test tied to the printer. HOL checks the actual terms during the proof. Neither the
 digests nor the stored measurements are premises.
+
+### How can I check the record order?
+
+Run this with Python alone from a clone.
+
+```sh
+python3 scripts/nl_inventory.py all results/nl-series-all.log.gz | diff -u results/nl-series-all.json -
+```
+
+The [filtered log](results/nl-series-all.log.gz) records input order,
+completion of each group, the special cases and one printed digest
+per conjunct. It preserves the development session's order of checks.
+We first split the original conjunction, then quantified the ordinary
+and full theorems separately. Both checks saw the final audit of 5,735.
+We repeated the split after specializing the quantified result. All
+23,242 digests were identical in order. The [script](scripts/nl-join.sh)
+now quantifies the final result before splitting it. In HOL, `get_result ()` returns the theorem. The function
+prevents the interactive printer from displaying all 23,242 formulas
+on definition.
+
+The following also reproduce the group timings and exceptional table
+from the stored events after `make corpus` and `make vm-test`. Use Bash.
+
+```bash
+gzip -cd results/nl-series-all.log.gz >build/unified-events.log
+python3 scripts/nl_join.py v4
+python3 scripts/nl_extra.py
+python3 scripts/nl_join_report.py v4 build/unified-events.log | cmp <(gzip -cd results/nl-series-v4.json.gz) -
+python3 scripts/nl_aux_report.py build/unified-events.log --table build/audited-extras.tsv
+cmp results/nl-series-extras.tsv build/audited-extras.tsv
+```
