@@ -283,6 +283,21 @@ assert old in s[i:s.index(";;", i)]
 s = s[:i] + s[i:].replace(old, "  ASM_SIMP_TAC[dart_hypermap_of_list;IN_SET_OF_LIST];", 1)
 write(name, s)
 
+name = "tame/reduction4.hl"
+s = read(name)
+# The membership in the flattened list now simplifies directly.
+i = s.index("let next_el_core_last")
+old = """  ASM_SIMP_TAC[GSYM Seq.allP;Seq2.mem_flatten];
+  DISCH_THEN MATCH_MP_TAC;
+  BY(ASM_MESON_TAC[])"""
+assert old in s[i:s.index(";;", i)]
+s = s[:i] + s[i:].replace(old, "  BY(ASM_SIMP_TAC[GSYM Seq.allP;Seq2.mem_flatten])", 1)
+i = s.index("let next_el_core_imp_next_f")
+old = "    ASM_SIMP_TAC[GSYM Seq.allP;Seq2.mem_flatten];\n    DISCH_THEN MATCH_MP_TAC;\n    BY(ASM_MESON_TAC[]);"
+assert old in s[i:s.index(";;", i)]
+s = s[:i] + s[i:].replace(old, "    BY(ASM_SIMP_TAC[GSYM Seq.allP;Seq2.mem_flatten]);", 1)
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
