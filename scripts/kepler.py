@@ -93,6 +93,37 @@ s = (s[:a] + "incr nc_leaves; nc_lp_time nc_step_s (fun () ->\n  "
      "let get_ineqs data flag prec name ids =\n"
      "    nc_lp_time nc_row_s (fun () -> get_ineqs data flag prec name ids) in\n  "
      + s[a:b] + ")" + s[b:])
+# Try a balanced sum of sparse rows using exactly the same HOL
+# addition rule. A zero-length sum still needs the dummy theorem.
+helper = """
+let nc_balanced = ref false and nc_sum_s = ref 0.;;
+let nc_sum_rows left rows =
+  nc_lp_time nc_sum_s (fun () ->
+    if not !nc_balanced then
+      if left then List.fold_left add_step' dummy rows
+      else List.fold_right add_step' rows dummy
+    else
+      let first th =
+        try (rand o lhand o rand o lhand o concl) th
+        with Failure _ -> a_var_real in
+      let rec pair = function
+        | x::y::more -> add_step' x y :: pair more
+        | rest -> rest in
+      let rec combine = function
+        | [] -> dummy
+        | [x] -> x
+        | xs -> combine (pair xs) in
+      combine (if left then
+        List.sort (fun a b -> Stdlib.compare (first a) (first b)) rows
+        else rows));;
+
+"""
+i = s.index("let get_ineqs (hyp_list_tm")
+s = s[:i] + helper + s[i:]
+for old, new in [("List.fold_left add_step' dummy s1", "nc_sum_rows true s1"),
+                 ("List.fold_right add_step' ineqs2 dummy", "nc_sum_rows false ineqs2")]:
+    assert s.index(old) < s.index(";;", s.index("let prove_flyspeck_lp_step1"))
+    s = s.replace(old, new, 1)
 write(name, s)
 
 # Feed all checked results into the unchanged proof of ALL and its corollary.

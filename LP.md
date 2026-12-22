@@ -106,7 +106,21 @@ construction and the rest of the LP proof.
 | 100,000 | 94.98 | 100.32 | 7.34 |
 | 100,000,000 | 107.91 | 113.98 | 7.60 |
 
-The [full-file trial](proof/kepler_lp_trial.ml) runs the original, two
-cold-cache passes and the original again. It checks the resulting
-conclusions and hypotheses against the first pass. The main LP replay
-still has to check every certificate.
+Run `make kepler-probe STOP=lp-trial` to load the LP checker and run
+the [full-file trial](proof/kepler_lp_trial.ml) on `hard_2.dat` and
+`hard_10.dat`. This takes the long route through the geometry proofs.
+Each file gets six passes in the order A, B, C, C, B, A.
+
+* A uses the original multiplication conversion and order of addition.
+* B adds a fresh cache of 1,048,576 products.
+* C also sorts the rows within each group by leading variable and adds
+  neighbours in pairs, repeating until one theorem remains. Flyspeck's
+  `add_step'` proves each addition. Pairing may reduce the number of
+  times HOL has to traverse a long partial sum.
+
+The trial checks the resulting conclusions and hypotheses against the
+first pass. In `build/kepler-lp-trial.log` each `NC_LP_TRIAL` line gives
+file, cache bits (0 disables it), pairing flag, leaves, hits, misses,
+then seconds for row generation, the two sums, all terminal work
+excluding row generation (including the sums), and the complete verifier.
+The main LP replay still has to check every certificate.

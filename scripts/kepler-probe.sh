@@ -7,6 +7,15 @@ check=''
 case "$stop" in
     hypermap) file=hypermap/hypermap.hl ;;
     before-lp) file=../formal_lp/hypermap/verify_all.hl ;;
+    lp-trial)
+        file=../formal_lp/hypermap/verify_all.hl
+        check='needs "../../proof/kepler_lp_trial.ml";;
+               let () =
+                 nc_lp_trial 20 "hard_2.dat";
+                 nc_lp_trial 20 "hard_10.dat";
+                 if x86_log() <> [] || axioms() <> nc_initial_axioms
+                 then failwith "LP trial audit";
+                 print_endline "NC_FLY_RESULT_OK";;' ;;
     lp)
         file=tame/linear_programming_results.hl
         check='nc_check_fly_result Linear_programming_results.linear_programming_results_th
@@ -17,7 +26,7 @@ case "$stop" in
                   (mk_imp(mk_conj(mk_const("import_tame_classification",[]),
                                   mk_const("the_nonlinear_inequalities",[])),
                           mk_const("the_kepler_conjecture",[])));;' ;;
-    *) echo 'Use STOP=hypermap, before-lp, lp or implication.' >&2; exit 2 ;;
+    *) echo 'Use STOP=hypermap, before-lp, lp-trial, lp or implication.' >&2; exit 2 ;;
 esac
 if [[ $stop != hypermap ]]; then scripts/tame-archive.sh; fi
 export NC_KEPLER_STOP=$file
