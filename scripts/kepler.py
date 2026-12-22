@@ -194,6 +194,14 @@ s = s.replace(old, r"""let list_sum = prove
   LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[ITLIST;Seq.foldr]);;""")
 write(name, s)
 
+name = "tame/ssreflect/FNJLBXS-compiled.hl"
+s = read(name)
+# tendsto_real now has free variables. Quantify them for matching
+# in the generated ssreflect rewrites.
+assert s.count("[tendsto_real]") == 2
+s = s.replace("[tendsto_real]", "[GEN_ALL tendsto_real]")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
