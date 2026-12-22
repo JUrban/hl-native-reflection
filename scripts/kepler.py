@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Port proof scripts after nonlinear/merge_ineq.hl. Preserve the statements."""
 from pathlib import Path
+import re
 import subprocess as sp
 
 build = Path(__file__).resolve().parents[1] / "build"
@@ -101,6 +102,20 @@ call = "Verify_all.verify_all test_archive_ids (Some good_list_archive_table)"
 assert s.count(call) == 1
 write(name, 'needs "../../proof/kepler_lp.ml";;\n' +
       s.replace(call, "nc_lp_verify ()"))
+
+# The bootstrap's arithmetic 'order' is already a HOL constant. Rename
+# the local-fan operation uniformly in HOL quotations, leaving OCaml
+# names and both copies of the defining equation in sync.
+for unit in ("NKEZBFC", "localization", "MTUWLUN", "XWITCCN", "QKNVMLB"):
+    name = f"local/{unit}.hl"
+    s = read(name)
+    write(name, re.sub(r"`[^`]*`",
+                       lambda m: re.sub(r"\border\b", "nc_fan_order", m[0]), s))
+
+# Flyspeck's neutral parser state restores the x86 meaning. Both these
+# files use the analysis predicate from the port of metric.ml.
+for name in ("fan/CFYXFTY.hl", "local/WJSCPRO.hl"):
+    write(name, re.sub(r"\beventually\b", "nc_net_eventually", read(name)))
 
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
