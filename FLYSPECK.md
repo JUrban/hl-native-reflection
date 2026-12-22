@@ -241,7 +241,8 @@ All **23,242** records passed across the development sessions. The
 [summary](results/nl-summary.json) accounts for 23,204 native observations.
 These are successes contributing to the recorded results. Earlier probes,
 the nine-case regression run and unsuccessful attempts are excluded.
-There is no theorem joining all the inequalities in a single session.
+A [separate single-session proof](#can-one-session-combine-nonlinear-theorems)
+uses the same certificates.
 The inventory, logging and timing tools are separate from the HOL proofs.
 
 | Leaves per ordinary record | Records | Prepare in HOL (s) | Native inference and final MP (s) | Upstream Candle (s) |
@@ -363,6 +364,16 @@ this took 573.08 seconds with four threads and 258 calls. Most of the
 difference came from the [HOL proof stages](RESULTS.md#how-much-did-batching-save-on-the-smallest-records).
 The result file for this method is `build/join-series-small.json`.
 
+With up to twelve monitors the [complete ordinary run](results/nl-series-v4.json.gz)
+proved **one closed conjunction of 23,182 inequalities**. The parent
+used the variable-bounds proof 22,366 times, the shorter reconstruction
+816 times and the original fallback zero times. It checked the goals
+and hypotheses after each group and the full conclusion at the end.
+The 5,713 successful observations consumed 34,760,556 input tokens.
+The ordinary phase took 7,742.83 wall seconds after library and common
+program loading. See the [timing breakdown](RESULTS.md#how-much-work-did-the-full-ordinary-join-take).
+Use `make nl-join GROUP=v4 METHOD=series WORKERS=12` to stop there.
+
 For a separate [stock HOL comparison](proof/nl_routes_test.ml), use
 `make nl-routes`. This selects the first ordinary record from each
 of 752 sources, plus the last from each of the 323 sources with at least
@@ -395,7 +406,6 @@ Appending [the 60 special cases](results/nl-mixed-extras.tsv) to the
 session. This includes first use of the gradient program. We obtained
 one closed theorem for **1,294 records**, with 177 observations for
 the contributing proofs. The session also contained earlier tests.
-The full-corpus results above remain individual theorems.
 
 After the timed join, [a HOL routine](proof/nl_inventory.ml) splits
 the theorem with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)

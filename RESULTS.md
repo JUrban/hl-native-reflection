@@ -281,7 +281,7 @@ Run `make nl-profile PROFILE=direct CPU=67 PERF=--perf` for this variant.
 After generating both sets of files, `python3 scripts/vm_pairs.py --cpu 77`
 alternates the two programs in the offline driver, with equal numbers of
 runs in each order. Only use locally generated programs with this driver.
-The [full-corpus results](FLYSPECK.md) used the original compiler.
+The [individual replays](FLYSPECK.md#did-every-record-pass-in-a-fresh-run) used the original compiler.
 
 In [four alternating pairs per record](results/vm-pairs.json) on CPU 77
 of `ar-1`, the new programs used less CPU time in all eight pairs. Each
@@ -296,7 +296,7 @@ The graph workers were active throughout. The absolute CPU times of
 the control on 16608 ranged from 128.8 to 213.4 seconds. The spread
 makes the size of the gain uncertain. These pairs measure only execution
 of the interpreter, including its input loop. They exclude HOL work and
-monitoring. An end-to-end speedup on the full corpus remains unmeasured.
+monitoring. We have no matched full-corpus comparison isolating this pass.
 
 ### Can one observation check eight small records?
 
@@ -485,6 +485,31 @@ comparisons with Candle. The two conjunctions group their leaves
 differently and have the same ordered list of source statements.
 Reproduce with `make nl-join GROUP=small WORKERS=4` and then add
 `METHOD=series`.
+
+### How much work did the full ordinary join take?
+
+The [5,713 groups](results/nl-series-v4.json.gz) in the shared-program
+run covered 17,391,869 leaves from all 23,182 ordinary records. Of these
+groups, 2,036 contained one record each and 1,805 contained eight.
+The largest record (16608) occupied a group by itself. Its observation
+took 55.56 s, the longest in this run.
+
+| Stage | Seconds | Accounting |
+| --- | ---: | --- |
+| Source implications | 4,634.78 | Sum over records in the parent |
+| Linking the program | 1,419.15 | Sum over groups in the parent |
+| Native observations | 39,285.61 | Sum over up to twelve concurrent workers |
+| Ordinary phase | 7,742.83 | Elapsed time in one HOL process, including the final conjunction |
+
+The first three rows overlap. The elapsed time includes preparing
+families, file handling, token encoding and the audit checks. It excludes
+loading the libraries, compiling the common program, exceptional records
+and printing the individual results. The [driver](proof/nl_pipeline.ml)
+also checks the order and number of theorems. This session on `ar-1`
+overlapped the end of the graph proof and a fresh-clone test. Its load,
+concurrency, compiler, grouping and proof preparation all differ from
+the individual runs. The elapsed time cannot be compared directly
+with summed per-record times on either system.
 
 ### What would one native product operation save?
 
