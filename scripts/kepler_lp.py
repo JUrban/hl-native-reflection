@@ -8,7 +8,7 @@ import math
 import re
 
 
-def report(path, partial):
+def report(path, partial, baseline=False):
     source = Path(__file__).resolve().parents[1] / "results/lp.tsv"
     with source.open() as f:
         inventory = {row["shard"]: (int(row["roots"]), int(row["leaves"]))
@@ -42,11 +42,13 @@ def report(path, partial):
         if (int(r), int(l)) != inventory[shard]:
             raise ValueError(f"{shard}: inventory mismatch")
         hits, misses = map(int, row["REUSE"])
+        if baseline and (hits, misses) != (0, 0):
+            raise ValueError(f"{name}: product cache enabled in baseline")
         sums, = map(float, row["SUM"])
         generate, rest, verify, wall = map(float, times)
         if not (0 <= sums <= rest + .001 and 0 <= generate and
                 generate + rest <= verify + .001 and verify <= wall + .001
-                and math.isfinite(wall) and hits >= 0 and misses > 0):
+                and math.isfinite(wall) and hits >= 0 and (baseline or misses > 0)):
             raise ValueError(f"{shard}: timings or reuse")
         records.append(dict(shard=shard, roots=int(r), leaves=int(l), hits=hits,
                             misses=misses, rows_s=generate, sums_s=sums,
@@ -66,5 +68,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("log", type=Path)
     cli.add_argument("--partial", action="store_true", help="allow unfinished runs")
+    cli.add_argument("--baseline", action="store_true", help="require disabled product cache")
     args = cli.parse_args()
-    print(json.dumps(report(args.log, args.partial), indent=2))
+    print(json.dumps(report(args.log, args.partial, args.baseline), indent=2))

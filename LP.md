@@ -83,6 +83,22 @@ Run `python3 scripts/kepler_lp.py build/join-kepler.log` to compare each
 file's root and leaf counts with the survey and check the totals. Use
 `--partial` while the verifier is running to see completed files.
 
+For an all-file comparison of the two ends of the trial below, run
+these separately after `make setup candle`.
+
+```sh
+make kepler-probe STOP=lp-baseline
+python3 scripts/kepler_lp.py --baseline build/kepler-lp-baseline.log
+make kepler-probe STOP=lp
+python3 scripts/kepler_lp.py build/kepler-lp.log
+```
+
+The baseline disables the product cache and uses the original left
+fold for both sums. Both runs keep the same direct graph constructor,
+file order and timers. Neither needs native observations. Comparing
+these runs measures both arithmetic changes together. The smaller
+trial includes a third configuration to separate their contributions.
+
 ## Can we reuse the arithmetic proofs?
 
 The [bounded cache](proof/kepler_products.ml) keeps closed multiplication

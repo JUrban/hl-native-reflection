@@ -24,6 +24,13 @@ must cover 5,735 nonlinear and 15,990 graph observations. The driver
 requires the original three axioms throughout. These are acceptance
 criteria for the run.
 
+The joint run keeps its HOL process alive between stages. In development
+we used DMTCP for separate compatibility tests. A successful restore
+resumes the same kernel state, including the observation history. This
+also means trusting the checkpoint and restore machinery for that run.
+Some large restores failed here. We started a second fresh replay for
+recovery and keep the proofs from different processes separate.
+
 A separate test with the extracted definitions used a prior table
 observation. The standalone driver refused the nonempty log. The
 joint driver preserved the original entry and added exactly 12 successful
@@ -105,6 +112,7 @@ make kepler-probe                         # through hypermap
 make kepler-probe STOP=before-lp          # load the LP checker
 make kepler-probe STOP=reduction          # geometry, with all computations as premises
 make kepler-probe STOP=lp-trial           # compare two LP proof optimisations
+make kepler-probe STOP=lp-baseline        # all LPs, original sums, no product cache
 make kepler-probe STOP=lp                 # also verify the certificates
 make kepler-probe STOP=implication        # continue to the final implication
 ```
@@ -121,6 +129,25 @@ scripts/checkpoint.py --native --save kepler-merge proof/nl_merge.ml
 scripts/checkpoint.py --from kepler-merge --save kepler-hypermap proof/kepler_next.ml
 ```
 
+## What changed in Flyspeck?
+
+The [source adapter](scripts/kepler.py) reads pinned files and writes
+local copies under `build/kepler`. The joint run uses Flyspeck's original
+`general/the_main_statement.hl` and `general/the_kepler_conjecture.hl`.
+After proving the named proposition it unfolds the former's definition
+and checks the [explicit formula](proof/kepler_import.ml) up to renaming
+bound variables. This checks the statement in the loaded theory. The
+definitions of `packing` and the other symbols still matter.
+
+| Kind of adaptation | What the joint proof uses |
+| --- | --- |
+| Proof scripts | `WRGCVDR`, `local_lemmas`, `counting_spheres`, `CKQOWSA_3`, `tame_opposite`, `FNJLBXS`, `deformation`, `HIJQAHA`, `tame_list` and `reduction4` have proof repairs for current tactics or library lemmas. The theorem statements stay in place. |
+| Parser and names | [Hide](proof/nl_spaces.ml) `top` and register names. [Matrix scaling](proof/nl_background.ml), [net convergence](scripts/port.py) and the local fan order use the separate constants `nc_matrix_cmul`, `nc_net_eventually` and `nc_fan_order`. [Graph proofs](proof/kepler_graph.ml) hide `last`, `tgt` and `root` when parsing local variables. |
+| Shared definitions | The `ssrfun`, `ssrbool` and `ssrnat` module bodies agree after removing loader directives, the `Ssreflect` open and whitespace. The adapter loads each once. It proves the `foldr` equation for `list_sum` by induction. The graph code derives the option equations for `Ssrfun.omap` by unfolding its definition. |
+| Graph interface | [The interface](proof/kepler_defs.ml) derives the equations for `sumn`, `flatten` and `cat`. It uses Flyspeck's `map_MAP`, `C_EL` and `not_equal` to rewrite three theorems. All use the original graph constants. |
+| Archive and LPs | OCaml compiles the archive data separately. HOL proves equality of the two literal lists. The [LP driver](proof/kepler_lp.ml) changes file order, graph term construction, product reuse and addition order. Flyspeck's proof of `ALL` combines the results. |
+| Focused tests only | [The small graph test](scripts/kepler_defs.py) extracts definitions, replaces `new_definition'` with `new_definition` and proves `map = MAP` by induction. The [geometry test](proof/kepler_reduction.ml) stops before the last LP rewrite. Neither shortcut is in the joint run. |
+
 ## What still needs a graph proof?
 
 The graph session used the [Candle port's definitions](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/proof/defs.ml).
@@ -130,8 +157,11 @@ modules. It derives the recursion equations for `sumn` and `flatten`
 from `Seq.foldr`, proves `cat = APPEND`, and uses the original
 `C_EL`, `not_equal` and `map_MAP` equations to put three definitions
 in the form expected by the enumeration proofs. The rotations and
-`iso_fgraph` also come from Flyspeck. The isomorphism test still has
-to prove its soundness with these definitions.
+`iso_fgraph` also come from Flyspeck. The geometry session proved
+[both isomorphism lemmas](results/kepler-reduction.txt) with those
+definitions. For example, `ISOTEST_SOUND` says
+`!f1 f2 ph. x_isotest f1 f2 ph ==> iso_fgraph f1 f2`. The proposed
+vertex map `ph` can come from an untrusted search.
 
 `make kepler-graph-bridge` passed in a fresh stock HOL Light process.
 This [focused test](scripts/kepler_defs.py) extracts the relevant
