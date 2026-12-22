@@ -117,6 +117,14 @@ for unit in ("NKEZBFC", "localization", "MTUWLUN", "XWITCCN", "QKNVMLB"):
 for name in ("fan/CFYXFTY.hl", "local/WJSCPRO.hl"):
     write(name, re.sub(r"\beventually\b", "nc_net_eventually", read(name)))
 
+name = "packing/counting_spheres.hl"
+s = read(name)
+# The simplifier now discharges both finiteness conditions on its own.
+old = "ASM_SIMP_TAC[FINITE_EDGE];\n    BY(ASM_MESON_TAC[FINITE_EDGE]);"
+assert s.count(old) == 1
+s = s.replace(old, "ASM_SIMP_TAC[FINITE_EDGE];")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
