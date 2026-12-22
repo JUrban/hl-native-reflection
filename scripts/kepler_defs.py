@@ -30,6 +30,9 @@ parse_as_infix("POWER",(24,"right"));;
 module Hypermap = struct
 """,
     text("hypermap/hypermap", "let POWER = new_recursive_definition"),
+    "end;;\nmodule Ssrfun = struct\n",
+    *(extract("formal_ineqs/lib/ssrfun.hl", f"let {k} = ")
+      for k in ("oapp", "obind", "omap")),
     "end;;\nmodule Seq = struct\n",
     *(extract("jHOLLight/Examples/seq-compiled.hl", f"let {k} = ")
       for k in ("cat", "map", "foldr", "sumn", "flatten")),

@@ -1,0 +1,26 @@
+Selected output from the incremental geometry session.
+The final counts give axioms, native observations and hypotheses.
+The computational premises occur inside the implication.
+
+NC_GEOM_THROUGH general/audit_formal_proof.hl 3 0
+NC_REDUCTION_REPORT
+|- tame_archive_lists = nc_flyspeck_archive
+|- import_tame_classification <=>
+   (!g.
+        g IN PlaneGraphs /\ tame g
+        ==> (?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y))
+|- (!g.
+        g IN planeGraphsP 0 /\ tame g
+        ==> (?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y))
+   ==> (!g.
+            g IN planeGraphsP 1 /\ tame g
+            ==> (?y. MEM y quad_archive /\ iso_fgraph (fgraph g) y))
+   ==> (!g.
+            g IN planeGraphsP 2 /\ tame g
+            ==> (?y. MEM y pent_archive /\ iso_fgraph (fgraph g) y))
+   ==> (!g.
+            g IN planeGraphsP 3 /\ tame g
+            ==> (?y. MEM y hex_archive /\ iso_fgraph (fgraph g) y))
+   ==> linear_programming_results /\ the_nonlinear_inequalities
+   ==> the_kepler_conjecture
+NC_REDUCTION_OK 3 0 0

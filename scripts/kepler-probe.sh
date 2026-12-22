@@ -7,6 +7,19 @@ check=''
 case "$stop" in
     hypermap) file=hypermap/hypermap.hl ;;
     before-lp) file=../formal_lp/hypermap/verify_all.hl ;;
+    reduction)
+        file=../formal_lp/hypermap/verify_all.hl
+        python3 scripts/tame.py
+        for p in 0 1 2 3; do
+            python3 scripts/tame_plan.py "$p" --archive-only
+        done
+        check='needs "../../proof/kepler_reduction.ml";;
+               let () =
+                 if x86_log() <> [] || axioms() <> nc_initial_axioms
+                 then failwith "reduction audit";
+                 check_axioms();
+                 print_thm NC_KEPLER_REDUCTION; print_newline();
+                 print_endline "NC_FLY_RESULT_OK";;' ;;
     lp-trial)
         file=../formal_lp/hypermap/verify_all.hl
         check='needs "../../proof/kepler_lp_trial.ml";;
@@ -26,7 +39,7 @@ case "$stop" in
                   (mk_imp(mk_conj(mk_const("import_tame_classification",[]),
                                   mk_const("the_nonlinear_inequalities",[])),
                           mk_const("the_kepler_conjecture",[])));;' ;;
-    *) echo 'Use STOP=hypermap, before-lp, lp-trial, lp or implication.' >&2; exit 2 ;;
+    *) echo 'Use STOP=hypermap, before-lp, reduction, lp-trial, lp or implication.' >&2; exit 2 ;;
 esac
 if [[ $stop != hypermap ]]; then scripts/tame-archive.sh; fi
 export NC_KEPLER_STOP=$file

@@ -301,3 +301,12 @@ write(name, s)
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
+
+# Separate geometry test only. Stop immediately before the rewrite
+# by the LP theorem. Never register this prefix in the full loader.
+s = read("general/the_kepler_conjecture.hl")
+prefix, marker, final = s.partition("(* final result *)")
+assert marker and "let kepler_conjecture_with_assumptions_and_archive =" in prefix
+assert "Linear_programming_results." not in prefix
+assert "let tame_nonlinear_imp_kepler_conjecture =" in final
+(out / "archive_reduction.ml").write_text(prefix + "\nend;;\n")

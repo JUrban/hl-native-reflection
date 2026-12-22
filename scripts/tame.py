@@ -23,6 +23,14 @@ defs = defs[:defs.index("let ITER =")] + defs[defs.index("let sumn ="):]
 # definitions. Keep all the proofs starting at the first rotation lemma.
 iso = read("layb5")
 (out/"fly_layb5.ml").write_text(iso[iso.index("(* ---- rotations ---- *)"):])
+# The LP library already has Ssrfun.omap. Derive the two equations
+# requested by the subdivision proof instead of defining it again.
+options = read("layb8")
+i = options.index("let omap = new_recursive_definition option_RECURSION")
+j = options.index(";;", i)
+eqs = options[options.index("`", i):j]
+(out/"fly_layb8.ml").write_text(options[:i] + "let omap = prove\n (" + eqs +
+    ",\n  REWRITE_TAC[Ssrfun.omap;Ssrfun.obind;Ssrfun.oapp])" + options[j:])
 for name in "mono1 mono2 mono3 mono4 enc tame2a_gen tame2b_gen layb1 layb2 layb3 layb3b layb4 layb5 layb6 layb7 layb8 layb9 layb10 layb11 layb12 layb13 tame2c_gen tame2d_gen sp_tame4_gen sp_tame5_gen sp_tame6_gen sp_tame7_gen sp_layb14 sp_layb15 sp_layb16 sp_layb17 sp_layb18".split():
     code = read(name)
     if name in ("layb11", "layb12", "layb13") or name.startswith("sp_layb"):

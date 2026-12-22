@@ -2,8 +2,9 @@
 
 The session that proved the nonlinear premise has loaded Flyspeck's
 LP verifier and proved `ALL good_list` for the 19,715 graph archive
-entries. A separate stock test proves the four-case reduction using
-definitions extracted from Flyspeck. We have **not** proved
+entries. A separate geometry session has proved an implication from
+the four graph cases, LPs and nonlinear inequalities to Kepler using
+Flyspeck's own graph definitions. We have **not** proved
 `|- the_kepler_conjecture`.
 
 ## How is the joint run set up?
@@ -50,9 +51,9 @@ we know where the verifier spends its time. The shorter
 | Piece | Evidence | What remains |
 | --- | --- | --- |
 | Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Use the theorem directly in the final inference |
-| Archive | [Stock HOL equality](TAME.md#does-the-lp-verifier-use-the-same-graph-list) for both constructions of the 19,715 entries | Apply the conversion to the full build's archive definition |
-| Graphs | [All four cases](TAME.md) for the port's definitions, plus a separate [interface test](#what-still-needs-a-graph-proof) against Flyspeck's equations | Run the enumeration again under the actual declarations in the joint session |
-| LP and main implication | Archive well-formedness, verifier loaded, [input survey](LP.md) | Check the certificates and prove the implication |
+| Archive | [Equality](proof/kepler_import.ml) between the LP archive and the concatenation of the four case archives in the geometry session | Repeat in the joint session |
+| Graphs | [All four cases](TAME.md) for the port's definitions, plus [the implication](#what-still-needs-a-graph-proof) with Flyspeck's definitions | Run the enumeration again under the actual declarations in the joint session |
+| LP and main implication | Archive well-formedness, [LP experiments](LP.md), geometry through Flyspeck's theorem audit | Finish the LP certificates and repeat the geometry in the joint session |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
 The 28-worker replay covered individual nonlinear records. The fresh
@@ -102,14 +103,15 @@ development probes.
 ```sh
 make kepler-probe                         # through hypermap
 make kepler-probe STOP=before-lp          # load the LP checker
+make kepler-probe STOP=reduction          # geometry, with all computations as premises
 make kepler-probe STOP=lp-trial           # compare two LP proof optimisations
 make kepler-probe STOP=lp                 # also verify the certificates
 make kepler-probe STOP=implication        # continue to the final implication
 ```
 
 The [shell driver](scripts/kepler-probe.sh) records the first failure
-or the last successful file in `build/kepler-<endpoint>.log`. The two
-longest options also check the expected theorem and empty hypotheses.
+or the last successful file in `build/kepler-<endpoint>.log`. The LP
+and implication endpoints also check the expected theorem and empty hypotheses.
 For incremental development with a private DMTCP installation, the
 first two stages can be separated as follows. Use fresh checkpoint names.
 
@@ -141,8 +143,19 @@ statement after rewriting the combined archive to the literal
 19,715-graph list. The conclusion still has **four antecedents**.
 This test makes no native observations.
 
-In the full run we must load the actual modules in their usual order,
-verify the four cases there, then use the archive equality and
-`IN_SET_OF_LIST` to obtain Flyspeck's membership statement.
+The [geometry probe](proof/kepler_reduction.ml) goes further. It loads
+the actual modules through the LP verifier, skips the certificate run
+and continues through `general/audit_formal_proof.hl`. It takes the
+prefix of Flyspeck's final file up to the rewrite by the LP theorem.
+The full build uses the entire file. The graph proofs use the existing
+`Ssrfun.omap`, with its recursion equations derived by unfolding three
+definitions. The [archive proof](proof/kepler_import.ml) uses
+`IN_SET_OF_LIST` and a proved equality of literal lists to turn the
+classification into exactly `import_tame_classification`.
+
+An incremental run proved [the reduction](results/kepler-reduction.txt)
+with three axioms and zero native observations. It checked the expanded
+packing bound too. All four graph cases and both arithmetic premises
+remain in the implication. The joint run must prove them in one process.
 No saved digest, output log or theorem from another HOL process
-can supply either premise.
+can supply these premises.
