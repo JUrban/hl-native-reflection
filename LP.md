@@ -18,31 +18,40 @@ produced `|- linear_programming_results`. Its three standard axioms and
 HOL inference throughout. Each of the 19,715 archive identifiers occurred
 exactly once in the results of the 39 files.
 
-| What the timers cover | Seconds |
-| --- | ---: |
-| Sum of elapsed times for the files | 18,053.2 |
-| Inside the verifier | 17,311.4 |
-| Obtaining row theorems | 5,632.1 |
-| Other terminal work, including the two sums | 11,264.5 |
-| Just the two sums per leaf | 6,835.2 |
+| Seconds | [Joint run](results/kepler-lp.txt) | [Second replay](results/kepler-replay.txt) | [Original arithmetic](results/kepler-lp-baseline.txt) |
+| --- | ---: | ---: | ---: |
+| Sum of elapsed times for the files | 18,053.2 | 19,556.2 | 26,842.2 |
+| Inside the verifier | 17,311.4 | 18,468.9 | 26,401.0 |
+| Obtaining row theorems | 5,632.1 | 6,012.6 | 6,406.2 |
+| Other terminal work, including the two sums | 11,264.5 | 11,932.1 | 19,464.8 |
+| Just the two sums per leaf | 6,835.2 | 7,234.6 | 11,966.2 |
 
-These intervals overlap. The sums took 1 h 54 min over all 43,078
+These intervals overlap. In the joint run the sums took 1 h 54 min over all 43,078
 leaves. Even eliminating the entire terminal step after row generation
 would save at most 3 h 8 min here. The cache reused 102,225,682 products
 and computed 10,430,736 on misses.
 
-These are wall times from an incremental run on the shared Xeon. The
-first three files were checked before the call that finished the archive.
+These are wall times on the shared Xeon. In the incremental joint run
+the first three files were checked before the call that finished the archive.
 The 5 h 1 min total includes reading certificates and garbage collection.
 It excludes building the archive, initialising the inequalities, the
-separate trials and the final assembly of the theorem. To recompute
-these figures from the [selected log lines](results/kepler-lp.txt), run
-`python3 scripts/kepler_lp.py results/kepler-lp.txt`.
+separate trials and the final assembly of the theorem.
 
-On the [second replay](results/kepler-replay.txt), the same command
-with `results/kepler-replay.txt` gives 19,556.2 seconds across the
-files. Every file had the same counts of leaves, hits and misses as
-in the first session. Host load varied over both runs.
+The first two runs used the product cache and pairwise sums. Each file
+had the same counts of leaves, hits and misses in both. The third used
+the original multiplication conversion and left folds, with the same
+direct graph constructor. It also proved `|- linear_programming_results`
+in a fresh session with three axioms and zero native observations. Its
+files took 7 h 27 min. The complete `linear_programming_results.hl`
+step took 7 h 30 min. These runs overlapped other work and the host
+load varied. The differences include both arithmetic changes and load
+effects. To reproduce the columns from the log excerpts, run
+
+```sh
+python3 scripts/kepler_lp.py results/kepler-lp.txt
+python3 scripts/kepler_lp.py results/kepler-replay.txt
+python3 scripts/kepler_lp.py --baseline results/kepler-lp-baseline.txt
+```
 
 ## How big is the input?
 
