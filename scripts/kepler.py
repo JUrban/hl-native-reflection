@@ -240,6 +240,20 @@ assert s.count("[tendsto_real]") == 2
 s = s.replace("[tendsto_real]", "[GEN_ALL tendsto_real]")
 write(name, s)
 
+name = "local/deformation.hl"
+s = read(name)
+# ASM_SIMP_TAC already discharged graph preservation and fan6.
+# The antecedent has reduced to the image containment goal.
+old = """[CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
+    REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_IMAGE] THEN ASM SET_TAC[];"""
+assert s.count(old) == 1
+s = s.replace(old, "[REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_IMAGE] THEN ASM SET_TAC[];")
+i = s.index("W(MP_TAC o PART_MATCH (lhs o rand) GMLWKPK_SIMPLE")
+assert s[i:].count("DISCH_THEN SUBST1_TAC THEN ASM_MESON_TAC[]") == 1
+s = s[:i] + s[i:].replace("DISCH_THEN SUBST1_TAC THEN ASM_MESON_TAC[]",
+                           "DISCH_THEN ACCEPT_TAC")
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
