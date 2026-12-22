@@ -43,6 +43,30 @@ let nc_tg_solve_with programs workers table p (def,enlarge,jobs,results) =
 let nc_tg_small _ = ["walk",nc_job_program];;
 let nc_tg_solve = nc_tg_solve_with nc_tg_small;;
 
+(* The same final checks for a one-shot or interactive run. Keeping the
+   current case's input alive lets an interactive caller retry only
+   unproved jobs in this process after a monitor refusal. *)
+let nc_tg_finish prior cases answers counts =
+  let defs,proofs = unzip answers in
+  let result = match cases with
+    | [0;1;2;3] ->
+        let classified = nc_tg_all defs proofs in
+        let split = nc_tg_identify defs in
+        let result = PURE_REWRITE_RULE[split] classified in
+        let target = `!g. g IN PlaneGraphs /\ tame g
+                       ==> ?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y` in
+        if not (aconv (concl result) target) then failwith "nc_tg_replay: final archive";
+        print_endline "NC_ARCHIVE_OK";
+        result
+    | [_] -> hd proofs
+    | _ -> failwith "nc_tg_replay: cases" in
+  check_axioms();
+  let n = 1 + itlist (+) counts 0 in
+  if snd(chop_list n (x86_log())) != prior || hyp result <> []
+  then failwith "nc_tg_replay: audit";
+  Printf.printf "NC_GRAPH_REPLAY %d %d\n%!" (length cases) n;
+  result;;
+
 let nc_tg_replay_after prior programs workers cases =
   if x86_log() != prior then failwith "nc_tg_replay: prior observations";
   check_axioms();
@@ -55,25 +79,7 @@ let nc_tg_replay_after prior programs workers cases =
       let th = nc_tg_solve_with programs workers table p input in
       (def,th),length jobs in
     let answers,counts = unzip (map solve cases) in
-    let defs,proofs = unzip answers in
-    let result = match cases with
-      | [0;1;2;3] ->
-          let classified = nc_tg_all defs proofs in
-          let split = nc_tg_identify defs in
-          let result = PURE_REWRITE_RULE[split] classified in
-          let target = `!g. g IN PlaneGraphs /\ tame g
-                         ==> ?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y` in
-          if not (aconv (concl result) target) then failwith "nc_tg_replay: final archive";
-          print_endline "NC_ARCHIVE_OK";
-          result
-      | [_] -> hd proofs
-      | _ -> failwith "nc_tg_replay: cases" in
-    check_axioms();
-    let n = 1 + itlist (+) counts 0 in
-    if snd(chop_list n (x86_log())) != prior || hyp result <> []
-    then failwith "nc_tg_replay: audit";
-    Printf.printf "NC_GRAPH_REPLAY %d %d\n%!" (length cases) n;
-    result);;
+    nc_tg_finish prior cases answers counts);;
 
 (* Standalone replays require an empty audit on entry. *)
 let nc_tg_replay_with programs = nc_tg_replay_after [] programs;;

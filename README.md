@@ -31,9 +31,10 @@ There is no new trace rule in this phase.
   uses a 72-byte loop to bound a polynomial over a real interval.
   You can compare the same calculation with stock HOL Light and Candle.
 
-[What remains for Kepler?](KEPLER.md) The joint session still needs
-to finish Flyspeck's geometry, prove the graph classification with
-Flyspeck's own predicates and combine the results.
+[What remains for Kepler?](KEPLER.md) The joint session has reached
+[`|- import_tame_classification ==> the_kepler_conjecture`](results/kepler-theorem.txt).
+The remaining premise requires the graph classification with Flyspeck's
+own predicates in that session.
 
 ## How can I try it?
 

@@ -1,0 +1,35 @@
+Selected output from the joint extended HOL Light session.
+The two counts on NC_FLY_THROUGH give axioms and native observations.
+
+NC_FLY_THROUGH general/the_kepler_conjecture.hl 3 5735
+
+|- import_tame_classification /\ the_nonlinear_inequalities
+   ==> the_kepler_conjecture
+|- the_kepler_conjecture <=>
+   (!V.
+        packing V
+        ==> (?c.
+                 !r.
+                     &1 <= r
+                     ==> &(CARD (V INTER ball (vec 0,r))) <=
+                         pi * r pow 3 / sqrt (&18) + c * r pow 2))
+NC_FLY_IMPLICATION_OK
+val NC_REMAINING : thm =
+  |- import_tame_classification ==> the_kepler_conjecture
+
+val ISOTEST_SOUND : thm =
+  |- !f1 f2 ph. x_isotest f1 f2 ph ==> iso_fgraph f1 f2
+val X_FINDISO : thm =
+  |- !arch k f1 ph.
+         x_findiso arch k f1 ph ==> (?y. MEM y arch /\ iso_fgraph f1 y)
+val NC_LP_ARCHIVE : thm = |- tame_archive_lists = nc_flyspeck_archive
+val NC_IMPORT_CLASSIFICATION_EQ : thm =
+  |- import_tame_classification <=>
+     (!g.
+          g IN PlaneGraphs /\ tame g
+          ==> (?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y))
+val NC_TABLE : thm = |- tabprop 18
+val NC_G0 : thm =
+  |- !g.
+         g IN planeGraphsP 0 /\ tame g
+         ==> (?y. MEM y tri_archive /\ iso_fgraph (fgraph g) y)

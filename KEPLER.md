@@ -1,11 +1,10 @@
 # How close is a single HOL Light proof of Kepler?
 
-The session that proved the nonlinear premise has also proved
-[`|- linear_programming_results`](results/kepler-lp.txt) for all 19,715
-archive entries. A separate geometry session has proved an implication from
-the four graph cases, LPs and nonlinear inequalities to Kepler using
-Flyspeck's own graph definitions. We have **not** proved
-`|- the_kepler_conjecture`.
+In [one HOL Light session](results/kepler-theorem.txt) we have reached
+`|- import_tame_classification ==> the_kepler_conjecture`. The LPs
+and nonlinear inequalities have been discharged. The triangle case
+has passed with Flyspeck's definitions. We still need the other three
+cases and the final inference.
 
 ## How is the joint run set up?
 
@@ -41,8 +40,8 @@ the closed classification for `planeGraphsP 0` and `tri_archive`.
 
 The [last file](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_kepler_conjecture.hl#L70-L94)
 uses `Linear_programming_results.linear_programming_results_th` to
-simplify the antecedent of its main implication. We expect
-`The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture` to have the form
+simplify the antecedent of its main implication. We obtained
+`The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture` in the joint run.
 
 ```
 |- import_tame_classification /\ the_nonlinear_inequalities
@@ -56,10 +55,10 @@ took 5 h 1 min with no additional native calls. The shorter
 
 | Piece | Evidence | What remains |
 | --- | --- | --- |
-| Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Use the theorem directly in the final inference |
-| Archive | [Equality](proof/kepler_import.ml) between the LP archive and the concatenation of the four case archives in the geometry session | Repeat in the joint session |
-| Graphs | [All four cases](TAME.md) for the port's definitions, plus [the implication](#what-still-needs-a-graph-proof) with Flyspeck's definitions | Run the enumeration again under the actual declarations in the joint session |
-| LP and main implication | Archive well-formedness, [all LP certificates](LP.md), geometry through Flyspeck's theorem audit | Finish the geometry in the joint session |
+| Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Discharged |
+| Archive | [Equality](proof/kepler_import.ml) between the LP and graph lists in the joint session | Prove equality with the concatenation of the four case archives in this session |
+| Graphs | [All four cases](TAME.md) for the port's definitions, [triangle](results/kepler-theorem.txt) for Flyspeck's definitions | Finish the enumeration under Flyspeck's declarations |
+| LP and main implication | Archive well-formedness, [all LP certificates](LP.md), full geometry through the final implication | Discharged LPs |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
 The 28-worker replay covered individual nonlinear records. The fresh
