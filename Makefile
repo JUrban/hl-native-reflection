@@ -211,3 +211,8 @@ kepler-archive: tame-archive
 .PHONY: nl-reassemble
 nl-reassemble: corpus nl-sources vm-test fleet-overlay
 	scripts/nl-join.sh "$(WORKERS)" all series reassemble
+
+.PHONY: kepler-probe
+STOP ?= hypermap
+kepler-probe: nl-sources fleet-overlay
+	scripts/kepler-probe.sh "$(STOP)"

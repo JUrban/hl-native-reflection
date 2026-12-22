@@ -1,0 +1,28 @@
+Direct load after x86/proofs/base.ml and proof/contract.ml
+
+# NC_PIN ba550f0aa88748a35b59a18cc876fe80c35647c6287955b5ce984679b173946f
+# NC_KEPLER contract 1797918905.06 88
+ "typechecking error (initial type assignment): top has type ((?262996)list,?262996)component, it cannot be used with type (_)topology".
+ "Error in included file /project/ht2/build/s2n-bignum/../fleet-hol/Multivariate/metric.ml".
+# NC_KEPLER post_failure 1797919049.37 88
+
+make kepler-archive
+
+val NC_LP_ARCHIVE : thm = |- tame_archive_lists = nc_flyspeck_archive
+#             NC_LP_ARCHIVE_OK 19715
+
+Extension of the live nonlinear session through hypermap
+
+NC_FLY_BEGIN volume/vol1.hl
+NC_FLY_OK volume/vol1.hl 21.373859
+NC_FLY_BEGIN hypermap/hypermap.hl
+NC_FLY_OK hypermap/hypermap.hl 44.396528
+NC_FLY_THROUGH hypermap/hypermap.hl 3 5735
+# NC_INDEX 49 nonlinear/merge_ineq.hl
+NC_INDEX 51 hypermap/hypermap.hl
+NC_INDEX 183 ../formal_lp/hypermap/verify_all.hl
+NC_INDEX 184 tame/linear_programming_results.hl
+NC_INDEX 292 general/the_main_statement.hl
+NC_INDEX 294 general/the_kepler_conjecture.hl
+NC_INDEX 295 general/serialization.hl
+# NC_STOP_REFUSED

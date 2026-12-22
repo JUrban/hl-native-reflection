@@ -608,3 +608,15 @@ trials](results/replay-9f27c30.txt) cover the following tests.
 
 The tests shared the host with other replays. The timings are checks
 on the scale of the work, with no attempt to isolate the processor.
+
+## What did the Part A effort figure count?
+
+At completion of the initial Part A goal through [d70d6e2](https://github.com/JUrban/hl-native-reflection/commit/d70d6e29c59b71a1e3c1bba989bb2e0ad9588d6f),
+the Codex goal tracker returned `tokensUsed = 3113711` and
+`timeUsedSeconds = 35740` (9 h 55 min 40 s). These are the tracker
+fields for that goal. The report did not break tokens down by cached
+input, fresh input or output. It does not support a price estimate
+or direct comparison with totals from request logs that include
+cached input. Elapsed time includes concurrent jobs and differs from
+summed processor time. The later Kepler integration work is outside
+this count.

@@ -5,7 +5,7 @@ step? Here a HOL Light theorem specifies an x86 program for **all** its inputs.
 The experimental `X86_RUN` inference uses that theorem and one observed
 execution to produce a theorem about particular data.
 
-This is a new trust decision. The program proofs run in stock HOL Light.
+The native computation rule is trusted. The program proofs run in stock HOL Light.
 Only the extended kernel can import an observation. See the [design](PLAN.md),
 [trust boundary](TRUST.md) and [measurements](RESULTS.md). This repository
 is independent of [verified-holtrace](https://github.com/JUrban/verified-holtrace).
@@ -28,10 +28,10 @@ There is no new trace rule in this phase.
   uses a 72-byte loop to bound a polynomial over a real interval.
   You can compare the same calculation with stock HOL Light and Candle.
 
-These results cover parts of Flyspeck. The [linear program survey](LP.md)
-includes a stock HOL lemma for infeasibility certificates. Checking those
-certificates and connecting all the results to the full Kepler proof
-remain open.
+[What remains for Kepler?](KEPLER.md) Flyspeck supplies its own LP
+verifier. The next steps are to run that proof, identify the graph
+predicates and combine the results in one session. The [linear program
+survey](LP.md) also explores accelerating the arithmetic later.
 
 ## How can I try it?
 
