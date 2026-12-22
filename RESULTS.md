@@ -329,8 +329,8 @@ the common interpreter and compiler proofs. Upstream Candle times for
 the same statements sum to 1.35 s and 4.41 s. HOL source work alone
 cost more here, even though batching saved time in every pair.
 
-The [test](proof/nl_many_test.ml) produced a closed conjunction of the
-16 statements. It checked the 72 successful observations and verified
+The [test](proof/nl_many_test.ml) joined the 16 statements
+without hypotheses. It checked the 72 successful observations and verified
 that removing the final token of each combined stream caused refusal
 and left the audit unchanged. Run `make nl-many CPU=77` to replay from
 a fresh process with the current compact audit. This takes a full
@@ -351,7 +351,7 @@ distinct expressions, ordinary seconds and sharing seconds. The ordinary
 linker ran first in even pairs. Each group had one warm-up. These times
 cover deriving the group implication in a loaded process under contention.
 They exclude the source proofs and execution. [The test](proof/nl_shared_test.ml)
-compares all program bits, token lists and closed implications and checks
+compares all program bits, token lists and the resulting implications and checks
 that no observations were added. It now runs at the end of `make nl-many`.
 
 ### How many times does a jet field have to be read?
@@ -398,7 +398,7 @@ load, especially on 13067. The pair file records both image hashes,
 the common token hash and each CPU and wall time.
 
 In a [fresh extended session](results/vm-fields.json) with the compact
-audit, all ten records yielded the intended closed theorems. All token
+audit, all ten records yielded the intended theorems without hypotheses. All token
 streams matched both earlier profiles. The three counted programs,
 inputs and per-function counts match the product experiments below.
 On 16608, the prover spent 2.98 s deriving the source implication, 0.70 s
@@ -426,7 +426,7 @@ and reconstruction equalities. It changes no certificate or machine code.
 CPU seconds and the shorter route 39.07. The median within-pair ratio
 was 0.680. The [test](proof/nl_prepare_test.ml) first warmed up the
 reifier on each record, then alternated which route came first. It
-compared the exact checker arguments and closed implications up to
+compared the checker arguments and resulting implications up to
 alpha-equivalence and checked the targets against the original list.
 The [selection](scripts/nl_prepare.py) includes the two batches of eight,
 the source family, the largest certificate and an evenly spaced sample.
@@ -456,8 +456,8 @@ replays](results/nl-v4.tsv.gz), native proof preparation took
 2,539.30 s summed over the records and calls took another 515.67 s.
 This confirmed the reader's suspicion that the fixed costs mattered.
 
-Two subsequent experiments each produced one **closed conjunction**
-in a single extended HOL session, with four monitor threads. Both used
+Two subsequent experiments each produced one **conjunction without
+hypotheses** in a single extended HOL session, with four monitor threads. Both used
 the same input table, 26,963 leaves, 52,692 tokens, the same 987-byte
 interpreter and the earlier numeral audit. Groups had up to eight
 records. Times below are wall seconds.

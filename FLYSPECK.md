@@ -349,7 +349,7 @@ The [threaded route](scripts/nl-join.sh) needs one process to generate
 all the source proofs. Only the monitor work overlaps. The compact audit
 reduces memory, while source preparation still costs significant time.
 In an [interactive session](results/nl-join-small.json) all 1,234 small
-records were joined into one closed theorem in 1,777.18 seconds using
+records were joined with no hypotheses in 1,777.18 seconds using
 four monitor threads. The 155 successful calls used the direct compiler
 and the earlier numeral audit. The time includes reading the records,
 preparing source proofs, calling the monitor and assembling the theorem.
@@ -365,7 +365,7 @@ difference came from the [HOL proof stages](RESULTS.md#how-much-did-batching-sav
 The result file for this method is `build/join-series-small.json`.
 
 With up to twelve monitors the [complete ordinary run](results/nl-series-v4.json.gz)
-proved **one closed conjunction of 23,182 inequalities**. The parent
+proved **one conjunction of 23,182 inequalities with no hypotheses**. The parent
 used the variable-bounds proof 22,366 times, the shorter reconstruction
 816 times and the original fallback zero times. It checked the goals
 and hypotheses after each group and the full conclusion at the end.
@@ -404,11 +404,23 @@ and the extras TSV are separate.
 Appending [the 60 special cases](results/nl-mixed-extras.tsv) to the
 155-call proof took another 737.95 seconds in the same interactive
 session. This includes first use of the gradient program. We obtained
-one closed theorem for **1,294 records**, with 177 observations for
+one theorem for **1,294 records**, with 177 observations for
 the contributing proofs. The session also contained earlier tests.
 
+### What does the conjunction say?
+
+The source formulas can have free variables even when the theorem has
+no hypotheses. In HOL those variables are arbitrary. For example, the
+mixed conjunction had six free real variables, `x1` through `x6`. The
+[final step](proof/nl_close.ml) uses ordinary `GEN_ALL` to quantify every
+free variable over the entire conjunction. It checks that no hypotheses,
+free term variables or type variables remain, that the audit length is
+unchanged and that specialization with `SPEC_ALL` recovers the source
+conjunction. This step succeeded on both small conjunctions and the
+mixed result. It refused a test theorem with an added hypothesis.
+
 After the timed join, [a HOL routine](proof/nl_inventory.ml) splits
-the theorem with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)
+the specialized conjunction with `CONJ_PAIR`. A [report](scripts/nl_inventory.py)
 compares the printed theorem digests in order with the two individual
 replay tables. All 1,294 matched for the mixed theorem and all 1,234
 for the shared-program proof. This is a regression test tied to the

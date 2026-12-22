@@ -38,14 +38,16 @@ needs "../../proof/nl_prefix.ml";;
 needs "../../proof/$driver.ml";;
 $extra
 needs "../../proof/nl_inventory.ml";;
+needs "../../proof/nl_close.ml";;
 let get_result =
   if x86_log() <> [] then failwith "prior observations";
   let ordinary = $join $workers 8 "../join-$ordinary.tsv" $n in
-  let t = ($finish) ordinary in fun () -> t;;
-time nc_print_joined (get_result ());;
+  let t = nc_close_joined (($finish) ordinary) in fun () -> t;;
+time nc_print_joined (SPEC_ALL (get_result ()));;
 HOL
 if grep -aE '(^|# *)(Error|Exception)(:| in)|Parse error|Unbound (value|module)' "$log" ||
    ! grep -axF "# NC_PIN $(cat kernel/bootstrap.sha256)" "$log" ||
+   ! grep -aE "^(# *)?NC_QUANTIFIED [0-9]+ [0-9]+" "$log" ||
    ! grep -aE "^(# *)?NC_JOIN_OK $n " "$log"; then
     tail -25 "$log"
     exit 1
