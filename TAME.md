@@ -1,5 +1,10 @@
 # Which graphs must the computation cover?
 
+The [joint Kepler proof](KEPLER.md) has now proved all four cases with
+Flyspeck's own graph predicates. The [transcript](results/kepler-theorem.txt)
+includes `|- import_tame_classification` and `|- the_kepler_conjecture`.
+The development runs below used the Candle port's predicates.
+
 The [upstream development](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/REPORT.md)
 splits tame plane graphs according to the size of their largest face.
 A single extended HOL Light session has now combined all four cases.
@@ -14,9 +19,8 @@ result `NC_ALL_CLASSIFIED`.
 Every tame plane graph has an isomorphic representative in a particular
 list of 19,715 graphs. We [identified the list](#is-the-concatenation-the-original-flyspeck-archive)
 with the pinned export of Flyspeck's archive in order. The graph
-predicates are the Candle port's copies. This result leaves open their
-identification with the original Flyspeck predicates and the connection
-to the rest of the Kepler proof. It makes no claim of uniqueness,
+predicates here are the Candle port's copies. The joint proof reran
+the enumeration under Flyspeck's definitions. Neither result claims uniqueness,
 minimality or tameness of every archive entry.
 
 | Largest face | Archive entries | Jobs proved | Planned worklist pops | Visits to final graphs |

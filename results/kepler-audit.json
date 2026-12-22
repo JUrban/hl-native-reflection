@@ -1,0 +1,17 @@
+{
+  "vm_sha256": "6ef55d95de808b0a06aa85b2cac9489f961252ca20aca2be922bb9943d7fbe09",
+  "nonlinear": {
+    "observations": 5735,
+    "program_bytes": 403831224,
+    "token_bytes": 278092520,
+    "distinct": 5701,
+    "sorted_sha256": "35743472e74e7e0667eb6d97b9850c664d582454d461194ee43fc322983de090"
+  },
+  "graphs": {
+    "observations": 15990,
+    "program_bytes": 1206443456,
+    "token_bytes": 0,
+    "distinct": 15990,
+    "sorted_sha256": "28eb6c393d60316846a3f051c4212ed0042c7fe6cf67b005d2c0bba2f401b523"
+  }
+}

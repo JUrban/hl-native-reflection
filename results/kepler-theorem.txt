@@ -41,3 +41,44 @@ val NC_G2 : thm =
   |- !g.
          g IN planeGraphsP 2 /\ tame g
          ==> (?y. MEM y pent_archive /\ iso_fgraph (fgraph g) y)
+val NC_G3 : thm =
+  |- !g.
+         g IN planeGraphsP 3 /\ tame g
+         ==> (?y. MEM y hex_archive /\ iso_fgraph (fgraph g) y)
+val NC_GRAPH_CLASSIFICATION : thm =
+  |- !g.
+         g IN PlaneGraphs /\ tame g
+         ==> (?y. MEM y nc_flyspeck_archive /\ iso_fgraph (fgraph g) y)
+val NC_IMPORT_TAME : thm = |- import_tame_classification
+val NC_KEPLER : thm = |- the_kepler_conjecture
+val NC_KEPLER_BOUND : thm =
+  |- !V.
+         packing V
+         ==> (?c.
+                  !r.
+                      &1 <= r
+                      ==> &(CARD (V INTER ball (vec 0,r))) <=
+                          pi * r pow 3 / sqrt (&18) + c * r pow 2)
+
+NC_VM_AUDIT 5735 15990
+|- !V.
+       packing V
+       ==> (?c.
+                !r.
+                    &1 <= r
+                    ==> &(CARD (V INTER ball (vec 0,r))) <=
+                        pi * r pow 3 / sqrt (&18) + c * r pow 2)
+|- the_kepler_conjecture
+NC_KEPLER_OK 3 5735 15990
+
+NC_CLOSED gives the counts of hypotheses and free term variables.
+NC_FINAL_OK gives the counts of axioms and successful native observations.
+NC_CLOSED nonlinear 0 0
+NC_CLOSED LP 0 0
+NC_CLOSED classification 0 0
+NC_CLOSED Kepler 0 0
+NC_CLOSED expanded 0 0
+|- ?f. ONE_ONE f /\ ~ONTO f
+|- !P x. P x ==> P ((@) P)
+|- !t. (\x. t x) = t
+NC_FINAL_OK 3 21725

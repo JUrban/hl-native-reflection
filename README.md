@@ -1,9 +1,16 @@
 # Verified native computation in HOL Light
 
-Can a proof use a large multiplication without replaying every arithmetic
-step? Here a HOL Light theorem specifies an x86 program for **all** its inputs.
+**One extended HOL Light process proved Kepler's conjecture.** It returned
+[`|- the_kepler_conjecture` and the expanded packing bound](results/kepler-theorem.txt)
+with no hypotheses. The proof combines Flyspeck's geometry, nonlinear
+inequalities, linear programs and tame graph classification in one session.
+See [the proof, assumptions and replay instructions](KEPLER.md).
+
+How can a proof use a large computation without replaying every arithmetic
+step? A HOL Light theorem specifies an x86 program for **all** its inputs.
 The experimental `X86_RUN` inference uses that theorem and one observed
-execution to produce a theorem about particular data.
+execution to produce a theorem about particular data. The [Kepler audit](results/kepler-audit.json)
+records 21,725 successful observations of the same 987-byte interpreter.
 
 The native computation rule is trusted. The program proofs run in stock HOL Light.
 Only the extended kernel can import an observation. See the [design](PLAN.md),
@@ -21,20 +28,18 @@ There is no new trace rule in this phase.
 * **All linear programs.** The same process continued through Flyspeck's
   verifier to [`|- linear_programming_results`](LP.md#how-long-did-the-full-lp-proof-take).
   It checked 43,078 leaves for 19,715 graphs using ordinary HOL inferences.
-* **One classification for all four tame graph cases.** Using the
-  Candle port's predicates, [every tame plane graph](TAME.md) has an
-  isomorphic representative in Flyspeck's 19,715-graph archive.
-  The same interpreter supplied 15,990 observations in a separate session.
-  [Stock HOL Light proved](TAME.md#does-the-lp-verifier-use-the-same-graph-list)
-  that the LP verifier and graph proofs use equal graph lists.
+* **The tame graph classification.** Using Flyspeck's own predicates,
+  [every tame plane graph](results/kepler-theorem.txt) has an isomorphic
+  representative in the LP archive. The [four cases](results/kepler-session.json)
+  used 15,990 observations including one shared table check. The kernel
+  proved the two archive lists equal and discharged `import_tame_classification`.
 * **A small example to start with.** The [subdivision proof](RESULTS.md#a2--how-expensive-is-subdivision)
   uses a 72-byte loop to bound a polynomial over a real interval.
   You can compare the same calculation with stock HOL Light and Candle.
 
-[What remains for Kepler?](KEPLER.md) The joint session has reached
-[`|- import_tame_classification ==> the_kepler_conjecture`](results/kepler-theorem.txt).
-The remaining premise requires the graph classification with Flyspeck's
-own predicates in that session.
+The successful run was incremental. A second fresh process on the same
+host [repeated the proof up to the graph computations](results/kepler-replay.txt).
+A fresh replay of the entire one-command target is still outstanding.
 
 ## How can I try it?
 
@@ -71,6 +76,7 @@ make nl-join GROUP=small WORKERS=4 # one session for the small V4 records
 make nl-join GROUP=all METHOD=series WORKERS=12 # one theorem for all 23,242
 make nl-reassemble WORKERS=12 # continue to the nonlinear premise
 make kepler-archive    # compare the two archive terms in stock HOL
+make kepler WORKERS=24 # full extended proof, allow many hours
 make tame-bench        # both C controls for triangles
 make tame-identify     # compare the four lists with the full Flyspeck archive
 make tame-stock        # the two program implications for the triangle case
@@ -87,6 +93,7 @@ Python, run
 ```sh
 python3 scripts/nl_inventory.py all results/nl-series-all.log.gz | diff -u results/nl-series-all.json -
 python3 scripts/tame_session.py | diff -u results/tame-session.json -
+python3 scripts/kepler_session.py results/kepler-events.log.gz | diff -u results/kepler-session.json -
 ```
 
 These compare reports. Only a HOL replay constructs the theorems.

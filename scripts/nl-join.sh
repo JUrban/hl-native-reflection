@@ -86,6 +86,8 @@ python3 scripts/nl_inventory.py "$group" "$log" | tee "build/join-$name-inventor
 sha256sum build/vm.bin "build/join-$ordinary.tsv" "build/join-$name.json"
 if [[ $name == kepler ]]; then
     grep -axF 'NC_KEPLER_OK 3 5735 15990' "$log"
+    grep -axF 'NC_FINAL_OK 3 21725' "$log"
     python3 scripts/kepler_lp.py "$log" >build/kepler/lp.json
     python3 scripts/kepler_audit.py --full build/kepler/full.audit | tee build/kepler/audit.json
+    python3 scripts/kepler_session.py build/kepler/events.log.gz --from-log "$log" >build/kepler/session.json
 fi

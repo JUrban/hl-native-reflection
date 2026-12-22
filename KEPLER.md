@@ -1,79 +1,132 @@
-# How close is a single HOL Light proof of Kepler?
+# How did one HOL Light session prove Kepler's conjecture?
 
-In [one HOL Light session](results/kepler-theorem.txt) we have reached
-`|- import_tame_classification ==> the_kepler_conjecture`. The LPs
-and nonlinear inequalities have been discharged. The triangle,
-quadrilateral and pentagon cases passed with Flyspeck's definitions.
-We still need the hexagon case and the final inference.
+On 22 December 2026 the extended kernel returned
+[`|- the_kepler_conjecture`](results/kepler-theorem.txt). The same
+process unfolded Flyspeck's definition and proved
 
-## How is the joint run set up?
+```
+|- !V. packing V
+       ==> ?c. !r. &1 <= r
+                   ==> &(CARD (V INTER ball (vec 0,r))) <=
+                       pi * r pow 3 / sqrt (&18) + c * r pow 2
+```
 
-After `make setup candle`, `make kepler WORKERS=24` starts the
-[development driver](proof/kepler.ml). This is an in-progress replay
-target. It builds the graph jobs, proves the nonlinear premise, continues
-through the full Flyspeck build including LPs, and requests a second
-round of graph computation under Flyspeck's definitions. Allow many
-hours. The log is `build/join-kepler.log`.
+Here `V` is a set of centres in three-dimensional Euclidean space.
+For each packing, the same constant `c` works for every radius at
+least one. The term in `r pow 2` becomes negligible relative to the
+cubic term as the radius grows. Both the named and expanded theorems
+have **zero hypotheses and zero free term variables**.
 
-The [final inference](proof/kepler_final.ml) checks the literal archive
-equality, folds the graph theorem into the named classification premise,
-and applies the main implication. It checks both the name and the full
-packing bound, with no hypotheses. The [audit](TRUST.md#what-goes-into-the-kepler-audit)
-must cover 5,735 nonlinear and 15,990 graph observations. The driver
-requires the original three axioms throughout. These are acceptance
-criteria for the run.
+## What does the result rest on?
 
-The joint run keeps its HOL process alive between stages. In development
-we used DMTCP for separate compatibility tests. A successful restore
-resumes the same kernel state, including the observation history. This
-also means trusting the checkpoint and restore machinery for that run.
-Some large restores failed here. We started a second fresh replay for
-recovery and keep the proofs from different processes separate.
+* HOL Light's kernel and OCaml execution. `check_axioms()` passed
+  with the three standard axioms of infinity, choice and extensionality.
+* The trusted [`X86_RUN` inference](kernel/run.ml.inc) and its
+  [observation boundary](TRUST.md), including the monitor, OS and
+  processor agreement with the x86 model. The program correctness
+  proof for the 987 interpreter bytes can run in stock HOL Light.
+  The Kepler derivation itself requires the extension.
+* The [source pins](scripts/fly.sh) for Flyspeck and the Candle port,
+  the [HOL Light and s2n-bignum revisions](scripts/setup.sh), and the
+  [adaptations](#what-changed-in-flyspeck) determine the definitions
+  and proof scripts. In particular, the theorem uses Flyspeck's
+  graph predicates and its packing statement.
+* The [session audit](results/kepler-audit.json) contains 5,735
+  nonlinear and 15,990 graph observations. The session constructed
+  all theorems used in the join. It imported no theorems from other
+  processes. The log accounts for successful calls in the process,
+  without claiming that every call was necessary.
 
-A [fresh second process](results/kepler-replay.txt) on the same host
-repeated the nonlinear proof with 24 workers. It then completed all
-245 build entries after `nonlinear/merge_ineq.hl` through the final
-implication and loaded the graph proofs. This process reached
-`|- import_tame_classification ==> the_kepler_conjecture` with
-[5,735 nonlinear observations](results/kepler-replay-audit.json).
-It stopped before the graph computations. It used the working tree
-during development, with no checkpoint restore or proof imports.
+## How were the premises discharged?
 
-A separate test with the extracted definitions used a prior table
-observation. The standalone driver refused the nonempty log. The
-joint driver preserved the original entry and added exactly 12 successful
-calls for the triangle case, including a new table proof. It returned
-the closed classification for `planeGraphsP 0` and `tri_archive`.
-
-## What does Flyspeck require?
-
-The [last file](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_kepler_conjecture.hl#L70-L94)
+The [last Flyspeck file](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/general/the_kepler_conjecture.hl#L70-L94)
 uses `Linear_programming_results.linear_programming_results_th` to
-simplify the antecedent of its main implication. We obtained
-`The_kepler_conjecture.tame_nonlinear_imp_kepler_conjecture` in the joint run.
+rewrite its main implication. The resulting theorem was
 
 ```
 |- import_tame_classification /\ the_nonlinear_inequalities
    ==> the_kepler_conjecture
 ```
 
-The [LP proof](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/tame/linear_programming_results.hl)
-runs Flyspeck's verifier over the archive. The [file checks](LP.md#how-long-did-the-full-lp-proof-take)
-took 5 h 1 min with no additional native calls. The shorter
-`Build.build_sequence_main_statement` skips the LP proof.
+| Piece | Evidence from the joint session |
+| --- | --- |
+| Nonlinear inequalities | [All 23,242 cases](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) supplied 812 prepared inequalities and 541 original inequalities. Flyspeck's own merge proofs gave `|- the_nonlinear_inequalities`. |
+| Linear programs | [All 39 files](LP.md#how-long-did-the-full-lp-proof-take) gave 43,078 leaves and every one of the 19,715 archive identifiers exactly once. Ordinary HOL inferences gave `|- linear_programming_results`. |
+| Graph classification | The [four case proofs](results/kepler-theorem.txt) used Flyspeck's own graph constants. The kernel identified their concatenated lists with the LP archive by [equality of the literal lists](proof/kepler_import.ml). This yielded `|- import_tame_classification`. |
+| Final inference | [Conjunction and modus ponens](proof/kepler_final.ml) discharged both premises. [The closing script](proof/kepler_close.ml) checks the results and the audit. |
 
-| Piece | Evidence | What remains |
-| --- | --- | --- |
-| Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Discharged |
-| Archive | [Equality](proof/kepler_import.ml) between the LP and graph lists in the joint session | Prove equality with the concatenation of the four case archives in this session |
-| Graphs | [All four cases](TAME.md) for the port's definitions, [first three cases](results/kepler-theorem.txt) for Flyspeck's definitions | Finish the enumeration under Flyspeck's declarations |
-| LP and main implication | Archive well-formedness, [all LP certificates](LP.md), full geometry through the final implication | Discharged LPs |
-| Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
+The successful run was **incremental**. We continued the 12-worker
+nonlinear session through the LPs and geometry, repairing failed proof
+scripts and retrying them. We ran each graph case interactively with
+up to 68 monitors, retaining its proofs in the same process, then used
+the [same join](proof/tame_cases.ml) as the combined driver. Rerunning
+the closing script on those theorem values reproduced the conclusion
+and a byte-for-byte identical audit.
 
-The 28-worker replay covered individual nonlinear records. The fresh
-clone checked a mixed subset, the triangle classification and the graph
-archive join, among [other tests](RESULTS.md#which-checks-passed-in-a-fresh-clone).
-Neither replay repeated the four-case enumeration from scratch.
+| Largest face | Jobs proved | Successful retries | Seconds for jobs and case join |
+| --- | ---: | ---: | ---: |
+| Triangle | 11 | 0 | 31.38 |
+| Quadrilateral | 969 | 0 | 2,414.58 |
+| Pentagon | 10,645 | 0 | 19,237.60 |
+| Hexagon | 4,364 | 92 | 8,599.48 |
+
+The [filtered events](results/kepler-events.log.gz) give these
+[case totals](results/kepler-session.json). The 92 hexagon jobs
+that were refused on the first attempt succeeded with checked
+intermediate stacks. Refusals yielded no theorem. The shared table
+took one additional observation and 10.95 seconds. The case timers
+exclude preparation of the archive indices, library loading and the
+last combination of the four cases. For the last two cases we set
+OCaml's `minor_heap_size` to 4,194,304 words and `space_overhead` to
+300, compacting once before the pentagon case. These are measurements
+on a shared Xeon. Development pauses and proof repairs make the
+session lifetime unsuitable as an end-to-end benchmark.
+
+## What can I reproduce?
+
+With Python alone, check the event counts, retry sets, successful job
+identifiers and LP inventory against the stored reports.
+
+```sh
+python3 scripts/kepler_session.py results/kepler-events.log.gz | diff -u results/kepler-session.json -
+python3 scripts/kepler_lp.py results/kepler-lp.txt
+```
+
+To construct the proof, follow the [system requirements](README.md#how-can-i-try-it)
+and run the [combined driver](proof/kepler.ml) on a trusted Linux x86-64
+machine. Allow many hours and substantial RAM and disk space. The
+child-count files alone take about 4 GiB. The raw input audit takes
+another 1.89 GB. The worker count controls the maximum number of
+concurrent monitors.
+
+```sh
+make setup candle
+make kepler WORKERS=24
+grep -E '^NC_(CLOSED|FINAL_OK|KEPLER_OK)' build/join-kepler.log
+diff -u results/kepler-audit.json build/kepler/audit.json
+```
+
+Expect `NC_FINAL_OK 3 21725` and `NC_KEPLER_OK 3 5735 15990`.
+The raw audit stays in `build/kepler/full.audit`. Its
+[summary](TRUST.md#what-goes-into-the-kepler-audit) ignores completion
+order. Different successful fallback paths can change the input hashes.
+
+**Replay status.** A complete unattended replay of `make kepler` from
+a clean checkout remains to be done. A [fresh second process](results/kepler-replay.txt)
+on the same host repeated the nonlinear proof with 24 workers. It
+then completed all 245 build entries after `nonlinear/merge_ineq.hl`
+through the final implication and loaded the graph proofs. This
+process reached `|- import_tame_classification ==> the_kepler_conjecture`.
+Its [nonlinear audit](results/kepler-replay-audit.json) matched all
+5,735 inputs with multiplicity. It stopped before the graph computations.
+It used the working tree during development, with no checkpoint restore
+or proof imports.
+
+We used DMTCP for separate compatibility tests. A successful restore
+resumes the same kernel state, including the observation history. This
+also means trusting the checkpoint and restore machinery for that run.
+Some large restores failed here. The joint proof kept its HOL process
+alive through the stages.
 
 ## Can the two libraries coexist?
 
@@ -155,9 +208,9 @@ definitions of `packing` and the other symbols still matter.
 | Archive and LPs | OCaml compiles the archive data separately. HOL proves equality of the two literal lists. The [LP driver](proof/kepler_lp.ml) changes file order, graph term construction, product reuse and addition order. Flyspeck's proof of `ALL` combines the results. |
 | Focused tests only | [The small graph test](scripts/kepler_defs.py) extracts definitions, replaces `new_definition'` with `new_definition` and proves `map = MAP` by induction. The [geometry test](proof/kepler_reduction.ml) stops before the last LP rewrite. Neither shortcut is in the joint run. |
 
-## What still needs a graph proof?
+## How did the graph proofs transfer?
 
-The graph session used the [Candle port's definitions](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/proof/defs.ml).
+The earlier standalone graph session used the [Candle port's definitions](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/tame-candle/proof/defs.ml).
 The
 [interface](proof/kepler_defs.ml) instead opens Flyspeck's three
 modules. It derives the recursion equations for `sumn` and `flatten`
@@ -193,7 +246,5 @@ classification into exactly `import_tame_classification`.
 An incremental run and a fresh `scripts/kepler-probe.sh reduction`
 proved [the reduction](results/kepler-reduction.txt) with three axioms
 and zero native observations. Both checked the expanded packing bound.
-All four graph cases and both arithmetic premises
-remain in the implication. The joint run must prove them in one process.
-No saved digest, output log or theorem from another HOL process
-can supply these premises.
+All four graph cases and both arithmetic premises remain in this test
+implication. The joint run discharged them all.

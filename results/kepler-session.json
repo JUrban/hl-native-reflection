@@ -1,0 +1,50 @@
+{
+  "axioms": 3,
+  "nonlinear_observations": 5735,
+  "graph_observations": 15990,
+  "workers": 68,
+  "table_s": 10.952938,
+  "cases": [
+    {
+      "case": 0,
+      "jobs": 11,
+      "methods": {
+        "walk": 11
+      },
+      "refusals": 0,
+      "parts_and_join_s": 31.379832,
+      "success_call_s": 85.746663
+    },
+    {
+      "case": 1,
+      "jobs": 969,
+      "methods": {
+        "walk": 969
+      },
+      "refusals": 0,
+      "parts_and_join_s": 2414.584024,
+      "success_call_s": 34006.650919
+    },
+    {
+      "case": 2,
+      "jobs": 10645,
+      "methods": {
+        "forest": 10645
+      },
+      "refusals": 0,
+      "parts_and_join_s": 19237.604285,
+      "success_call_s": 251708.296298
+    },
+    {
+      "case": 3,
+      "jobs": 4364,
+      "methods": {
+        "forest": 4272,
+        "path": 92
+      },
+      "refusals": 92,
+      "parts_and_join_s": 8599.482712,
+      "success_call_s": 120957.419761
+    }
+  ]
+}

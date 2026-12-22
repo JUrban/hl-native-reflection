@@ -69,9 +69,12 @@ counts for the nonlinear and graph groups. Each entry contains two byte
 lengths in the same format, followed by the two input buffers. The
 [summary](scripts/kepler_audit.py) hashes each length-prefixed pair, sorts
 the raw 32-byte digests within each group, and hashes their concatenation.
-This keeps repeated inputs and ignores thread scheduling. For example, the
-[separate graph session](results/tame-vm-audit.json) had 15,990 distinct
-inputs. Its nonlinear count is zero.
+This keeps repeated inputs and ignores thread scheduling. The
+[joint session](results/kepler-audit.json) had 5,735 nonlinear inputs
+(5,701 distinct) and 15,990 graph inputs (all distinct). The nonlinear
+group matches the [second replay](results/kepler-replay-audit.json).
+The earlier [standalone graph session](results/tame-vm-audit.json) used
+a different mix of programs for the hexagon case.
 
 ## Why stop at a breakpoint?
 
