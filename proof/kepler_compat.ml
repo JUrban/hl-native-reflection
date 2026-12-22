@@ -3,6 +3,17 @@
    The caller decides where to stop. No observations are permitted here. *)
 needs "../../proof/nl_merge.ml";;
 
+(* Direct and nested requests for adapted files use the same source. *)
+needs "../kepler/ports.ml";;
+let nc_fly_load name =
+  let path = "../kepler/" ^ name in
+  if not (needb path) then failwith ("kepler: " ^ name);
+  State_manager.neutralize_state ();;
+let flyspeck_needs s =
+  if List.mem s nc_fly_ports then nc_fly_load s else flyspeck_needs s;;
+let needs s =
+  if List.mem s nc_fly_ports then nc_fly_load s else needs s;;
+
 let nc_kepler_through last =
   let seq = Build.build_sequence_full in
   let first = index "nonlinear/merge_ineq.hl" seq in

@@ -75,6 +75,7 @@ corpus: fly
 # Requires the Candle checkout from make candle.
 nl-sources: fly
 	python3 scripts/formal.py
+	python3 scripts/kepler.py
 	python3 scripts/port.py
 
 .PHONY: mini-scale
