@@ -202,3 +202,8 @@ nl-prepare: corpus nl-sources
 .PHONY: nl-routes
 nl-routes: corpus nl-sources
 	taskset -c $(CPU) scripts/nl-prepare.sh routes
+
+.PHONY: kepler-archive
+kepler-archive: tame-archive
+	python3 scripts/formal.py
+	scripts/kepler-archive.sh

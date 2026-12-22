@@ -353,3 +353,28 @@ on the scheduled pieces were 330 for pentagons and 733 for hexagons.
 These refer to the new traversal. The earlier 728 figure concerned
 `walk7`. The planner emitted the same cuts as before on all four
 inputs, checked byte for byte. An underestimate can lead to rejection.
+
+## Does the LP verifier use the same graph list?
+
+Yes. A separate stock HOL Light proof gives
+
+```
+|- tame_archive_lists = nc_flyspeck_archive
+```
+
+Run `make kepler-archive` after setup. The [driver](scripts/kepler-archive.sh)
+loads the two [archive constructors](scripts/kepler_archive.py). The first
+comes from Flyspeck's [good_list_archive.hl](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/tame/good_list_archive.hl),
+with its empty selection of test IDs. It constructs the full list from
+`Archive_all.tame_list` with the LP arithmetic library at base 200.
+The second reads our exported file and uses ordinary HOL numerals. For
+example, the LP constructor represents vertex 12 by `D12 _0`. The
+[conversion](proof/kepler_archive.ml) uses `Arith_num.NUM_THM` and
+`Arith_num.NUM_TO_NUMERAL_CONV` to prove each distinct numeral equality,
+then applies congruence through all three list levels. `TRANS` checks
+the resulting terms against the two definitions. The proof covers all
+19,715 entries in order.
+
+This equality concerns the list alone. It leaves the equivalence of the
+graph predicates open. No LP certificates or graph enumeration jobs run
+during this test.
