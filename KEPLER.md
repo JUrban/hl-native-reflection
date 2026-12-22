@@ -1,8 +1,8 @@
 # How close is a single HOL Light proof of Kepler?
 
-The session that proved the nonlinear premise has loaded Flyspeck's
-LP verifier and proved `ALL good_list` for the 19,715 graph archive
-entries. A separate geometry session has proved an implication from
+The session that proved the nonlinear premise has also proved
+[`|- linear_programming_results`](results/kepler-lp.txt) for all 19,715
+archive entries. A separate geometry session has proved an implication from
 the four graph cases, LPs and nonlinear inequalities to Kepler using
 Flyspeck's own graph definitions. We have **not** proved
 `|- the_kepler_conjecture`.
@@ -50,9 +50,8 @@ simplify the antecedent of its main implication. We expect
 ```
 
 The [LP proof](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/text_formalization/tame/linear_programming_results.hl)
-runs Flyspeck's verifier over the archive. We can use that proof for
-the first attempt. A [native arithmetic check](LP.md) can wait until
-we know where the verifier spends its time. The shorter
+runs Flyspeck's verifier over the archive. The [file checks](LP.md#how-long-did-the-full-lp-proof-take)
+took 5 h 1 min with no additional native calls. The shorter
 `Build.build_sequence_main_statement` skips the LP proof.
 
 | Piece | Evidence | What remains |
@@ -60,7 +59,7 @@ we know where the verifier spends its time. The shorter
 | Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Use the theorem directly in the final inference |
 | Archive | [Equality](proof/kepler_import.ml) between the LP archive and the concatenation of the four case archives in the geometry session | Repeat in the joint session |
 | Graphs | [All four cases](TAME.md) for the port's definitions, plus [the implication](#what-still-needs-a-graph-proof) with Flyspeck's definitions | Run the enumeration again under the actual declarations in the joint session |
-| LP and main implication | Archive well-formedness, [LP experiments](LP.md), geometry through Flyspeck's theorem audit | Finish the LP certificates and repeat the geometry in the joint session |
+| LP and main implication | Archive well-formedness, [all LP certificates](LP.md), geometry through Flyspeck's theorem audit | Finish the geometry in the joint session |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
 The 28-worker replay covered individual nonlinear records. The fresh

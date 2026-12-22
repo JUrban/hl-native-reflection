@@ -17,7 +17,10 @@ There is no new trace rule in this phase.
   proved [all 23,242 cases](FLYSPECK.md#can-one-session-combine-nonlinear-theorems)
   using 5,735 observations of a proved 987-byte interpreter. Flyspeck's
   reconstruction proofs then gave [`|- the_nonlinear_inequalities`](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler)
-  without further native calls. This was a focused load of the relevant sources.
+  without further native calls.
+* **All linear programs.** The same process continued through Flyspeck's
+  verifier to [`|- linear_programming_results`](LP.md#how-long-did-the-full-lp-proof-take).
+  It checked 43,078 leaves for 19,715 graphs using ordinary HOL inferences.
 * **One classification for all four tame graph cases.** Using the
   Candle port's predicates, [every tame plane graph](TAME.md) has an
   isomorphic representative in Flyspeck's 19,715-graph archive.
@@ -28,10 +31,9 @@ There is no new trace rule in this phase.
   uses a 72-byte loop to bound a polynomial over a real interval.
   You can compare the same calculation with stock HOL Light and Candle.
 
-[What remains for Kepler?](KEPLER.md) Flyspeck supplies its own LP
-verifier. The next steps are to run that proof, identify the graph
-predicates and combine the results in one session. The [linear program
-survey](LP.md) also explores accelerating the arithmetic later.
+[What remains for Kepler?](KEPLER.md) The joint session still needs
+to finish Flyspeck's geometry, prove the graph classification with
+Flyspeck's own predicates and combine the results.
 
 ## How can I try it?
 

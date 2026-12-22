@@ -4,10 +4,40 @@ The [Flyspeck verifier](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba8
 takes a hypermap and a tree of case splits. At a terminal case it generates
 inequalities under the hypotheses for that branch. It combines them to
 derive a contradiction. Each split also needs a proof that its children
-cover all possibilities. The final theorem still uses the nonlinear
-inequalities, main estimate and a hypermap isomorphism as hypotheses.
+cover all possibilities. The resulting proposition includes the nonlinear
+inequalities, main estimate and a hypermap isomorphism in its antecedent.
+The [theorem](results/kepler-lp.txt) itself has no hypotheses.
 See the [original description](https://github.com/flyspeck/flyspeck/blob/1ce0353008eba83d3c76ae9a25c3c242e4802d53/formal_lp/README.txt)
 and [Candle's focused replay](https://github.com/JUrban/flyspeck-candle-project/blob/bce068ce33343cd408a4947df4e43364b41bab0e/docs/progress/2026-09-17-v1.5-real-lp-certificate-probe.md).
+
+## How long did the full LP proof take?
+
+The HOL Light process holding `|- the_nonlinear_inequalities` also
+produced `|- linear_programming_results`. Its three standard axioms and
+5,735 observations were unchanged. The LP verification used ordinary
+HOL inference throughout. Each of the 19,715 archive identifiers occurred
+exactly once in the results of the 39 files.
+
+| What the timers cover | Seconds |
+| --- | ---: |
+| Sum of elapsed times for the files | 18,053.2 |
+| Inside the verifier | 17,311.4 |
+| Obtaining row theorems | 5,632.1 |
+| Other terminal work, including the two sums | 11,264.5 |
+| Just the two sums per leaf | 6,835.2 |
+
+These intervals overlap. The sums took 1 h 54 min over all 43,078
+leaves. Even eliminating the entire terminal step after row generation
+would save at most 3 h 8 min here. The cache reused 102,225,682 products
+and computed 10,430,736 on misses.
+
+These are wall times from an incremental run on the shared Xeon. The
+first three files were checked before the call that finished the archive.
+The 5 h 1 min total includes reading certificates and garbage collection.
+It excludes building the archive, initialising the inequalities, the
+separate trials and the final assembly of the theorem. To recompute
+these figures from the [selected log lines](results/kepler-lp.txt), run
+`python3 scripts/kepler_lp.py results/kepler-lp.txt`.
 
 ## How big is the input?
 
@@ -141,7 +171,7 @@ first pass. In `build/kepler-lp-trial.log` each `NC_LP_TRIAL` line gives
 file, cache bits (0 disables it), pairing flag, leaves, hits, misses,
 then seconds for row generation, the two sums, all terminal work
 excluding row generation (including the sums), and the complete verifier.
-The main LP replay still has to check every certificate.
+The main LP replay checked those certificates again.
 
 All six passes use the [same graph constructor](proof/kepler_lists.ml).
 It looks up the typed HOL list constructors once and builds the vertices
