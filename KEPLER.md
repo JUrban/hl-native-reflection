@@ -1,8 +1,9 @@
 # How close is a single HOL Light proof of Kepler?
 
-The session that proved the nonlinear premise is replaying the main
-development. A separate stock test now proves the four-case reduction
-using definitions extracted from Flyspeck. We have **not** proved
+The session that proved the nonlinear premise has loaded Flyspeck's
+LP verifier and proved `ALL good_list` for the 19,715 graph archive
+entries. A separate stock test proves the four-case reduction using
+definitions extracted from Flyspeck. We have **not** proved
 `|- the_kepler_conjecture`.
 
 ## How is the joint run set up?
@@ -51,7 +52,7 @@ we know where the verifier spends its time. The shorter
 | Nonlinear premise | [One theorem](FLYSPECK.md#how-do-the-cases-imply-the-nonlinear-premise-of-kepler) from all 23,242 cases, using 5,735 observations | Use the theorem directly in the final inference |
 | Archive | [Stock HOL equality](TAME.md#does-the-lp-verifier-use-the-same-graph-list) for both constructions of the 19,715 entries | Apply the conversion to the full build's archive definition |
 | Graphs | [All four cases](TAME.md) for the port's definitions, plus a separate [interface test](#what-still-needs-a-graph-proof) against Flyspeck's equations | Run the enumeration again under the actual declarations in the joint session |
-| LP and main implication | Upstream source, [input survey](LP.md) | Run and check the resulting theorems here |
+| LP and main implication | Archive well-formedness, verifier loaded, [input survey](LP.md) | Check the certificates and prove the implication |
 | Final application | Proposed | Apply `MP` to that implication and the conjunction of the two premise theorems, check the exact conclusion, hypotheses, axioms and observation history |
 
 The 28-worker replay covered individual nonlinear records. The fresh
@@ -77,8 +78,22 @@ each file. It stops before the old serialization path. The
 [selected log lines](results/kepler-probe.txt) include the failed direct
 load, the two successful files, and a refusal to continue through the
 serialization file. The indices in this log count build entries from
-zero. The build list includes repeated files. Compatibility of the full
-sequence and the total time remain open.
+zero. The build list includes repeated files.
+
+The same session reached entry 183, `../formal_lp/hypermap/verify_all.hl`.
+It still had three axioms and 5,735 observations. This was incremental,
+with failed proof scripts repaired and retried. The [source adapter](scripts/kepler.py)
+generates the changed files from the pinned Flyspeck sources. In
+particular, the nonlinear and LP libraries both name a constant
+`list_sum`. The LP code uses `foldr` and the nonlinear code uses
+`ITLIST`. List induction proves the equation expected by the LP code
+for the constant already defined by the nonlinear library. This keeps
+all later statements about the same function.
+
+Flyspeck took 1,848 seconds in `tame/good_list_archive.hl`, including
+construction of the archive term and the proof that every list meets
+the LP verifier's structural requirements. The graph classification,
+which quantifies over *all* tame plane graphs, is a different claim.
 
 After `make setup candle`, start a separate process with an empty audit.
 Choose one endpoint. The longer runs may take many hours and are
@@ -87,6 +102,7 @@ development probes.
 ```sh
 make kepler-probe                         # through hypermap
 make kepler-probe STOP=before-lp          # load the LP checker
+make kepler-probe STOP=lp-trial           # compare two LP proof optimisations
 make kepler-probe STOP=lp                 # also verify the certificates
 make kepler-probe STOP=implication        # continue to the final implication
 ```

@@ -26,3 +26,21 @@ NC_INDEX 292 general/the_main_statement.hl
 NC_INDEX 294 general/the_kepler_conjecture.hl
 NC_INDEX 295 general/serialization.hl
 # NC_STOP_REFUSED
+
+Stock comparison of the direct constructor and both archive definitions
+
+#             NC_LP_LISTS_OK 19715
+#             NC_LP_ARCHIVE_OK 19715
+
+Further progress in the live nonlinear session (incremental, selected files)
+
+NC_FLY_OK packing/TSKAJXY2.hl 10.394353
+NC_FLY_OK tame/tame_defs.hl 3.296026
+NC_FLY_OK tame/tame_opposite.hl 1.445543
+NC_FLY_OK tame/ssreflect/seq2-compiled.hl 10.944281
+NC_FLY_OK tame/ssreflect/FNJLBXS-compiled.hl 19.569975
+NC_FLY_OK local/pent_hex.hl 195.140685
+Done: |- ALL good_list tame_archive_list
+NC_FLY_OK tame/good_list_archive.hl 1848.071051
+NC_FLY_OK ../formal_lp/hypermap/verify_all.hl 0.114834
+NC_FLY_THROUGH ../formal_lp/hypermap/verify_all.hl 3 5735
