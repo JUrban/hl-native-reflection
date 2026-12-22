@@ -160,6 +160,19 @@ old = 'needs (Filename.concat project_root_dir "formal_graph/archive/archive_all
 assert s.count(old) == 1
 write(name, s.replace(old, 'needs "../formal_graph/archive/archive_all.ml";;'))
 
+name = "tame/CKQOWSA_3.hl"
+s = read(name)
+# The current NORM_CROSS gives the square directly. Expose the
+# numerator's square first, then use the dot-product identity.
+i = s.index("let triangle_height_lemma")
+a = s.index("REWRITE_TAC[NORM_POW_2; NORM_CROSS]", i)
+b = s.index("REWRITE_TAC[DOT_LSUB; DOT_RSUB;", a)
+c = s.index("POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC", b)
+s = (s[:a] + "REWRITE_TAC[REAL_POW_DIV; NORM_CROSS] THEN\n"
+     "     REWRITE_TAC[NORM_POW_2] THEN\n     " + s[b:c] +
+     s[c:].replace("POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC", "POP_ASSUM MP_TAC", 1))
+write(name, s)
+
 (out / "ports.ml").write_text(
     "let nc_fly_ports = [" + ";".join(f'"{f}"' for f in ports) + "];;\n"
 )
