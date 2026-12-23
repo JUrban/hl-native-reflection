@@ -12,8 +12,11 @@ graph premise. The proof uses an extended HOL Light kernel.
 
 The evidence is pinned to
 [`a8c9a118`](https://github.com/JUrban/hl-native-reflection/tree/a8c9a11830eb25464c40df550053aa70f3d0e90e).
-That revision predates this directory. The numbers and proof links in the
-PDF refer to the original files at that revision. See
+That revision predates this directory. The project measurements and proof
+links refer to the original files at that revision. The additional 6 min
+18 s timing in Section 4.2 comes from a reader who ran `make vm-proof` on
+a separate two-core machine. No log was supplied for that run. It covers
+the interpreter proof only and is excluded from the generated tables. See
 [KEPLER.md](../KEPLER.md) for proof replay and
 [TRUST.md](../TRUST.md) for the observation assumptions.
 

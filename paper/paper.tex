@@ -44,6 +44,9 @@
 \keywords{HOL Light, proof by reflection, machine-code verification, Flyspeck, sphere packing}
 \supplement{Proof scripts, native monitor, interpreter, measurements and session records}
 \supplementdetails[subcategory={Source code and data}]{Software}{https://github.com/JUrban/hl-native-reflection}
+\funding{This work was supported by the ERC Advanced Grant NextReason
+(grant agreement 101200949) and by the sponsors of the AI4REASON institute
+(\url{https://ai4reason.eu/funding}).}
 \hideLIPIcs
 \nolinenumbers
 % The repository draft has no proceedings volume or publication licence.
@@ -54,22 +57,19 @@
 \maketitle
 
 \begin{abstract}
-How can a proof assistant use the result of a long computation on a real processor?
-We extend HOL Light with a trusted inference that requires a theorem about
-the exact machine code to be run. The theorem covers all inputs. The inference
-observes one execution and returns an instance of the proved relation.
-We prove in ordinary HOL Light why the first stop at a breakpoint suffices
-for this inference, conditional on the observation corresponding to a path
-in the x86 model. We then verify a \vmbytes-byte interpreter and build
-a proof-producing compiler for it. This lets two very different parts of
-Flyspeck share the same machine proof. In one extended HOL Light session
-we proved the nonlinear inequalities, classified the tame plane graphs
-against the archive used by the linear programs, and combined both results
-with Flyspeck's geometry and linear programming proofs. The session returned
-the Kepler conjecture with no hypotheses. It combined 23,242 nonlinear
-cases and four graph searches, recording \allcalls{} successful native
-observations. The linear programs used ordinary inference throughout.
-We report the costs of proof construction and execution separately.
+We extend HOL Light with a trusted inference that observes a machine-code
+execution and returns a theorem about its result. It requires a proof
+about the exact program bytes for all inputs. We prove in ordinary
+HOL Light why the first stop at a breakpoint suffices, provided the
+observation corresponds to a path in the x86 model. A verified
+\vmbytes-byte interpreter and a proof-producing compiler let two parts of
+Flyspeck share one machine proof. In a single extended HOL Light session
+we proved 23,242 nonlinear cases, classified the tame plane graphs against
+the archive used by the linear programs, and combined both results with
+Flyspeck's geometry and linear programming proofs. The session recorded
+\allcalls{} successful native observations. The linear programs used ordinary
+inference throughout. The incremental session returned the Kepler conjecture
+with no hypotheses. A fresh replay stopped before the graph computations.
 \end{abstract}
 
 \section{What was left to combine?}\label{sec:intro}
@@ -92,14 +92,12 @@ it is
   \Rightarrow
   \underbrace{\mathtt{the\_kepler\_conjecture}}_{K}.
 \]}
-What would it take to apply modus ponens to this very theorem?
-The incoming proofs must establish $G$ and $N$ for the constants
-of the loaded development. A theorem printed by another process, even
-with the same spelling, cannot be passed to HOL Light's modus ponens.
-One must also bridge several changes of representation. The inequalities
-presented to the numerical verifier have already been split into cases.
-The four graph searches work with separate lists. The linear programs
-use a single list, and their correctness depends on which list it is.
+What would it take to apply modus ponens here? We need proofs of $G$
+and $N$ for the constants of this development. A theorem printed by
+another process cannot be passed to HOL Light's modus ponens. We also
+have to reassemble the inequalities from the cases checked numerically
+and prove that concatenating the four graph lists gives the exact
+archive used by the linear programs.
 
 \begin{figure}[t]
 \centering
@@ -507,7 +505,9 @@ The \ev{proof/vm_input.ml}{input proof} constructs an initial value
 from the second buffer. The prologue, loop and epilogue together give
 \cref{th:vm}. It covers arbitrary input data, including malformed
 bytecode. A \ev{FLYSPECK.md}{fresh stock HOL Light run} proved it in
-5\,min 39\,s on the development host.
+5\,min 39\,s on the development host. A reader reported 6\,min 18\,s
+for \code{make vm-proof} on a separate two-core machine. Both timings
+concern the interpreter stage alone.
 
 \subsection{From equations to an implication about a numeral}
 
@@ -814,9 +814,10 @@ In the joint session, 92 hexagon jobs needed the second method
 68 concurrent monitors. The table check took a further 10.95\,s
 and one observation, bringing the graph total to 15,990. The timers
 exclude preparation of the archive indices, library loading and the
-last combination of the four cases. The calls overlap and compete
-for resources. The last column measures neither CPU time nor a
-sequential baseline.
+last combination of the four cases. The last column sums to about
+\graphhours{} hours of overlapping wall time. This sum includes waiting
+and contention, so it measures neither CPU time nor elapsed session time
+and cannot be compared directly with Candle's session times.
 
 \section{Why leave the linear programs in ordinary HOL?}\label{sec:lp}
 
@@ -1013,8 +1014,10 @@ per call, sort the fixed-length digests and hash their concatenation.
 This ignores scheduling order and preserves repetitions. The log is
 process-wide. It gives no minimal dependency set for \cref{th:kepler}.
 The standard \code{check_axioms()} test passed with infinity, choice
-and extensionality. This checks only the axiom list. The use of \run{}
-is visible separately in the audit.
+and extensionality. To inspect \run{} calls, use
+\ev{kernel/run.ml.inc}{\code{x86_log()}} for the packed history.
+The alternative \code{x86_runs()} expands every buffer into a HOL
+numeral, which is costly for the full Kepler run.
 
 The successful proof was incremental. We kept the process alive,
 repaired failed scripts and continued with the theorem values already
@@ -1032,31 +1035,33 @@ process unsuitable as a timing for the whole proof.
 
 \section{How does this compare with other ways to compute?}\label{sec:related}
 
-\paragraph*{Verified evaluation.}
-Candle is a CakeML implementation of HOL Light with a machine-checked
-soundness argument~\cite{candle}. Abrahamsson and Myreen verified a
-kernel operation for fast evaluation by proving that its conclusions
-follow by the inference rules of HOL~\cite{compute}. The extended
-account also describes adoption in HOL4~\cite{holitp}. This is the closest
-point of comparison. The Candle evaluator is part of the verified prover.
-Our extension can instead use any program satisfying a specific machine
-contract, including the specialised loop of \cref{sec:cost}. We verify
-each such program and trust the observation step. These approaches
-assign different obligations to the prover implementation, even when
-the functional checker equations agree.
+\paragraph*{Where does the machine proof end?}
+Davis and Myreen combined a soundness proof for Milawa's kernel with
+the x86 verification of its Lisp runtime, Jitawa~\cite{milawa}. Candle
+is a verified CakeML implementation of HOL Light~\cite{candle}.
+Abrahamsson and Myreen proved that Candle's fast evaluator returns
+theorems derivable by the inference rules of HOL~\cite{compute}.
+Their extended account describes adoption in HOL4~\cite{holitp}.
+Our machine proof covers the program called by the prover. This admits
+both the specialised loop of \cref{sec:cost} and the general interpreter
+of \cref{sec:vm}, while leaving the observation rule and monitor trusted.
 
-\paragraph*{Native evaluation.}
-Boespflug, D\'en\`es and Gr\'egoire use compilation to accelerate reduction
-in Coq~\cite{native}. Lean's \code{decide +native} uses its compiler and
-records an axiom for the result~\cite{lean}. In our setting the machine
-proof fixes the exact interpreter bytes and each translation comes with
-a proof relating the bytecode to the proposition. This removes the
-application compiler from the trusted path. The observation rule itself
-is a kernel extension, and the compiler used to build the trusted monitor
-still matters. A user inspecting only the list of axioms could miss this
-difference.
+\paragraph*{How does execution enter a proof?}
+In ACL2, a verified guard ensures that if the arguments of a function
+satisfy its guard, every call it makes satisfies the callee's guard.
+This enables direct execution in Common Lisp~\cite{guards}.
+Boespflug, D\'en\`es and
+Gr\'egoire use compilation to accelerate reduction in Coq~\cite{native}.
+Lean's \code{decide +native} uses its compiler and records an axiom for
+the result~\cite{lean}. In Isabelle/HOL, \code{code_reflect} makes
+generated code available in ML. A computation can produce a checkable
+certificate or be connected to the logic by an oracle~\cite{isacode}.
+Isabelle's \code{thm_oracles} reports oracle dependencies of individual
+theorems~\cite{isar}. Our audit covers the entire session. Each bytecode
+translation comes with a proof, so the application compiler can be
+untrusted even though the monitor's compiler must be trusted.
 
-\paragraph*{Flyspeck.}
+\paragraph*{What do we reuse from Flyspeck?}
 The original proof~\cite{fly,source} supplies the geometry, linear programs,
 statement and reconstruction infrastructure. The Isabelle developments
 of Bauer and Nipkow~\cite{afp,tame} give the historical classification.
@@ -1069,18 +1074,22 @@ upstream per-record timings, the parallel conjunction of \cref{sec:nl}
 and the whole proof of $K$ cover different work. We have no matched
 end-to-end comparison of two Kepler proofs.
 
-\paragraph*{Limits and next steps.}
-There is no completeness guarantee for this execution strategy. The
-\ev{src/vm.S}{interpreter} has bounded arithmetic, stack, arena and
-instruction fuel, and the monitor has an independent timeout. A
-well-founded computation can fail any of these tests. The graph retries
-show one way of exchanging input size for storage. A useful next test
-would be to check the same program numerals with a second evaluator.
-To replace the trusted observations altogether one would need a source
-of proofs of $\acc(P)$, for example by verified evaluation of the
-abstract machine. The implication on the right of \cref{fig:rule}
-would remain usable. A digest of a successful run cannot serve this
-purpose.
+\paragraph*{Could the observation rule be eliminated?}
+The \ev{src/vm.S}{interpreter} has bounded arithmetic, stack, arena and
+instruction fuel. The monitor can also time out. These limits affect
+which witnesses succeed. For each success, the proof on the right of
+\cref{fig:rule} needs only $\acc(P)$. One route would use a verified
+evaluator such as Candle's to prove the abstract run on a concrete
+witness and derive $\acc(P)$ by existential introduction.
+
+Another \ev{native-compute-worker-note.md}{proposal} would extend the
+verified HOLTrace checker~\cite{holtrace} with \code{RUN} records.
+For this session a record could identify the bytecode and a witness.
+To preserve the checker's derivability guarantee, a new machine proof
+would have to show that accepting each record justifies a HOL derivation
+of $\acc(P)$ for the very program in the trace. Repeating the native
+call alone would leave the observation assumption in place. The current
+checker has no such rule.
 
 \section{Verification and availability}\label{sec:replay}
 
@@ -1133,11 +1142,12 @@ graph computations and the final inference remains to be demonstrated.
 
 \paragraph*{Acknowledgements and development.}
 We thank the Flyspeck, HOL Light, s2n-bignum, CakeML and Candle
-contributors. Josef Urban directed the project. Claude helped draft
-the \ev{native-compute-worker-note.md}{initial proposal} and reviewed
-progress. The AI coding agent Astra implemented the extension, developed
-and adapted the proof scripts, ran the experiments and drafted this
-paper, including the figures and the scripts that produce the tables.
+contributors. Josef Urban directed the project. Claude Opus 5.5 helped
+draft the \ev{native-compute-worker-note.md}{initial proposal} and
+reviewed the repository and paper. The coding agent GPT-6.3 Astra
+at \code{xhigh} implemented the extension, developed and adapted
+the proof scripts, ran the experiments and drafted this paper, including
+the figures and table generator.
 
 \bibliography{paper}
 \end{document}

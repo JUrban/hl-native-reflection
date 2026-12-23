@@ -144,6 +144,7 @@ assert graphs["observations"] == graphs["distinct"] == 15990 and not graphs["tok
 assert session["nonlinear_observations"] == nl["observations"] == 5735
 assert session["graph_observations"] == graphs["observations"]
 macro("allcalls", f'{nl["observations"] + graphs["observations"]:,}')
+macro("graphhours", f'{sum(c["success_call_s"] for c in session["cases"]) / 3600:.0f}')
 table("graphrows", [[p + 3, f'{c["jobs"]:,}', c["refusals"],
                      f'{c["parts_and_join_s"]:,.2f}', f'{c["success_call_s"]:,.2f}']
                     for p, c in enumerate(session["cases"])])
