@@ -1,11 +1,14 @@
-# Native Reflection in HOL Light and a Single-Session Proof of the Kepler Conjecture
+# Kepler in One Kernel: Verified Machine-Code Reflection in HOL Light
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Bibliography](paper.bib) · [Table generator](data.py)
 
-This is a public draft in the LIPIcs format used by ITP. It describes how a
-trusted inference consumes a program theorem and one observed execution,
-why a breakpoint works with an eventual postcondition, and how the
-resulting theorems discharged both remaining premises in Flyspeck.
+This is a public draft in the LIPIcs format used by ITP. It explains why
+Flyspeck's proof was split across Isabelle/HOL and separate HOL Light
+sessions, and how one trusted inference closes those gaps. The rule
+consumes a program theorem and one observed execution. The paper shows
+why a breakpoint works with an eventual postcondition, how one verified
+interpreter serves two checkers, and how the resulting theorems
+discharged both remaining premises in Flyspeck.
 The paper distinguishes the [completed incremental proof](../results/kepler-theorem.txt)
 from the [second process](../results/kepler-replay.txt), which reached the
 graph premise. The proof uses an extended HOL Light kernel.
@@ -40,12 +43,17 @@ All three diagrams are drawn in [paper.tex](paper.tex).
 
 | Table | What the generator uses |
 | --- | --- |
-| 1 | [Arithmetic trials](../results/a1.csv), preserving the timeout |
-| 2 | [Small grid](../results/a2.csv) and [large grid](../results/a2-scale.csv) trials |
-| 3 | The [general](../results/nl-join-small.json) and [shared-expression](../results/nl-series-small.json) runs on the same small records |
+| 1 | Our side of the headline comparison: the [joint nonlinear run](../results/nl-series-v4.json.gz) with its [log](../results/nl-series-all.log.gz), the Candle times in the [per-record summary](../results/nl-summary.json), the graph [session report](../results/kepler-session.json) and the linear programming runs of Table 5. The Flyspeck column quotes the Flyspeck paper. |
+| 2 | [Arithmetic trials](../results/a1.csv), preserving the timeout |
+| 3 | [Small grid](../results/a2.csv) and [large grid](../results/a2-scale.csv) trials |
 | 4 | The [Kepler event log](../results/kepler-events.log.gz), checked against the graph job inventories and [session report](../results/kepler-session.json) |
 | 5 | The [joint run](../results/kepler-lp.txt), [second process](../results/kepler-replay.txt) and [control](../results/kepler-lp-baseline.txt), checked against [all 39 files](../results/lp.tsv) |
 | 6 | The [input audit summary](../results/kepler-audit.json) and [second summary](../results/kepler-replay-audit.json) |
+
+The text of Section 5.2 also uses the [general](../results/nl-join-small.json)
+and [shared-expression](../results/nl-series-small.json) runs on the same
+small records. The line counts of the trusted additions in Section 1 are
+counted from [kernel](../kernel) and [the monitor](../src/monitor.c).
 
 The generator also checks the SHA-256 of the interpreter bytes extracted
 from [the machine proof](../proof/vm_code.ml), the ordered nonlinear

@@ -61,6 +61,10 @@ again = load("kepler-replay-audit.json")
 assert digest == audit["vm_sha256"] == again["vm_sha256"]
 assert len(image) == 987 and f"| vm | 987 | 231 | `{digest}` |" in read("forms.md")
 macro("vmbytes", len(image))
+# Lines of the trusted additions, counted as in wc -l.
+for name, path in (("runlines", "kernel/run.ml.inc"), ("pinlines", "kernel/pin.ml.inc"),
+                   ("monitorlines", "src/monitor.c")):
+    macro(name, (root / path).read_text().count("\n"))
 
 # Early measurements. Preserve timeouts, including the first failed trial.
 arith = rows("a1.csv")
@@ -115,7 +119,22 @@ with gzip.open(results / "nl-series-all.log.gz", "rt") as f:
 assert f'NC_JOIN_OK 23182 5713 {v4["wall_s"]}' in lines
 seconds = float(re.search(r"NC_COMBINE_OK 60 22 ([\d.]+)", lines)[1])
 macro("nltime", f'{seconds + v4["wall_s"]:,.2f}')
+macro("nlhours", f'{(seconds + v4["wall_s"]) / 3600:.1f}')
+macro("nlordwall", f'{v4["wall_s"]:,.2f}')
 macro("leafcount", f'{corpus["v4"]["leaves"]:,}')
+# Headline comparison. Summed worker and parent times overlap and include contention.
+work = {k: sum(g[k] for g in v4["groups"]) for k in ("source_s", "program_s", "observation_s")}
+macro("nlobs", f'{work["observation_s"]:,.2f}')
+macro("nlparent", f'{work["source_s"] + work["program_s"]:,.2f}')
+macro("nlsumhours", f"{sum(work.values()) / 3600:.1f}")
+dev = load("nl-summary.json")
+assert dev["routes"]["v4"]["paired"] == dev["routes"]["v4"]["records"] == 23182
+macro("candlehours", f'{dev["routes"]["v4"]["paired_upstream_s"] / 3600:.1f}')
+big = dev["v4_leaves"]["1151-34610"]
+assert big["paired"] == big["records"]
+macro("bigcount", f'{big["records"]:,}')
+macro("bigours", f'{big["paired_wall_s"]:,.0f}')
+macro("bigcandle", f'{big["paired_upstream_s"]:,.0f}')
 for name in ("nl-reassembled.txt", "kepler-replay.txt"):
     assert "NC_NONLINEAR_OK 23242 812 541 3 5735" in read(name)
 assert "NC_SECOND_THROUGH_GRAPH_SETUP 3 5735 0" in read("kepler-replay.txt")
@@ -134,6 +153,8 @@ for name, label in [("nl-join-small.json", "Any eight"),
                     for k in ("source_s", "program_s", "observation_s")]
                  + [f'{d["wall_s"]:,.1f}'])
 table("smallrows", small)
+macro("smallbefore", small[0][-1])
+macro("smallafter", small[1][-1])
 
 # Use the actual graph jobs of the joint process, including its retry set.
 session = kepler_session.check(results / "kepler-events.log.gz")
@@ -145,6 +166,7 @@ assert session["nonlinear_observations"] == nl["observations"] == 5735
 assert session["graph_observations"] == graphs["observations"]
 macro("allcalls", f'{nl["observations"] + graphs["observations"]:,}')
 macro("graphhours", f'{sum(c["success_call_s"] for c in session["cases"]) / 3600:.0f}')
+macro("graphwall", f'{sum(c["parts_and_join_s"] for c in session["cases"]) / 3600:.1f}')
 table("graphrows", [[p + 3, f'{c["jobs"]:,}', c["refusals"],
                      f'{c["parts_and_join_s"]:,.2f}', f'{c["success_call_s"]:,.2f}']
                     for p, c in enumerate(session["cases"])])
@@ -152,7 +174,7 @@ table("auditrows", [[title, f'{r["observations"]:,}', f'{r["distinct"]:,}',
                      f'{r["program_bytes"]:,}', f'{r["token_bytes"]:,}']
                     for title, r in (("Inequalities", nl), ("Graphs", graphs))])
 
-lp = []
+lp, files = [], {}
 for name, label, baseline in [("kepler-lp.txt", "Joint", False),
                               ("kepler-replay.txt", "Replay", False),
                               ("kepler-lp-baseline.txt", "Control", True)]:
@@ -160,9 +182,13 @@ for name, label, baseline in [("kepler-lp.txt", "Joint", False),
     s = result["summary"]
     if not baseline:
         assert (s["hits"], s["misses"]) == (102225682, 10430736)
+    files[label] = s["elapsed_s"]
     lp.append([link(name, label)] + [f"{s[k]:,.1f}" for k in (
         "rows_s", "sums_s", "terminal_excl_rows_s", "verifier_s", "elapsed_s")])
 table("lprows", lp)
+macro("lphours", f'{files["Joint"] / 3600:.1f}')
+macro("lpcontrolhours", f'{files["Control"] / 3600:.1f}')
+macro("lpgain", f'{files["Control"] / files["Joint"]:.1f}')
 macro("weights", f'{sum(int(r["weights"]) for r in rows("lp.tsv")):,}')
 closing = read("kepler-theorem.txt").splitlines()
 for fact in ("nonlinear", "LP", "classification", "Kepler", "expanded"):

@@ -6,7 +6,7 @@ with no hypotheses. The proof combines Flyspeck's geometry, nonlinear
 inequalities, linear programs and tame graph classification in one session.
 See [the proof, assumptions and replay instructions](KEPLER.md).
 
-**Paper** · [Native Reflection in HOL Light and a Single-Session Proof of the Kepler Conjecture](paper/paper.pdf)
+**Paper** · [Kepler in One Kernel: Verified Machine-Code Reflection in HOL Light](paper/paper.pdf)
 ([source and reproducible tables](paper/)). The draft follows one native
 inference from the x86 contract to its use in Flyspeck.
 
